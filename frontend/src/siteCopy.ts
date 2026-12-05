@@ -13,13 +13,11 @@ export const shops = [
 type OrderShot = { src: string } & Record<Locale, string>
 
 export const orderGuide: {
-  guides: string[]
   title: Record<Locale, string>
   body: Record<Locale, string>
   shots: OrderShot[]
 }[] = [
   {
-    guides: ['/made/kd-order-translate.jpg'],
     title: { lo: 'ແປໜ້າຮ້ານຄ້າ', en: 'Translate the shop page', ko: '쇼핑몰 페이지를 번역한다' },
     body: {
       lo: 'ເວັບໄຊເກົາຫຼີຂຽນເປັນພາສາເກົາຫຼີ. ກົດປຸ່ມແປພາສາມຸມເທິງຂວາ ຫຼື ໃນເມນູຂອງບຣາວເຊີ. ຖ້າຮ້ານບໍ່ໄດ້ແປເອງ ໃຫ້ໃຊ້ Google Translate.',
@@ -27,14 +25,13 @@ export const orderGuide: {
       ko: '한국 쇼핑몰은 한국어로 되어 있습니다. 오른쪽 위 번역 표시를 누르거나, 브라우저 메뉴에서 번역을 엽니다. 쇼핑몰이 직접 번역하지 않으면 Google Translate를 사용합니다.',
     },
     shots: [
-      { src: '/ppt/image9.png', lo: 'ເຄື່ອງໝາຍນີ້ແມ່ນປຸ່ມແປພາສາ.', en: 'This mark is the translate button.', ko: '이 표시가 번역 버튼입니다.' },
-      { src: '/ppt/image12.jpg', lo: 'ກົດແລ້ວລາຍການພາສາຈະເປີດ.', en: 'Tapping it opens the language list.', ko: '누르면 언어 목록이 열립니다.' },
-      { src: '/ppt/image13.jpg', lo: 'ເລືອກວ່າຈະແປໜ້ານີ້ ຫຼື ບໍ່.', en: 'Choose whether this page should be translated.', ko: '이 페이지를 번역할지 설정에서 고릅니다.' },
-      { src: '/ppt/image15.jpg', lo: 'ເມນູຈຸດສາມຈຸດກໍມີການແປພາສາ.', en: 'The three-dot browser menu also has translate.', ko: '오른쪽 위 점 세 개 메뉴에도 번역이 있습니다.' },
+      { src: '/made/kd-easy-translate-button.jpg', lo: 'ເຄື່ອງໝາຍນີ້ແມ່ນປຸ່ມແປພາສາ.', en: 'This mark is the translate button.', ko: '이 표시가 번역 버튼입니다.' },
+      { src: '/made/kd-easy-translate-menu.jpg', lo: 'ກົດແລ້ວລາຍການແປໜ້າຈະເປີດ.', en: 'Tapping it opens the translate menu.', ko: '누르면 페이지 번역 메뉴가 열립니다.' },
+      { src: '/made/kd-easy-translate-setting.jpg', lo: 'ເລືອກວ່າຈະແປໜ້ານີ້ ຫຼື ບໍ່.', en: 'Choose whether this page should be translated.', ko: '이 페이지를 번역할지 설정에서 고릅니다.' },
+      { src: '/made/kd-easy-browser-menu.jpg', lo: 'ເມນູຈຸດສາມຈຸດກໍມີການແປພາສາ.', en: 'The three-dot browser menu also has translate.', ko: '오른쪽 위 점 세 개 메뉴에도 번역이 있습니다.' },
     ],
   },
   {
-    guides: ['/made/kd-order-category.jpg'],
     title: { lo: 'ເປີດສິນຄ້າຈາກໝວດ', en: 'Open a product from the categories', ko: '카테고리에서 상품을 연다' },
     body: {
       lo: 'ກົດເມນູມຸມເທິງຊ້າຍ ເພື່ອເລືອກປະເພດ. ກົດສິນຄ້າ ແລ້ວເຂົ້າໜ້າລາຍລະອຽດ.',
@@ -42,13 +39,12 @@ export const orderGuide: {
       ko: '왼쪽 위 메뉴를 눌러 상품 종류를 고릅니다. 상품을 누르면 상세 페이지로 들어갑니다.',
     },
     shots: [
-      { src: '/ppt/image10.jpg', lo: 'ຂີດສາມຂີດມຸມເທິງຊ້າຍແມ່ນເມນູ.', en: 'The three lines at the top left are the menu.', ko: '왼쪽 위 줄 세 개가 메뉴입니다.' },
-      { src: '/ppt/image14.jpg', lo: 'ກົດໄອຄອນໝວດເພື່ອຊອກສິນຄ້າ.', en: 'Tap a category icon to find products.', ko: '카테고리 아이콘을 눌러 상품을 찾습니다.' },
-      { src: '/ppt/image11.jpg', lo: 'ຮ້ານອື່ນກໍມີເມນູມຸມເທິງຊ້າຍ ແລະ ລາຍການສິນຄ້າດ້ານລຸ່ມ.', en: 'Other shops also put the menu at the top left and products below.', ko: '다른 쇼핑몰도 왼쪽 위 메뉴와 아래 상품 목록이 같습니다.' },
+      { src: '/made/kd-easy-shop-menu.jpg', lo: 'ຂີດສາມຂີດມຸມເທິງຊ້າຍແມ່ນເມນູ.', en: 'The three lines at the top left are the menu.', ko: '왼쪽 위 줄 세 개가 메뉴입니다.' },
+      { src: '/made/kd-easy-categories.jpg', lo: 'ກົດໄອຄອນໝວດເພື່ອຊອກສິນຄ້າ.', en: 'Tap a category icon to find products.', ko: '카테고리 아이콘을 눌러 상품을 찾습니다.' },
+      { src: '/made/kd-easy-product-list.jpg', lo: 'ກົດສິນຄ້າເພື່ອເຂົ້າໜ້າລາຍລະອຽດ.', en: 'Tap a product to open its detail page.', ko: '상품을 누르면 상세 페이지로 들어갑니다.' },
     ],
   },
   {
-    guides: ['/made/kd-order-options.jpg'],
     title: { lo: 'ກວດສີ ຂະໜາດ ຈຳນວນ ແລະ ລາຄາ', en: 'Check color, size, quantity, and price', ko: '색상, 사이즈, 수량과 가격을 확인한다' },
     body: {
       lo: 'ໃນໜ້າລາຍລະອຽດ ໃຫ້ເລືອກສີ ຂະໜາດ ແລະ ຈຳນວນ. ໃສ່ກະຕ່າ ຫຼື ສັ່ງຊື້ເລີຍ. ກວດລາຍລະອຽດ ແລະ ລາຄາກ່ອນໄປຂັ້ນຕໍ່ໄປ.',
@@ -56,13 +52,12 @@ export const orderGuide: {
       ko: '상세 페이지에서 색상, 사이즈, 수량을 정합니다. 장바구니에 담거나 바로 주문합니다. 내용과 가격을 확인한 뒤에 다음으로 갑니다.',
     },
     shots: [
-      { src: '/ppt/image16.jpg', lo: 'ເບິ່ງລາຄາຂ້າງຮູບ. ຂວາມືແມ່ນປຸ່ມແບ່ງປັນ.', en: 'Read the price beside the photo. The right side is the share button.', ko: '사진 옆 가격을 확인합니다. 오른쪽이 공유 버튼입니다.' },
-      { src: '/ppt/image17.jpg', lo: 'ລຸ່ມສຸດມີກະຕ່າ ແລະ ປຸ່ມສັ່ງຊື້.', en: 'The bottom has the cart and the buy button.', ko: '맨 아래에 장바구니와 구매하기가 있습니다.' },
-      { src: '/ppt/image18.jpg', lo: 'ລາຄາ, ການແບ່ງປັນ, ກະຕ່າ ແລະ ການສັ່ງຊື້ຢູ່ໜ້າດຽວກັນ.', en: 'Price, share, cart, and buy are on the same screen.', ko: '가격, 공유, 장바구니, 구매하기가 한 화면에 있습니다.' },
+      { src: '/made/kd-easy-price.jpg', lo: 'ເບິ່ງລາຄາ. ວົງແດງແມ່ນປຸ່ມແບ່ງປັນ.', en: 'Read the price. The red circle is the share button.', ko: '가격을 확인합니다. 빨간 원이 공유 버튼입니다.' },
+      { src: '/made/kd-easy-cart.jpg', lo: 'ລຸ່ມສຸດມີກະຕ່າ ແລະ ປຸ່ມສັ່ງຊື້.', en: 'The bottom has the cart and the buy button.', ko: '맨 아래에 장바구니와 구매하기가 있습니다.' },
+      { src: '/made/kd-easy-actions.jpg', lo: 'ລາຄາ, ການແບ່ງປັນ, ກະຕ່າ ແລະ ການສັ່ງຊື້ຢູ່ໜ້າດຽວກັນ.', en: 'Price, share, cart, and buy are on the same screen.', ko: '가격, 공유, 장바구니, 구매하기가 한 화면에 있습니다.' },
     ],
   },
   {
-    guides: ['/made/kd-order-share.jpg', '/made/kd-order-send.jpg'],
     title: { lo: 'ສົ່ງລິ້ງໃຫ້ KD Express', en: 'Send the link to KD Express', ko: '링크를 복사해 KD Express에 보낸다' },
     body: {
       lo: 'ໜ້າຕ່າງແບ່ງປັນສະແດງທີ່ຢູ່ສິນຄ້າ. ຄັດລອກແລ້ວວາງໃສ່ແຊັດ KD Express. ກວດສິນຄ້າ ລາຄາ ແລະ ຈຳນວນອີກຄັ້ງ ຈາກນັ້ນຈຶ່ງໃຫ້ສັ່ງຊື້ ແລະ ຊຳລະ.',
@@ -70,8 +65,8 @@ export const orderGuide: {
       ko: '공유하기 창에 상품 주소가 나옵니다. 그 주소를 복사해 KD Express 대화에 보냅니다. 상품, 가격, 수량을 한 번 더 확인하면 구매와 결제를 진행합니다.',
     },
     shots: [
-      { src: '/ppt/image19.jpg', lo: 'ຄັດລອກທີ່ຢູ່ໃນໜ້າຕ່າງແບ່ງປັນ.', en: 'Copy the address in the share window.', ko: '공유하기 창의 주소를 복사합니다.' },
-      { src: '/ppt/image20.jpg', lo: 'ວາງທີ່ຢູ່ນັ້ນໃສ່ແຊັດ KD Express ແລ້ວສົ່ງ.', en: 'Paste that address into the KD Express chat and send it.', ko: '복사한 주소를 KD Express 대화에 붙여 넣고 보냅니다.' },
+      { src: '/made/kd-order-share.jpg', lo: 'ຄັດລອກທີ່ຢູ່ໃນໜ້າຕ່າງແບ່ງປັນ.', en: 'Copy the address in the share window.', ko: '공유하기 창의 주소를 복사합니다.' },
+      { src: '/made/kd-order-send.jpg', lo: 'ວາງທີ່ຢູ່ນັ້ນໃສ່ແຊັດ KD Express ແລ້ວສົ່ງ.', en: 'Paste that address into the KD Express chat and send it.', ko: '복사한 주소를 KD Express 대화에 붙여 넣고 보냅니다.' },
     ],
   },
 ]

@@ -99,17 +99,15 @@ h2 {
 .order-flow { display: grid; gap: 4.5rem; }
 .order-block h3 { margin-bottom: 0.4rem; font-family: inherit; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; }
 .order-block p { max-width: 46rem; color: #c9c2b6; }
-.order-pair { display: grid; grid-template-columns: minmax(220px, 0.7fr) 1.3fr; gap: 1.2rem; align-items: start; }
-.guide-row { display: grid; gap: 0.8rem; }
-.guide-row img, .shot-row img { width: 100%; height: 460px; object-fit: contain; background: #141414; }
 .shot-row {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: minmax(200px, 240px);
-  gap: 0.8rem;
+  grid-auto-columns: minmax(240px, 300px);
+  gap: 1rem;
   overflow-x: auto;
   padding-bottom: 0.4rem;
 }
+.shot-row img { width: 100%; height: 520px; object-fit: contain; background: #141414; }
 .shot-row figcaption { margin-top: 0.55rem; color: #c9c2b6; }
 
 .film {
@@ -184,8 +182,8 @@ footer { display: flex; justify-content: space-between; padding: 2rem 6vw 3rem; 
   .campaign-nav nav { display: none; position: absolute; top: 100%; left: 0; right: 0; padding: 1rem 4vw 1.4rem; background: #070707; flex-direction: column; }
   .campaign-nav nav.open { display: flex; }
   .menu { display: inline-flex; }
-  .shop-row, .part-row, .stat-row, .ban-grid, .rate-row, .schedule, .field-row, .split, .order-pair, .admin-grid, .inline-form, .table-row, .inquiry-row { grid-template-columns: 1fr; }
-  .guide-row img, .shot-row img { height: 360px; }
+  .shop-row, .part-row, .stat-row, .ban-grid, .rate-row, .schedule, .field-row, .split, .admin-grid, .inline-form, .table-row, .inquiry-row { grid-template-columns: 1fr; }
+  .shot-row img { height: 420px; }
   .hero-shade { background: linear-gradient(#070707, rgba(7,7,7,0.25) 40%, #070707); }
   .film img { height: 320px; }
 }

@@ -122,16 +122,11 @@ async function send() {
         <article v-for="step in orderGuide" :key="step.title.en" class="order-block">
           <h3>{{ step.title[locale] }}</h3>
           <p>{{ step.body[locale] }}</p>
-          <div class="order-pair">
-            <div class="guide-row">
-              <img v-for="guide in step.guides" :key="guide" :src="guide" :alt="step.title[locale]" />
-            </div>
-            <div class="shot-row">
-              <figure v-for="shot in step.shots" :key="shot.src">
-                <img :src="shot.src" :alt="shot[locale]" />
-                <figcaption>{{ shot[locale] }}</figcaption>
-              </figure>
-            </div>
+          <div class="shot-row">
+            <figure v-for="shot in step.shots" :key="shot.src">
+              <img :src="shot.src" :alt="shot[locale]" />
+              <figcaption>{{ shot[locale] }}</figcaption>
+            </figure>
           </div>
         </article>
       </div>
