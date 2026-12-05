@@ -265,6 +265,8 @@ body.inquiry-open { overflow: hidden; }
 .inquiry-dialog label.member-number { display: grid; gap: 0.35rem; color: #c9c2b6; font-size: 0.85rem; font-weight: 700; }
 .inquiry-dialog input::placeholder,
 .inquiry-dialog textarea::placeholder { color: rgba(244, 239, 230, 0.45); }
+.inquiry-dialog input:focus,
+.inquiry-dialog textarea:focus { outline: none; border-bottom-color: #e10600; }
 .inquiry-dialog .red-button { justify-content: center; width: 100%; margin-top: 0.4rem; }
 .inquiry-close {
   position: absolute;
