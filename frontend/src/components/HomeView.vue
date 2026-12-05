@@ -26,9 +26,7 @@ const shownRates = computed(() =>
 
 const shopTrack = ref<HTMLElement | null>(null)
 const shopIndex = ref(0)
-const shotIndexes = ref(orderGuide.map(() => 0))
 let shopTimer = 0
-let shotTimer = 0
 let rateTimer = 0
 
 function goShop(index: number) {
@@ -54,32 +52,12 @@ function stopShopSlides() {
   window.clearInterval(shopTimer)
 }
 
-function goShot(stepIndex: number, index: number) {
-  const count = orderGuide[stepIndex].shots.length
-  const next = shotIndexes.value.slice()
-  next[stepIndex] = (index + count) % count
-  shotIndexes.value = next
-}
-
-function startShots() {
-  window.clearInterval(shotTimer)
-  shotTimer = window.setInterval(() => {
-    orderGuide.forEach((step, stepIndex) => goShot(stepIndex, shotIndexes.value[stepIndex] + 1))
-  }, 3600)
-}
-
-function stopShots() {
-  window.clearInterval(shotTimer)
-}
-
 onMounted(() => {
   loadRates()
   startShopSlides()
-  startShots()
 })
 onUnmounted(() => {
   stopShopSlides()
-  stopShots()
   window.clearTimeout(rateTimer)
 })
 
@@ -173,21 +151,14 @@ async function send() {
         <h2>{{ labels[locale].orderTitle }}</h2>
       </div>
       <div class="order-flow">
-        <article v-for="(step, stepIndex) in orderGuide" :key="step.title.en" class="order-block">
+        <article v-for="step in orderGuide" :key="step.title.en" class="order-block">
           <h3>{{ step.title[locale] }}</h3>
           <p>{{ step.body[locale] }}</p>
-          <div class="shot-stage" @pointerdown="stopShots" @pointerup="startShots" @pointerleave="startShots">
-            <figure>
-              <img :key="step.shots[shotIndexes[stepIndex]].src" :src="step.shots[shotIndexes[stepIndex]].src" :alt="step.shots[shotIndexes[stepIndex]][locale]" />
-              <figcaption>{{ step.shots[shotIndexes[stepIndex]][locale] }}</figcaption>
+          <div class="shot-row">
+            <figure v-for="shot in step.shots" :key="shot.src">
+              <img :src="shot.src" :alt="shot[locale]" />
+              <figcaption>{{ shot[locale] }}</figcaption>
             </figure>
-            <div class="shop-controls">
-              <button type="button" aria-label="Previous" @click="goShot(stepIndex, shotIndexes[stepIndex] - 1)">‹</button>
-              <div class="shop-dots">
-                <button v-for="(shot, index) in step.shots" :key="shot.src" type="button" :class="{ on: shotIndexes[stepIndex] === index }" :aria-label="shot[locale]" @click="goShot(stepIndex, index)"></button>
-              </div>
-              <button type="button" aria-label="Next" @click="goShot(stepIndex, shotIndexes[stepIndex] + 1)">›</button>
-            </div>
           </div>
         </article>
       </div>
