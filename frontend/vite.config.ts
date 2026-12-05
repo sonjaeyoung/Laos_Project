@@ -1,8 +1,24 @@
-import { defineConfig } from 'vite'
+import { defineConfig, type Plugin } from 'vite'
 import vue from '@vitejs/plugin-vue'
+import { bcelRateMiddleware } from './bcelRates.js'
+
+function bcelRates(): Plugin {
+  const attach = (middlewares: { use: (handler: ReturnType<typeof bcelRateMiddleware>) => void }) => {
+    middlewares.use(bcelRateMiddleware())
+  }
+  return {
+    name: 'bcel-rates',
+    configureServer(server) {
+      attach(server.middlewares)
+    },
+    configurePreviewServer(server) {
+      attach(server.middlewares)
+    },
+  }
+}
 
 export default defineConfig({
-  plugins: [vue()],
+  plugins: [bcelRates(), vue()],
   server: {
     host: '0.0.0.0',
     port: 19091,

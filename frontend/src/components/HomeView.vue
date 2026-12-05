@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, reactive, ref } from 'vue'
-import { getExchangeRates, getMarketRates, submitInquiry, type LiveBoard } from '../api'
+import { getExchangeRates, submitInquiry, type LiveBoard } from '../api'
 import { labels, memberFields, members, orderGuide, rates, refund, restricted, schedule, shipping, shops } from '../siteCopy'
 import type { Locale } from '../types'
 
@@ -12,25 +12,24 @@ const sending = ref(false)
 const sent = ref(false)
 const error = ref('')
 const board = ref<LiveBoard | null>(null)
-const rateState = ref<'loading' | 'bcel' | 'market' | 'sample'>('loading')
 
 const shownRates = computed(() =>
   rates.map((rate) => {
     const live = board.value?.rates.find((item) => item.currency === rate.currency)
-    return live ? { ...rate, buy: live.buy, sell: live.sell } : rate
+    return {
+      ...rate,
+      buy: live?.buy ?? '…',
+      sell: live?.sell ?? '…',
+    }
   }),
 )
 
-const rateCaption = computed(() => {
-  if (rateState.value === 'loading') return labels[props.locale].rateLoading
-  if (rateState.value === 'market') return labels[props.locale].rateMarket
-  if (rateState.value === 'sample') return labels[props.locale].rateSample
-  return labels[props.locale].rateNote
-})
-
 const shopTrack = ref<HTMLElement | null>(null)
 const shopIndex = ref(0)
+const shotIndexes = ref(orderGuide.map(() => 0))
 let shopTimer = 0
+let shotTimer = 0
+let rateTimer = 0
 
 function goShop(index: number) {
   const track = shopTrack.value
@@ -55,27 +54,44 @@ function stopShopSlides() {
   window.clearInterval(shopTimer)
 }
 
+function goShot(stepIndex: number, index: number) {
+  const count = orderGuide[stepIndex].shots.length
+  const next = shotIndexes.value.slice()
+  next[stepIndex] = (index + count) % count
+  shotIndexes.value = next
+}
+
+function startShots() {
+  window.clearInterval(shotTimer)
+  shotTimer = window.setInterval(() => {
+    orderGuide.forEach((step, stepIndex) => goShot(stepIndex, shotIndexes.value[stepIndex] + 1))
+  }, 3600)
+}
+
+function stopShots() {
+  window.clearInterval(shotTimer)
+}
+
 onMounted(() => {
   loadRates()
   startShopSlides()
+  startShots()
 })
-onUnmounted(stopShopSlides)
+onUnmounted(() => {
+  stopShopSlides()
+  stopShots()
+  window.clearTimeout(rateTimer)
+})
 
 async function loadRates() {
-  rateState.value = 'loading'
+  window.clearTimeout(rateTimer)
   try {
-    board.value = await getExchangeRates()
-    rateState.value = 'bcel'
-    return
+    const live = await getExchangeRates()
+    if (!live.live || live.rates.length < 4) throw new Error('BCEL board is incomplete')
+    board.value = live
+    rateTimer = window.setTimeout(loadRates, 10 * 60 * 1000)
   } catch {
-    // The published page can still show a live market cross when the Java API is down.
-  }
-  try {
-    board.value = await getMarketRates()
-    rateState.value = 'market'
-  } catch {
-    board.value = null
-    rateState.value = 'sample'
+    rateTimer = window.setTimeout(loadRates, 20000)
   }
 }
 const form = reactive({ customerName: '', phone: '', productUrl: '', note: '' })
@@ -157,14 +173,21 @@ async function send() {
         <h2>{{ labels[locale].orderTitle }}</h2>
       </div>
       <div class="order-flow">
-        <article v-for="step in orderGuide" :key="step.title.en" class="order-block">
+        <article v-for="(step, stepIndex) in orderGuide" :key="step.title.en" class="order-block">
           <h3>{{ step.title[locale] }}</h3>
           <p>{{ step.body[locale] }}</p>
-          <div class="shot-row">
-            <figure v-for="shot in step.shots" :key="shot.src">
-              <img :src="shot.src" :alt="shot[locale]" />
-              <figcaption>{{ shot[locale] }}</figcaption>
+          <div class="shot-stage" @pointerdown="stopShots" @pointerup="startShots" @pointerleave="startShots">
+            <figure>
+              <img :key="step.shots[shotIndexes[stepIndex]].src" :src="step.shots[shotIndexes[stepIndex]].src" :alt="step.shots[shotIndexes[stepIndex]][locale]" />
+              <figcaption>{{ step.shots[shotIndexes[stepIndex]][locale] }}</figcaption>
             </figure>
+            <div class="shop-controls">
+              <button type="button" aria-label="Previous" @click="goShot(stepIndex, shotIndexes[stepIndex] - 1)">‹</button>
+              <div class="shop-dots">
+                <button v-for="(shot, index) in step.shots" :key="shot.src" type="button" :class="{ on: shotIndexes[stepIndex] === index }" :aria-label="shot[locale]" @click="goShot(stepIndex, index)"></button>
+              </div>
+              <button type="button" aria-label="Next" @click="goShot(stepIndex, shotIndexes[stepIndex] + 1)">›</button>
+            </div>
           </div>
         </article>
       </div>
@@ -221,19 +244,13 @@ async function send() {
     <section id="rates" class="chapter">
       <div class="chapter-head">
         <h2>{{ labels[locale].rateTitle }}</h2>
-        <p>{{ rateCaption }}</p>
       </div>
       <div class="rate-row">
         <article v-for="rate in shownRates" :key="rate.currency">
           <strong>{{ rate.currency }}</strong>
           <small>{{ rate.name[locale] }}</small>
-          <template v-if="rateState === 'market'">
-            <p><b>LAK</b> {{ rate.buy }}</p>
-          </template>
-          <template v-else>
-            <p><b>{{ labels[locale].buy }}</b> {{ rate.buy }}</p>
-            <p><b>{{ labels[locale].sell }}</b> {{ rate.sell }}</p>
-          </template>
+          <p><b>{{ labels[locale].buy }}</b> {{ rate.buy }}</p>
+          <p><b>{{ labels[locale].sell }}</b> {{ rate.sell }}</p>
         </article>
       </div>
     </section>
