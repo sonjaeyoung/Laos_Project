@@ -138,10 +138,10 @@ export const shipping: Record<Locale, string[]> = {
 }
 
 export const rates = [
-  { currency: 'KRW', name: { lo: 'ວອນເກົາຫຼີ', en: 'Korean won', ko: '한국 원화' }, buy: '14.16', sell: '14.44' },
-  { currency: 'USD', name: { lo: 'ໂດລາສະຫະລັດ', en: 'US dollar', ko: '미국 달러' }, buy: '21,182', sell: '21,507' },
-  { currency: 'THB', name: { lo: 'ບາດໄທ', en: 'Thai baht', ko: '태국 바트' }, buy: '682.96', sell: '690.77' },
-  { currency: 'EUR', name: { lo: 'ເອີໂຣ', en: 'Euro', ko: '유로' }, buy: '25,368', sell: '25,875' },
+  { currency: 'USD', name: { lo: 'ໂດລາສະຫະລັດ', en: 'US dollar', ko: '미국 달러' }, unit: { lo: 'ກີບ', en: 'kip', ko: '킵' }, digits: 0 },
+  { currency: 'KRW', name: { lo: 'ວອນເກົາຫຼີ', en: 'Korean won', ko: '한국 원화' }, unit: { lo: 'ວອນ', en: 'won', ko: '원' }, digits: 0 },
+  { currency: 'EUR', name: { lo: 'ເອີໂຣ', en: 'Euro', ko: '유로' }, unit: { lo: 'ເອີໂດ', en: 'euro', ko: '유로' }, digits: 4 },
+  { currency: 'THB', name: { lo: 'ບາດໄທ', en: 'Thai baht', ko: '태국 바트' }, unit: { lo: 'ບາດ', en: 'baht', ko: '바트' }, digits: 2 },
 ]
 
 export const schedule: Record<Locale, { when: string; what: string }[]> = {
@@ -247,7 +247,7 @@ export const labels = {
     banNote: 'ອີງຕາມກົດໝາຍການບິນສາກົນ ICAO ແລະ ກົດໝາຍການບິນພາຍໃນປະເທດ.',
     shipTitle: 'ຂະບວນການຂົນສົ່ງ',
     rateTitle: 'ອັດຕາແລກປ່ຽນປະຈຳວັນ',
-    rateBasis: 'ກີບຕໍ່ 1 ໂດລາ',
+    rateBasis: 'ຕໍ່ 1 ໂດລາ',
     buy: 'ຊື້',
     sell: 'ຂາຍ',
     kip: 'ກີບ',
@@ -297,7 +297,7 @@ export const labels = {
     banNote: 'Based on ICAO international aviation rules and domestic aviation law.',
     shipTitle: 'Shipping process',
     rateTitle: 'Daily exchange rate',
-    rateBasis: 'Kip per 1 US dollar',
+    rateBasis: 'Per 1 US dollar',
     buy: 'Buy',
     sell: 'Sell',
     kip: 'kip',
@@ -347,7 +347,7 @@ export const labels = {
     banNote: '국제항공 ICAO 규정과 국내 항공 법령을 따릅니다.',
     shipTitle: '배송 진행 절차',
     rateTitle: '일일 환율',
-    rateBasis: '1달러당 킵',
+    rateBasis: '1달러 기준',
     buy: '매입',
     sell: '매도',
     kip: '킵',

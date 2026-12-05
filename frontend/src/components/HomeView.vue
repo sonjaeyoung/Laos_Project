@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, reactive, ref } from 'vue'
 import { getExchangeRates, submitInquiry, type LiveBoard } from '../api'
-import { labels, memberFields, members, orderGuide, refund, restricted, schedule, shipping, shops } from '../siteCopy'
+import { labels, memberFields, members, orderGuide, rates, refund, restricted, schedule, shipping, shops } from '../siteCopy'
 import type { Locale } from '../types'
 
 const props = defineProps<{ locale: Locale }>()
@@ -13,9 +13,41 @@ const sent = ref(false)
 const error = ref('')
 const board = ref<LiveBoard | null>(null)
 
-const dollar = computed(() => {
-  const live = board.value?.rates.find((item) => item.currency === 'USD')
-  return { buy: live?.buy ?? '…', sell: live?.sell ?? '…' }
+function quoteNumber(value: string | undefined) {
+  if (!value) return null
+  const parsed = Number(value.replace(/,/g, '').trim())
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : null
+}
+
+function formatQuote(value: number, digits: number) {
+  return new Intl.NumberFormat('en-US', {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+    useGrouping: true,
+  }).format(value)
+}
+
+const shownRates = computed(() => {
+  const quotes = board.value?.rates ?? []
+  const usd = quotes.find((item) => item.currency === 'USD')
+  const usdBuy = quoteNumber(usd?.buy)
+  const usdSell = quoteNumber(usd?.sell)
+  return rates.map((rate) => {
+    const pending = { ...rate, buy: '…', sell: '…' }
+    if (usdBuy == null || usdSell == null) return pending
+    if (rate.currency === 'USD') {
+      return { ...rate, buy: formatQuote(usdBuy, rate.digits), sell: formatQuote(usdSell, rate.digits) }
+    }
+    const live = quotes.find((item) => item.currency === rate.currency)
+    const buyKip = quoteNumber(live?.buy)
+    const sellKip = quoteNumber(live?.sell)
+    if (buyKip == null || sellKip == null) return pending
+    return {
+      ...rate,
+      buy: formatQuote(usdBuy / buyKip, rate.digits),
+      sell: formatQuote(usdSell / sellKip, rate.digits),
+    }
+  })
 })
 
 const shopTrack = ref<HTMLElement | null>(null)
@@ -240,11 +272,14 @@ async function send() {
         <h2>{{ labels[locale].rateTitle }}</h2>
         <p>{{ labels[locale].rateBasis }}</p>
       </div>
-      <article class="dollar-rate">
-        <strong>1 USD</strong>
-        <p><b>{{ labels[locale].buy }}</b> {{ dollar.buy }} {{ labels[locale].kip }}</p>
-        <p><b>{{ labels[locale].sell }}</b> {{ dollar.sell }} {{ labels[locale].kip }}</p>
-      </article>
+      <div class="rate-row">
+        <article v-for="rate in shownRates" :key="rate.currency">
+          <strong>{{ rate.currency }}</strong>
+          <small>{{ rate.name[locale] }}</small>
+          <p><b>{{ labels[locale].buy }}</b> {{ rate.buy }} {{ rate.unit[locale] }}</p>
+          <p><b>{{ labels[locale].sell }}</b> {{ rate.sell }} {{ rate.unit[locale] }}</p>
+        </article>
+      </div>
     </section>
 
     <section id="time" class="chapter">
