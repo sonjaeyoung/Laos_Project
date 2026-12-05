@@ -73,7 +73,7 @@ const inquiry = reactive<Inquiry>({ customerName: '', phone: '', productUrl: '',
 
 const token = ref(localStorage.getItem('kd_admin_token') || '')
 const adminUsername = ref(localStorage.getItem('kd_admin_username') || '')
-const loginForm = reactive({ username: 'admin', password: 'admin123' })
+const loginForm = reactive({ username: 'admin', password: '' })
 const adminError = ref('')
 const adminMessage = ref('')
 const adminLoading = ref(false)
