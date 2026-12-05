@@ -229,7 +229,55 @@ h2 {
 table { width: 100%; min-width: 720px; border-collapse: collapse; }
 th, td { padding: 0.9rem 1rem; text-align: left; border-bottom: 1px solid rgba(244,239,230,0.18); white-space: nowrap; }
 th { color: #e10600; font-size: 0.85rem; letter-spacing: 0.08em; }
-.request form { display: grid; gap: 0.8rem; max-width: 720px; margin-inline: auto; text-align: center; }
+.request .chapter-head .red-button { margin-top: 0.6rem; }
+html.inquiry-open,
+body.inquiry-open { overflow: hidden; }
+.inquiry-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background: rgba(0, 0, 0, 0.72);
+}
+.inquiry-dialog {
+  position: relative;
+  width: min(520px, 100%);
+  max-height: min(92vh, 760px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 1.7rem 1.4rem 1.4rem;
+  background: #070707;
+  color: #f4efe6;
+  border: 1px solid rgba(244, 239, 230, 0.28);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+}
+.inquiry-dialog h2 {
+  margin: 0 2.2rem 0.35rem 0;
+  font-size: clamp(2.2rem, 6vw, 3.2rem);
+  line-height: 1;
+  white-space: normal;
+  text-align: left;
+}
+.inquiry-dialog > p { margin-bottom: 1rem; color: #c9c2b6; text-align: left; }
+.inquiry-dialog form { display: grid; gap: 0.75rem; text-align: left; }
+.inquiry-dialog label.member-number { display: grid; gap: 0.35rem; color: #c9c2b6; font-size: 0.85rem; font-weight: 700; }
+.inquiry-dialog input::placeholder,
+.inquiry-dialog textarea::placeholder { color: rgba(244, 239, 230, 0.45); }
+.inquiry-dialog .red-button { justify-content: center; width: 100%; margin-top: 0.4rem; }
+.inquiry-close {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.45rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  background: transparent;
+  color: #f4efe6;
+  font-size: 1.8rem;
+  line-height: 1;
+}
 input, textarea {
   width: 100%;
   padding: 1rem 0;
@@ -289,4 +337,7 @@ footer a.portfolio-link { font-family: "Noto Sans KR", "Noto Sans", sans-serif; 
   .menu { display: inline-flex; }
   .part-row, .stat-row, .ban-grid, .rate-row, .schedule, .field-row, .split, .admin-grid, .inline-form, .table-row, .inquiry-row { grid-template-columns: 1fr; }
   .film img { height: 320px; }
+  .inquiry-backdrop { padding: 0.75rem; }
+  .inquiry-dialog { padding: 1.3rem 1rem 1.1rem; }
+  .inquiry-dialog textarea { min-height: 88px; }
 }

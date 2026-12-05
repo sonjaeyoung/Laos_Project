@@ -15,6 +15,8 @@ public class Inquiry {
     private String phone;
     @Column(name = "product_url", nullable = false)
     private String productUrl;
+    @Column(name = "member_number", length = 80)
+    private String memberNumber;
     @Column(columnDefinition = "TEXT")
     private String note;
     @Column(nullable = false)
@@ -29,6 +31,8 @@ public class Inquiry {
     public void setPhone(String phone) { this.phone = phone; }
     public String getProductUrl() { return productUrl; }
     public void setProductUrl(String productUrl) { this.productUrl = productUrl; }
+    public String getMemberNumber() { return memberNumber; }
+    public void setMemberNumber(String memberNumber) { this.memberNumber = memberNumber; }
     public String getNote() { return note; }
     public void setNote(String note) { this.note = note; }
     public String getStatus() { return status; }

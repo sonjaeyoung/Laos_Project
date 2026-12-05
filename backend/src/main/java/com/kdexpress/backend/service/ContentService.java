@@ -107,12 +107,21 @@ public class ContentService {
         inquiry.setPhone(request.phone());
         inquiry.setProductUrl(request.productUrl());
         inquiry.setNote(request.note());
+        inquiry.setMemberNumber(normalizeMemberNumber(request.memberNumber()));
         return ContentMapper.toInquiryDto(inquiryRepository.save(inquiry));
     }
 
     @Transactional(readOnly = true)
     public List<InquiryDto> inquiries() {
         return inquiryRepository.findAllByOrderByCreatedAtDesc().stream().map(ContentMapper::toInquiryDto).toList();
+    }
+
+    private static String normalizeMemberNumber(String memberNumber) {
+        if (memberNumber == null) {
+            return null;
+        }
+        String trimmed = memberNumber.trim();
+        return trimmed.isEmpty() ? null : trimmed;
     }
 
     @Transactional

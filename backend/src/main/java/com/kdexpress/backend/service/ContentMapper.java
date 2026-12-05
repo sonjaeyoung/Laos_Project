@@ -56,6 +56,7 @@ public final class ContentMapper {
                 inquiry.getPhone(),
                 inquiry.getProductUrl(),
                 inquiry.getNote(),
+                inquiry.getMemberNumber(),
                 inquiry.getStatus(),
                 inquiry.getCreatedAt()
         );

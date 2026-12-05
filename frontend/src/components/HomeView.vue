@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, reactive, ref } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, reactive, ref, watch } from 'vue'
 import { getExchangeRates, submitInquiry, type LiveBoard } from '../api'
 import { labels, memberFields, members, orderGuide, rates, refund, restricted, schedule, shipping, shops } from '../siteCopy'
 import type { Locale } from '../types'
@@ -11,7 +11,10 @@ const menuOpen = ref(false)
 const sending = ref(false)
 const sent = ref(false)
 const error = ref('')
+const inquiryOpen = ref(false)
+const nameInput = ref<HTMLInputElement | null>(null)
 const board = ref<LiveBoard | null>(null)
+const closeLabel: Record<Locale, string> = { lo: 'ປິດ', en: 'Close', ko: '닫기' }
 
 function quoteNumber(value: string | undefined) {
   if (!value) return null
@@ -98,15 +101,45 @@ function stopShots() {
   window.clearInterval(shotTimer)
 }
 
+function lockInquiryScroll(open: boolean) {
+  document.documentElement.classList.toggle('inquiry-open', open)
+  document.body.classList.toggle('inquiry-open', open)
+}
+
+function openInquiry() {
+  sent.value = false
+  error.value = ''
+  inquiryOpen.value = true
+}
+
+function closeInquiry() {
+  inquiryOpen.value = false
+}
+
+function onInquiryKeydown(event: KeyboardEvent) {
+  if (event.key === 'Escape' && inquiryOpen.value) {
+    event.preventDefault()
+    closeInquiry()
+  }
+}
+
+watch(inquiryOpen, (open) => {
+  lockInquiryScroll(open)
+  if (open) nextTick(() => nameInput.value?.focus())
+})
+
 onMounted(() => {
   loadRates()
   startShopSlides()
   startShots()
+  window.addEventListener('keydown', onInquiryKeydown)
 })
 onUnmounted(() => {
   stopShopSlides()
   stopShots()
   window.clearTimeout(rateTimer)
+  window.removeEventListener('keydown', onInquiryKeydown)
+  lockInquiryScroll(false)
 })
 
 async function loadRates() {
@@ -120,7 +153,7 @@ async function loadRates() {
     rateTimer = window.setTimeout(loadRates, 20000)
   }
 }
-const form = reactive({ customerName: '', phone: '', productUrl: '', note: '' })
+const form = reactive({ customerName: '', phone: '', productUrl: '', note: '', memberNumber: '' })
 
 function setLocale(next: Locale) {
   emit('update:locale', next)
@@ -137,6 +170,7 @@ async function send() {
     form.phone = ''
     form.productUrl = ''
     form.note = ''
+    form.memberNumber = ''
     sent.value = true
   } catch {
     error.value = labels[props.locale].fail
@@ -178,7 +212,7 @@ async function send() {
         <h1>KOREA<br />LAOS</h1>
         <p class="lede">{{ labels[locale].heroTitle }}</p>
         <p class="body-copy">{{ labels[locale].heroBody }}</p>
-        <a class="red-button" href="#request">{{ labels[locale].cta }}</a>
+        <button type="button" class="red-button" @click="openInquiry">{{ labels[locale].cta }}</button>
       </div>
     </section>
 
@@ -350,17 +384,32 @@ async function send() {
       <div class="chapter-head">
         <h2>{{ labels[locale].requestTitle }}</h2>
         <p>{{ labels[locale].requestBody }}</p>
+        <button type="button" class="red-button" @click="openInquiry">{{ labels[locale].cta }}</button>
       </div>
-      <form @submit.prevent="send">
-        <input v-model="form.customerName" required :placeholder="labels[locale].name" />
-        <input v-model="form.phone" required :placeholder="labels[locale].phone" />
-        <input v-model="form.productUrl" required type="url" placeholder="https://" />
-        <textarea v-model="form.note" :placeholder="labels[locale].note"></textarea>
-        <button class="red-button" :disabled="sending">{{ labels[locale].send }}</button>
-        <p v-if="sent" class="ok">{{ labels[locale].sent }}</p>
-        <p v-if="error" class="bad">{{ error }}</p>
-      </form>
     </section>
+
+    <Teleport to="body">
+      <div v-if="inquiryOpen" class="inquiry-backdrop" @click.self="closeInquiry">
+        <div class="inquiry-dialog" role="dialog" aria-modal="true" aria-labelledby="inquiry-dialog-title">
+          <button type="button" class="inquiry-close" :aria-label="closeLabel[locale]" @click="closeInquiry">×</button>
+          <h2 id="inquiry-dialog-title">{{ labels[locale].requestTitle }}</h2>
+          <p>{{ labels[locale].requestBody }}</p>
+          <form @submit.prevent="send">
+            <input ref="nameInput" v-model="form.customerName" required :placeholder="labels[locale].name" :aria-label="labels[locale].name" autocomplete="name" />
+            <input v-model="form.phone" required :placeholder="labels[locale].phone" :aria-label="labels[locale].phone" autocomplete="tel" />
+            <label class="member-number">
+              <span>{{ labels[locale].memberNumber }}</span>
+              <input v-model="form.memberNumber" maxlength="80" placeholder="KDEX0018" :aria-label="labels[locale].memberNumber" autocomplete="off" />
+            </label>
+            <input v-model="form.productUrl" required type="url" placeholder="https://" aria-label="URL" />
+            <textarea v-model="form.note" :placeholder="labels[locale].note" :aria-label="labels[locale].note"></textarea>
+            <button class="red-button" :disabled="sending">{{ labels[locale].send }}</button>
+            <p v-if="sent" class="ok">{{ labels[locale].sent }}</p>
+            <p v-if="error" class="bad">{{ error }}</p>
+          </form>
+        </div>
+      </div>
+    </Teleport>
 
     <footer>
       <strong>KD EXPRESS</strong>

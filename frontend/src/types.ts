@@ -42,6 +42,7 @@ export interface Inquiry {
   phone: string
   productUrl: string
   note?: string
+  memberNumber?: string
   status?: string
   createdAt?: string
 }
