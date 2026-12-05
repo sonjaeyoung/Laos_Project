@@ -56,7 +56,15 @@ img { max-width: 100%; display: block; }
   outline: 1.5px solid #e10600;
   outline-offset: 1px;
 }
-.nav-tools button.on, .admin-link { color: #e10600; }
+.nav-tools button.on { color: #e10600; }
+.nav-tools .admin-link {
+  color: rgba(244, 239, 230, 0.48);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  padding: 0.1rem 0.15rem;
+  line-height: 1;
+}
 .menu { display: none; }
 
 .chapter { padding: 8rem 6vw 5rem; }
