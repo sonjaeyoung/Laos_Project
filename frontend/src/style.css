@@ -123,6 +123,10 @@ h2 {
 .stat-row strong { display: block; font-family: "Bebas Neue", sans-serif; font-size: clamp(4rem, 7vw, 7rem); line-height: 0.9; }
 .rate-row strong { display: block; font-family: "Bebas Neue", sans-serif; font-size: 4.5rem; line-height: 0.9; }
 .rate-row b { color: #e10600; }
+.dollar-rate { max-width: 28rem; margin: 1.2rem auto 0; text-align: center; }
+.dollar-rate strong { display: block; font-family: "Bebas Neue", sans-serif; font-size: clamp(4.5rem, 12vw, 8rem); font-weight: 400; line-height: 0.9; }
+.dollar-rate p { margin: 0.35rem 0; font-size: clamp(1.4rem, 3vw, 2rem); }
+.dollar-rate b { color: #e10600; }
 
 .order-flow { display: grid; gap: 4.5rem; }
 .order-block { text-align: center; }

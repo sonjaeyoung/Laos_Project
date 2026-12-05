@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, reactive, ref } from 'vue'
 import { getExchangeRates, submitInquiry, type LiveBoard } from '../api'
-import { labels, memberFields, members, orderGuide, rates, refund, restricted, schedule, shipping, shops } from '../siteCopy'
+import { labels, memberFields, members, orderGuide, refund, restricted, schedule, shipping, shops } from '../siteCopy'
 import type { Locale } from '../types'
 
 const props = defineProps<{ locale: Locale }>()
@@ -13,16 +13,10 @@ const sent = ref(false)
 const error = ref('')
 const board = ref<LiveBoard | null>(null)
 
-const shownRates = computed(() =>
-  rates.map((rate) => {
-    const live = board.value?.rates.find((item) => item.currency === rate.currency)
-    return {
-      ...rate,
-      buy: live?.buy ?? '…',
-      sell: live?.sell ?? '…',
-    }
-  }),
-)
+const dollar = computed(() => {
+  const live = board.value?.rates.find((item) => item.currency === 'USD')
+  return { buy: live?.buy ?? '…', sell: live?.sell ?? '…' }
+})
 
 const shopTrack = ref<HTMLElement | null>(null)
 const shopIndex = ref(0)
@@ -244,15 +238,13 @@ async function send() {
     <section id="rates" class="chapter">
       <div class="chapter-head">
         <h2>{{ labels[locale].rateTitle }}</h2>
+        <p>{{ labels[locale].rateBasis }}</p>
       </div>
-      <div class="rate-row">
-        <article v-for="rate in shownRates" :key="rate.currency">
-          <strong>{{ rate.currency }}</strong>
-          <small>{{ rate.name[locale] }}</small>
-          <p><b>{{ labels[locale].buy }}</b> {{ rate.buy }}</p>
-          <p><b>{{ labels[locale].sell }}</b> {{ rate.sell }}</p>
-        </article>
-      </div>
+      <article class="dollar-rate">
+        <strong>1 USD</strong>
+        <p><b>{{ labels[locale].buy }}</b> {{ dollar.buy }} {{ labels[locale].kip }}</p>
+        <p><b>{{ labels[locale].sell }}</b> {{ dollar.sell }} {{ labels[locale].kip }}</p>
+      </article>
     </section>
 
     <section id="time" class="chapter">
