@@ -24,7 +24,7 @@ img { max-width: 100%; display: block; }
   padding: 0.9rem 4vw;
   background: linear-gradient(#070707, rgba(7, 7, 7, 0.72) 70%, transparent);
 }
-.wordmark { font-family: "Bebas Neue", sans-serif; font-size: 2rem; letter-spacing: 0.08em; }
+.wordmark { font-family: "Bebas Neue", sans-serif; font-size: 2rem; letter-spacing: 0.08em; white-space: nowrap; }
 .wordmark span { color: #e10600; }
 .campaign-nav nav { display: flex; gap: 1.2rem; flex: 1; justify-content: center; overflow: auto; }
 .campaign-nav nav a { color: #d9d3c7; font-size: 0.82rem; font-weight: 700; white-space: nowrap; }
@@ -35,6 +35,7 @@ img { max-width: 100%; display: block; }
   color: #f4efe6;
   padding: 0.35rem 0.55rem;
   font-weight: 700;
+  white-space: nowrap;
 }
 .nav-tools button.on, .admin-link { color: #e10600; }
 .menu { display: none; }
@@ -127,16 +128,19 @@ h2 {
 .order-block { text-align: center; }
 .order-block h3 { margin-bottom: 0.4rem; font-family: inherit; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; }
 .order-block p { max-width: 46rem; margin-inline: auto; color: #c9c2b6; }
-.shot-row {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(240px, 300px);
-  gap: 1rem;
-  overflow-x: auto;
-  padding-bottom: 0.4rem;
+.shot-stage { display: grid; justify-items: center; margin-top: 1.6rem; }
+.shot-stage figure { margin: 0; }
+.shot-stage img {
+  width: auto;
+  height: auto;
+  max-width: min(86vw, 340px);
+  max-height: min(68vh, 620px);
+  margin-inline: auto;
+  background: transparent;
+  animation: shot-in 0.35s ease;
 }
-.shot-row img { width: 100%; height: 520px; object-fit: contain; background: #141414; }
-.shot-row figcaption { margin-top: 0.55rem; color: #c9c2b6; text-align: center; }
+.shot-stage figcaption { max-width: 28rem; margin: 0.9rem auto 0; color: #c9c2b6; text-align: center; }
+@keyframes shot-in { from { opacity: 0; } to { opacity: 1; } }
 
 .film {
   display: grid;
@@ -215,11 +219,14 @@ footer { display: flex; justify-content: center; gap: 2rem; padding: 2rem 6vw 3r
 }
 
 @media (max-width: 980px) {
+  .campaign-nav { gap: 0.6rem; }
+  .wordmark { font-size: 1.45rem; }
+  .nav-tools button, .menu { padding: 0.35rem 0.35rem; font-size: 0.9rem; }
+  .chapter { scroll-margin-top: 4.5rem; }
   .campaign-nav nav { display: none; position: absolute; top: 100%; left: 0; right: 0; transform: none; padding: 1rem 4vw 1.4rem; background: #070707; flex-direction: column; align-items: center; }
   .campaign-nav nav.open { display: flex; }
   .hero-shade { background: linear-gradient(#070707, rgba(7,7,7,0.45) 40%, #070707); }
   .menu { display: inline-flex; }
   .part-row, .stat-row, .ban-grid, .rate-row, .schedule, .field-row, .split, .admin-grid, .inline-form, .table-row, .inquiry-row { grid-template-columns: 1fr; }
-  .shot-row img { height: 420px; }
   .film img { height: 320px; }
 }
