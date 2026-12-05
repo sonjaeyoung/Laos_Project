@@ -2,9 +2,9 @@
 
 KD Express Korea-to-Laos purchasing and delivery guide website built from the provided Lao PPT. The app provides a responsive public website, Lao/English/Korean language switching, a product-link inquiry form, and a password-protected admin page for editing content.
 
-## 포트폴리오 / Portfolio
+## Portfolio / 포트폴리오
 
-<a href="https://github.com/sonjaeyoung/portfolio" target="_blank" rel="noopener noreferrer">포트폴리오 / Portfolio</a>
+<a href="https://github.com/sonjaeyoung/portfolio" target="_blank" rel="noopener noreferrer">Portfolio / 포트폴리오</a>
 
 ## Stack
 
