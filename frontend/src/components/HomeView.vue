@@ -103,7 +103,6 @@ async function send() {
 
     <section class="chapter shops">
       <div class="chapter-head">
-        <p class="index">01</p>
         <h2>{{ labels[locale].shopsTitle }}</h2>
         <p>{{ labels[locale].shopsBody }}</p>
       </div>
@@ -117,7 +116,6 @@ async function send() {
 
     <section id="order" class="chapter order">
       <div class="chapter-head">
-        <p class="index">02</p>
         <h2>{{ labels[locale].orderTitle }}</h2>
       </div>
       <div class="part-row">
@@ -137,7 +135,6 @@ async function send() {
 
     <section id="fees" class="chapter fees">
       <div class="chapter-head">
-        <p class="index">03</p>
         <h2>{{ labels[locale].feesTitle }}</h2>
         <p>{{ labels[locale].feesNote }}</p>
       </div>
@@ -152,7 +149,6 @@ async function send() {
 
     <section id="restricted" class="chapter">
       <div class="chapter-head">
-        <p class="index">04</p>
         <h2>{{ labels[locale].banTitle }}</h2>
         <p>{{ labels[locale].banNote }}</p>
       </div>
@@ -169,7 +165,6 @@ async function send() {
     <section id="shipping" class="chapter shipping">
       <div class="split">
         <div>
-          <p class="index">05</p>
           <h2>{{ labels[locale].shipTitle }}</h2>
           <ol>
             <li v-for="(step, index) in shipping[locale]" :key="step">
@@ -187,7 +182,6 @@ async function send() {
 
     <section id="rates" class="chapter">
       <div class="chapter-head">
-        <p class="index">06</p>
         <h2>{{ labels[locale].rateTitle }}</h2>
         <p>{{ rateCaption }}</p>
       </div>
@@ -208,7 +202,6 @@ async function send() {
 
     <section id="time" class="chapter">
       <div class="chapter-head">
-        <p class="index">07</p>
         <h2>{{ labels[locale].timeTitle }}</h2>
       </div>
       <ul class="plain-list">
@@ -225,7 +218,6 @@ async function send() {
 
     <section id="policy" class="chapter">
       <div class="chapter-head">
-        <p class="index">08</p>
         <h2>{{ labels[locale].policyTitle }}</h2>
       </div>
       <ol class="policy-list">
@@ -238,7 +230,6 @@ async function send() {
 
     <section id="members" class="chapter">
       <div class="chapter-head">
-        <p class="index">09</p>
         <h2>{{ labels[locale].memberTitle }}</h2>
         <p>{{ labels[locale].memberBody }}</p>
       </div>
@@ -267,7 +258,6 @@ async function send() {
 
     <section id="request" class="chapter request">
       <div class="chapter-head">
-        <p class="index">10</p>
         <h2>{{ labels[locale].requestTitle }}</h2>
         <p>{{ labels[locale].requestBody }}</p>
       </div>
