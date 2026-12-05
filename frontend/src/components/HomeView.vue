@@ -54,7 +54,7 @@ async function send() {
     </header>
 
     <section id="top" class="hero chapter">
-      <img class="hero-photo" src="/ppt/image39.png" alt="" />
+      <img class="hero-photo" src="/made/kd-hero-route.jpg" :alt="labels[locale].heroTitle" />
       <div class="hero-shade"></div>
       <div class="hero-copy">
         <p class="kicker">{{ labels[locale].heroKicker }}</p>
@@ -105,6 +105,7 @@ async function send() {
         <h2>{{ labels[locale].feesTitle }}</h2>
         <p>{{ labels[locale].feesNote }}</p>
       </div>
+      <figure class="section-photo"><img src="/made/kd-fees-parcel.jpg" :alt="labels[locale].feesTitle" /></figure>
       <div class="stat-row">
         <article v-for="card in labels[locale].feeCards" :key="card[0]">
           <strong>{{ card[0] }}</strong>
@@ -119,6 +120,7 @@ async function send() {
         <h2>{{ labels[locale].banTitle }}</h2>
         <p>{{ labels[locale].banNote }}</p>
       </div>
+      <figure class="section-photo"><img src="/made/kd-restricted-air.jpg" :alt="labels[locale].banTitle" /></figure>
       <div class="ban-grid">
         <article v-for="(item, index) in restricted[locale]" :key="item.title">
           <span>0{{ index + 1 }}</span>
@@ -141,7 +143,7 @@ async function send() {
           </ol>
         </div>
         <figure>
-          <img src="/ppt/image39.png" :alt="labels[locale].shipCaption" />
+          <img src="/made/kd-shipping-flow.jpg" :alt="labels[locale].shipCaption" />
           <figcaption>{{ labels[locale].shipCaption }}</figcaption>
         </figure>
       </div>
@@ -171,6 +173,7 @@ async function send() {
       <ul class="plain-list">
         <li v-for="note in labels[locale].timeNotes" :key="note">{{ note }}</li>
       </ul>
+      <figure class="section-photo"><img src="/made/kd-delivery-window.jpg" :alt="labels[locale].timeTitle" /></figure>
       <div class="schedule">
         <article v-for="stop in schedule[locale]" :key="stop.when">
           <h3>{{ stop.when }}</h3>
@@ -198,6 +201,7 @@ async function send() {
         <h2>{{ labels[locale].memberTitle }}</h2>
         <p>{{ labels[locale].memberBody }}</p>
       </div>
+      <figure class="section-photo member-photo"><img src="/made/kd-member-card.jpg" :alt="labels[locale].memberTitle" /></figure>
       <div class="table-scroll">
         <table>
           <thead>
