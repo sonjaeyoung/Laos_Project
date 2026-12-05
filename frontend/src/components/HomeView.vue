@@ -483,8 +483,20 @@ async function send() {
       <div class="chapter-head">
         <h2>{{ labels[locale].requestTitle }}</h2>
         <p>{{ labels[locale].requestBody }}</p>
-        <button type="button" class="red-button" @click="openInquiry">{{ labels[locale].cta }}</button>
       </div>
+      <form class="request-form" @submit.prevent="send">
+        <input v-model="form.customerName" required :placeholder="labels[locale].name" :aria-label="labels[locale].name" autocomplete="name" />
+        <input v-model="form.phone" required :placeholder="labels[locale].phone" :aria-label="labels[locale].phone" autocomplete="tel" />
+        <label class="member-number">
+          <span>{{ labels[locale].memberNumber }}</span>
+          <input v-model="form.memberNumber" maxlength="80" placeholder="KDEX0018" :aria-label="labels[locale].memberNumber" autocomplete="off" />
+        </label>
+        <input v-model="form.productUrl" required type="url" placeholder="https://" aria-label="URL" />
+        <textarea v-model="form.note" :placeholder="labels[locale].note" :aria-label="labels[locale].note"></textarea>
+        <button class="red-button" type="submit" :disabled="sending">{{ labels[locale].send }}</button>
+        <p v-if="sent" class="ok">{{ labels[locale].sent }}</p>
+        <p v-if="error" class="bad">{{ error }}</p>
+      </form>
     </section>
 
     <Teleport to="body">
@@ -502,7 +514,7 @@ async function send() {
             </label>
             <input v-model="form.productUrl" required type="url" placeholder="https://" aria-label="URL" />
             <textarea v-model="form.note" :placeholder="labels[locale].note" :aria-label="labels[locale].note"></textarea>
-            <button class="red-button" :disabled="sending">{{ labels[locale].send }}</button>
+            <button class="red-button" type="submit" :disabled="sending">{{ labels[locale].send }}</button>
             <p v-if="sent" class="ok">{{ labels[locale].sent }}</p>
             <p v-if="error" class="bad">{{ error }}</p>
           </form>
