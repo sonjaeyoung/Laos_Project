@@ -189,6 +189,86 @@ const hero = computed(() => content.value.sections.find((section) => section.slu
 const inquirySection = computed(() => content.value.sections.find((section) => section.slug === 'inquiry'))
 const mainSections = computed(() => content.value.sections.filter((section) => !['hero', 'inquiry'].includes(section.slug)))
 
+const sectionVisuals: Record<string, string[]> = {
+  'shopping-sites': ['/ppt-media/ppt-03.png', '/ppt-media/ppt-04.png'],
+  'how-to-order': ['/visuals/order-steps.svg', '/ppt-media/ppt-06.jpg', '/ppt-media/ppt-12.jpg'],
+  fees: ['/visuals/rates.svg', '/ppt-media/ppt-21.png'],
+  'restricted-items': ['/visuals/restricted-items.svg'],
+  'shipping-process': ['/visuals/shipping-timeline.svg', '/ppt-media/ppt-35.jpg'],
+  'delivery-time': ['/visuals/shipping-timeline.svg', '/ppt-media/ppt-36.jpg'],
+  membership: ['/ppt-media/ppt-37.jpg'],
+}
+
+const pptGallery = [
+  '/ppt-media/ppt-06.jpg',
+  '/ppt-media/ppt-12.jpg',
+  '/ppt-media/ppt-13.jpg',
+  '/ppt-media/ppt-14.jpg',
+  '/ppt-media/ppt-15.jpg',
+  '/ppt-media/ppt-16.jpg',
+  '/ppt-media/ppt-17.jpg',
+  '/ppt-media/ppt-18.jpg',
+  '/ppt-media/ppt-21.png',
+  '/ppt-media/ppt-35.jpg',
+  '/ppt-media/ppt-36.jpg',
+  '/ppt-media/ppt-37.jpg',
+]
+
+const structuredSteps: Record<string, Record<Locale, string[]>> = {
+  'how-to-order': {
+    lo: [
+      'ໃຊ້ Translate ເພື່ອຊ່ວຍແປໜ້າເວັບເກົາຫຼີເປັນພາສາລາວ.',
+      'ເລືອກ Category ແລະ ເລືອກສິນຄ້າທີ່ຕ້ອງການ.',
+      'ເລືອກສີ, ຂະໜາດ, ຈຳນວນ ແລະ ກວດລາຄາກ່ອນສົ່ງຄຳຂໍ.',
+      'ບັນທຶກ URL ແລະ ສົ່ງໃຫ້ພະນັກງານ KD Express.',
+      'ຢືນຢັນຂໍ້ມູນ ແລະ ຊຳລະເງິນຕາມທີ່ພະນັກງານແນະນຳ.',
+    ],
+    en: [
+      'Use a translation tool to understand the Korean shopping page.',
+      'Open the category and choose the product you want.',
+      'Select color, size, quantity, and check the price before requesting purchase.',
+      'Copy the product URL and send it to KD Express staff.',
+      'Confirm the details and complete payment with staff guidance.',
+    ],
+  },
+  'shipping-process': {
+    lo: [
+      'ລູກຄ້າສົ່ງລິ້ງສິນຄ້າຈາກເວັບໄຊເກົາຫຼີ.',
+      'KD Express ກວດສອບວ່າສາມາດຊື້ໄດ້ ແລະ ຄຳນວນຄ່າໃຊ້ຈ່າຍ.',
+      'ລູກຄ້າໂອນເງິນຕາມອັດຕາ BCEL ພາຍໃນ 2 ຊົ່ວໂມງ.',
+      'ສິນຄ້າຖືກຈັດສົ່ງຈາກເກົາຫຼີ ແລະ ເຊື່ອມຕໍ່ຂົນສົ່ງພາຍໃນລາວ.',
+    ],
+    en: [
+      'Customer sends a Korean product link to KD Express.',
+      'KD Express checks availability and calculates the total cost.',
+      'Customer transfers payment using the BCEL rate within 2 hours.',
+      'Goods are shipped from Korea and connected to domestic delivery in Laos.',
+    ],
+  },
+  'delivery-time': {
+    lo: [
+      'ການຈັດສົ່ງພາຍໃນເກົາຫຼີໂດຍປົກກະຕິໃຊ້ເວລາ 2-3 ວັນ.',
+      'ສິນຄ້າສັ່ງທຳພິເສດ ຫຼື ນຳເຂົ້າອາດໃຊ້ 15-20 ວັນ.',
+      'ສິນຄ້າຮອດສາງພຸດ/ພະຫັດເຊົ້າ ຈະຂົນສົ່ງຖ້ຽວບິນສຸກ/ຈັນ.',
+      'ຮັບເຄື່ອງໃນລາວປະມານຈັນ/ອັງຄານ ແລະ ສົ່ງຕໍ່ພາຍໃນ.',
+    ],
+    en: [
+      'Domestic delivery inside Korea usually takes 2-3 days.',
+      'Made-to-order or imported products may take 15-20 days.',
+      'Goods arriving by Wednesday/Thursday morning usually fly Friday/Monday.',
+      'Goods are received in Laos around Monday/Tuesday and connected to domestic delivery.',
+    ],
+  },
+}
+
+function visualsFor(section: Section) {
+  return sectionVisuals[section.slug] || []
+}
+
+function stepsFor(section: Section) {
+  return structuredSteps[section.slug]?.[locale.value] || splitBody(tr(section).body)
+}
+
 function tr(section?: Section | null): Translation {
   const empty: Translation = { locale: locale.value, title: '', subtitle: '', body: '' }
   return section?.translations.find((item) => item.locale === locale.value)
@@ -372,11 +452,7 @@ onMounted(async () => {
           </div>
         </div>
         <div class="hero-card">
-          <span class="route-label">KR</span>
-          <div class="route-line"></div>
-          <span class="route-label">LA</span>
-          <strong>{{ content.rate?.servicePercent || 10 }}%</strong>
-          <p>{{ locale === 'lo' ? 'ຄ່າບໍລິການ ແລະ ຂົນສົ່ງ' : 'Purchasing and shipping guide' }}</p>
+          <img src="/visuals/kd-hero.svg" alt="KD Express Korea to Laos delivery" />
         </div>
       </section>
 
@@ -396,6 +472,17 @@ onMounted(async () => {
         </div>
       </section>
 
+      <section class="ppt-gallery-section">
+        <div class="section-heading">
+          <p class="eyebrow">PPT Images</p>
+          <h2>{{ locale === 'lo' ? 'ຮູບພາບຈາກໄຟລ໌ນຳສະເໜີ' : 'Images extracted from the presentation' }}</h2>
+          <p>{{ locale === 'lo' ? 'ນຳຮູບຈາກ PPT ມາໃຊ້ເປັນຕົ້ນສະບັບສຳລັບເວັບໄຊ.' : 'Original PPT screenshots and artwork are included as a source-image gallery for the website draft.' }}</p>
+        </div>
+        <div class="ppt-gallery">
+          <img v-for="image in pptGallery" :key="image" :src="image" alt="KD Express PPT source image" loading="lazy" />
+        </div>
+      </section>
+
       <section v-for="section in mainSections" :key="section.slug" class="content-section" :class="`section-${section.slug}`">
         <div class="section-heading">
           <p class="eyebrow">{{ section.sectionType }}</p>
@@ -403,32 +490,40 @@ onMounted(async () => {
           <p v-if="tr(section).subtitle">{{ tr(section).subtitle }}</p>
         </div>
 
-        <div v-if="section.slug === 'fees' && content.rate" class="rate-grid">
-          <article>
-            <span>{{ locale === 'lo' ? 'ຄ່າບໍລິການ' : 'Service fee' }}</span>
-            <strong>{{ content.rate.servicePercent }}%</strong>
-          </article>
-          <article>
-            <span>{{ locale === 'lo' ? 'ທົ່ວໄປ' : 'General goods' }}</span>
-            <strong>${{ content.rate.generalRateUsd }}/kg</strong>
-          </article>
-          <article>
-            <span>{{ locale === 'lo' ? 'ພິເສດ' : 'Special goods' }}</span>
-            <strong>${{ content.rate.specialRateUsd }}/kg</strong>
-          </article>
-          <article>
-            <span>{{ locale === 'lo' ? 'ຈຳກັດຕໍ່ຄັ້ງ' : 'Max order' }}</span>
-            <strong>${{ content.rate.maxOrderUsd }}</strong>
-          </article>
-        </div>
+        <div class="section-layout">
+          <div class="section-copy">
+            <div v-if="section.slug === 'fees' && content.rate" class="rate-grid">
+              <article>
+                <span>{{ locale === 'lo' ? 'ຄ່າບໍລິການ' : 'Service fee' }}</span>
+                <strong>{{ content.rate.servicePercent }}%</strong>
+              </article>
+              <article>
+                <span>{{ locale === 'lo' ? 'ທົ່ວໄປ' : 'General goods' }}</span>
+                <strong>${{ content.rate.generalRateUsd }}/kg</strong>
+              </article>
+              <article>
+                <span>{{ locale === 'lo' ? 'ພິເສດ' : 'Special goods' }}</span>
+                <strong>${{ content.rate.specialRateUsd }}/kg</strong>
+              </article>
+              <article>
+                <span>{{ locale === 'lo' ? 'ຈຳກັດຕໍ່ຄັ້ງ' : 'Max order' }}</span>
+                <strong>${{ content.rate.maxOrderUsd }}</strong>
+              </article>
+            </div>
 
-        <ol v-if="['how-to-order', 'shipping-process', 'delivery-time'].includes(section.slug)" class="step-list">
-          <li v-for="item in splitBody(tr(section).body)" :key="item">{{ item }}</li>
-        </ol>
-        <div v-else-if="section.slug === 'restricted-items'" class="restricted-grid">
-          <span v-for="item in splitBody(tr(section).body)" :key="item">{{ item }}</span>
+            <ol v-if="['how-to-order', 'shipping-process', 'delivery-time'].includes(section.slug)" class="step-list">
+              <li v-for="item in stepsFor(section)" :key="item">{{ item }}</li>
+            </ol>
+            <div v-else-if="section.slug === 'restricted-items'" class="restricted-grid">
+              <span v-for="item in splitBody(tr(section).body)" :key="item">{{ item }}</span>
+            </div>
+            <p v-else class="section-body">{{ tr(section).body }}</p>
+          </div>
+
+          <aside v-if="visualsFor(section).length" class="visual-stack">
+            <img v-for="image in visualsFor(section)" :key="image" :src="image" :alt="`${tr(section).title} visual`" loading="lazy" />
+          </aside>
         </div>
-        <p v-else class="section-body">{{ tr(section).body }}</p>
       </section>
 
       <section id="inquiry" class="inquiry-section">

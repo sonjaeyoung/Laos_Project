@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" role="img" aria-label="Restricted items illustration">
+  <rect width="900" height="560" rx="36" fill="#fff1f2"/>
+  <text x="70" y="82" font-family="Arial" font-size="42" font-weight="900" fill="#14213d">Restricted air cargo</text>
+  <g transform="translate(95 150)" font-family="Arial" font-weight="800" fill="#14213d">
+    <g><rect width="180" height="120" rx="28" fill="#fff"/><text x="62" y="70" font-size="42">⚠</text><text x="42" y="105" font-size="20">Explosives</text></g>
+    <g transform="translate(235 0)"><rect width="180" height="120" rx="28" fill="#fff"/><text x="62" y="70" font-size="42">🔥</text><text x="34" y="105" font-size="20">Flammable</text></g>
+    <g transform="translate(470 0)"><rect width="180" height="120" rx="28" fill="#fff"/><text x="62" y="70" font-size="42">🔋</text><text x="42" y="105" font-size="20">Battery</text></g>
+    <g transform="translate(0 170)"><rect width="180" height="120" rx="28" fill="#fff"/><text x="62" y="70" font-size="42">☣</text><text x="58" y="105" font-size="20">Toxic</text></g>
+    <g transform="translate(235 170)"><rect width="180" height="120" rx="28" fill="#fff"/><text x="62" y="70" font-size="42">🧯</text><text x="70" y="105" font-size="20">Gas</text></g>
+    <g transform="translate(470 170)"><rect width="180" height="120" rx="28" fill="#fff"/><text x="62" y="70" font-size="42">🧪</text><text x="34" y="105" font-size="20">Chemicals</text></g>
+  </g>
+</svg>
