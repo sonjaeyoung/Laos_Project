@@ -159,7 +159,7 @@ async function send() {
             <img src="/flags/laos.svg" alt="" />
           </button>
           <button type="button" class="lang-flag" :class="{ on: locale === 'en' }" aria-label="English" :aria-pressed="locale === 'en'" @click="setLocale('en')">
-            <img src="/flags/uk.svg" alt="" />
+            <img src="/flags/usa.svg" alt="" />
           </button>
           <button type="button" class="lang-flag" :class="{ on: locale === 'ko' }" aria-label="한국어" :aria-pressed="locale === 'ko'" @click="setLocale('ko')">
             <img src="/flags/korea.svg" alt="" />
