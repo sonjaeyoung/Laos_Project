@@ -1,0 +1,454 @@
+<script setup lang="ts">
+import { computed, onMounted, reactive, ref } from 'vue'
+import {
+  deleteShoppingSite,
+  getAdminSections,
+  getInquiries,
+  getPublicContent,
+  getRate,
+  getShoppingSites,
+  login,
+  saveShoppingSite,
+  submitInquiry,
+  updateInquiryStatus,
+  updateRate,
+  updateSection,
+} from './api'
+import type { Inquiry, Locale, PublicContent, Rate, Section, ShoppingSite, Translation } from './types'
+
+const fallbackContent: PublicContent = {
+  sections: [
+    {
+      id: 1,
+      slug: 'hero',
+      sectionType: 'HERO',
+      displayOrder: 1,
+      published: true,
+      translations: [
+        {
+          locale: 'lo',
+          title: 'ບໍລິການສັ່ງຊື້ ແລະ ຂົນສົ່ງສິນຄ້າ ເກົາຫຼີ - ລາວ',
+          subtitle: 'KD Express ບໍລິການສັ່ງຊື້ - ຂົນສົ່ງສິນຄ້າຢ່າງມືອາຊີບ',
+          body: 'ຄູ່ມືການນຳໃຊ້ບໍລິການ KD Express ສຳລັບລູກຄ້າທີ່ຕ້ອງການຊື້ສິນຄ້າຈາກເວັບໄຊເກົາຫຼີ ແລະ ຈັດສົ່ງມາລາວ.',
+          ctaLabel: 'ສົ່ງລິ້ງສິນຄ້າ',
+          ctaHref: '#inquiry',
+        },
+        {
+          locale: 'en',
+          title: 'Korea-to-Laos Shopping and Delivery Service',
+          subtitle: 'KD Express professional purchasing and delivery support',
+          body: 'A practical guide for customers who want to buy products from Korean shopping websites and ship them safely to Laos through KD Express.',
+          ctaLabel: 'Send a product link',
+          ctaHref: '#inquiry',
+        },
+      ],
+    },
+  ],
+  shoppingSites: [
+    { id: 1, name: 'Gmarket', url: 'https://www.gmarket.co.kr', displayOrder: 1 },
+    { id: 2, name: 'Coupang', url: 'https://www.coupang.com', displayOrder: 2 },
+    { id: 3, name: 'Auction', url: 'https://www.auction.co.kr', displayOrder: 3 },
+    { id: 4, name: 'Naver Shopping', url: 'https://shopping.naver.com', displayOrder: 4 },
+  ],
+  rate: {
+    id: 1,
+    servicePercent: 10,
+    generalRateUsd: 12,
+    specialRateUsd: 16,
+    maxOrderUsd: 150,
+    volumetricFactor: 0.00022,
+    updatedNoteLo: 'ກະລຸນາກວດສອບອັດຕາລ່າສຸດກັບ KD Express.',
+    updatedNoteEn: 'Please confirm the latest rate with KD Express.',
+  },
+}
+
+const locale = ref<Locale>('lo')
+const page = ref<'site' | 'admin'>('site')
+const publicContent = ref<PublicContent | null>(null)
+const publicLoading = ref(true)
+const publicError = ref('')
+const inquirySent = ref(false)
+const inquirySending = ref(false)
+const inquiry = reactive<Inquiry>({ customerName: '', phone: '', productUrl: '', note: '' })
+
+const token = ref(localStorage.getItem('kd_admin_token') || '')
+const adminUsername = ref(localStorage.getItem('kd_admin_username') || '')
+const loginForm = reactive({ username: 'admin', password: 'admin123' })
+const adminError = ref('')
+const adminMessage = ref('')
+const adminLoading = ref(false)
+const adminTab = ref<'content' | 'sites' | 'rates' | 'inquiries'>('content')
+const sections = ref<Section[]>([])
+const selectedSection = ref<Section | null>(null)
+const adminSites = ref<ShoppingSite[]>([])
+const siteDraft = reactive<ShoppingSite>({ name: '', url: '', displayOrder: 1 })
+const rate = ref<Rate | null>(null)
+const inquiries = ref<Inquiry[]>([])
+
+const content = computed(() => publicContent.value || fallbackContent)
+const hero = computed(() => content.value.sections.find((section) => section.slug === 'hero'))
+const inquirySection = computed(() => content.value.sections.find((section) => section.slug === 'inquiry'))
+const mainSections = computed(() => content.value.sections.filter((section) => !['hero', 'inquiry'].includes(section.slug)))
+
+function tr(section?: Section | null): Translation {
+  const empty: Translation = { locale: locale.value, title: '', subtitle: '', body: '' }
+  return section?.translations.find((item) => item.locale === locale.value)
+    || section?.translations.find((item) => item.locale === 'en')
+    || section?.translations[0]
+    || empty
+}
+
+function splitBody(body: string) {
+  return body
+    .split(/(?=\d+\.)|\.\s+/)
+    .map((part) => part.trim().replace(/\.$/, ''))
+    .filter(Boolean)
+}
+
+async function loadPublicContent() {
+  publicLoading.value = true
+  publicError.value = ''
+  try {
+    publicContent.value = await getPublicContent()
+  } catch (error) {
+    publicError.value = locale.value === 'lo'
+      ? 'API ບໍ່ພ້ອມໃຊ້ງານ. ກຳລັງສະແດງຂໍ້ມູນຕົວຢ່າງ.'
+      : 'The API is not available. Showing built-in sample content.'
+    publicContent.value = fallbackContent
+  } finally {
+    publicLoading.value = false
+  }
+}
+
+async function sendInquiry() {
+  inquirySending.value = true
+  inquirySent.value = false
+  publicError.value = ''
+  try {
+    await submitInquiry(inquiry)
+    inquiry.customerName = ''
+    inquiry.phone = ''
+    inquiry.productUrl = ''
+    inquiry.note = ''
+    inquirySent.value = true
+  } catch (error) {
+    publicError.value = locale.value === 'lo'
+      ? 'ບໍ່ສາມາດສົ່ງຄຳຂໍໄດ້. ກະລຸນາລອງໃໝ່.'
+      : 'Could not submit the request. Please try again.'
+  } finally {
+    inquirySending.value = false
+  }
+}
+
+async function doLogin() {
+  adminError.value = ''
+  adminLoading.value = true
+  try {
+    const response = await login(loginForm.username, loginForm.password)
+    token.value = response.token
+    adminUsername.value = response.username
+    localStorage.setItem('kd_admin_token', response.token)
+    localStorage.setItem('kd_admin_username', response.username)
+    await loadAdminData()
+  } catch (error) {
+    adminError.value = '로그인에 실패했습니다. 계정 정보를 확인하세요.'
+  } finally {
+    adminLoading.value = false
+  }
+}
+
+function logout() {
+  token.value = ''
+  adminUsername.value = ''
+  localStorage.removeItem('kd_admin_token')
+  localStorage.removeItem('kd_admin_username')
+}
+
+function cloneSection(section: Section) {
+  selectedSection.value = JSON.parse(JSON.stringify(section))
+}
+
+async function loadAdminData() {
+  if (!token.value) return
+  adminError.value = ''
+  adminLoading.value = true
+  try {
+    const [sectionData, siteData, rateData, inquiryData] = await Promise.all([
+      getAdminSections(token.value),
+      getShoppingSites(token.value),
+      getRate(token.value),
+      getInquiries(token.value),
+    ])
+    sections.value = sectionData
+    adminSites.value = siteData
+    rate.value = rateData
+    inquiries.value = inquiryData
+    if (!selectedSection.value && sectionData.length) cloneSection(sectionData[0])
+  } catch (error) {
+    adminError.value = '관리자 데이터를 불러오지 못했습니다. 다시 로그인해 주세요.'
+  } finally {
+    adminLoading.value = false
+  }
+}
+
+async function saveSelectedSection() {
+  if (!token.value || !selectedSection.value) return
+  const saved = await updateSection(token.value, selectedSection.value)
+  sections.value = sections.value.map((section) => (section.id === saved.id ? saved : section))
+  selectedSection.value = JSON.parse(JSON.stringify(saved))
+  adminMessage.value = '콘텐츠 섹션이 저장되었습니다.'
+  await loadPublicContent()
+}
+
+async function saveSite() {
+  if (!token.value) return
+  await saveShoppingSite(token.value, siteDraft)
+  siteDraft.id = undefined
+  siteDraft.name = ''
+  siteDraft.url = ''
+  siteDraft.displayOrder = adminSites.value.length + 1
+  adminSites.value = await getShoppingSites(token.value)
+  await loadPublicContent()
+}
+
+async function removeSite(site: ShoppingSite) {
+  if (!token.value || !site.id) return
+  await deleteShoppingSite(token.value, site.id)
+  adminSites.value = await getShoppingSites(token.value)
+  await loadPublicContent()
+}
+
+function editSite(site: ShoppingSite) {
+  Object.assign(siteDraft, site)
+}
+
+async function saveRate() {
+  if (!token.value || !rate.value) return
+  rate.value = await updateRate(token.value, rate.value)
+  adminMessage.value = '요율 정보가 저장되었습니다.'
+  await loadPublicContent()
+}
+
+async function setInquiryStatus(item: Inquiry, status: string) {
+  if (!token.value || !item.id) return
+  const updated = await updateInquiryStatus(token.value, item.id, status)
+  inquiries.value = inquiries.value.map((current) => (current.id === updated.id ? updated : current))
+}
+
+onMounted(async () => {
+  await loadPublicContent()
+  if (token.value) await loadAdminData()
+})
+</script>
+
+<template>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" @click="page = 'site'">
+        <span class="brand-mark">KD</span>
+        <span>
+          <strong>KD Express</strong>
+          <small>Korea - Laos logistics</small>
+        </span>
+      </a>
+      <nav class="nav-actions">
+        <button class="ghost" :class="{ active: locale === 'lo' }" @click="locale = 'lo'">ລາວ</button>
+        <button class="ghost" :class="{ active: locale === 'en' }" @click="locale = 'en'">EN</button>
+        <button class="pill" @click="page = page === 'site' ? 'admin' : 'site'">
+          {{ page === 'site' ? 'Admin' : 'Website' }}
+        </button>
+      </nav>
+    </header>
+
+    <main v-if="page === 'site'" id="top">
+      <section class="hero-section">
+        <div class="hero-copy">
+          <p class="eyebrow">KD EXPRESS</p>
+          <h1>{{ tr(hero).title }}</h1>
+          <p class="hero-subtitle">{{ tr(hero).subtitle }}</p>
+          <p>{{ tr(hero).body }}</p>
+          <div class="hero-actions">
+            <a class="primary-button" :href="tr(hero).ctaHref || '#inquiry'">{{ tr(hero).ctaLabel || 'Start' }}</a>
+            <button class="secondary-button" @click="loadPublicContent">{{ locale === 'lo' ? 'ໂຫຼດຂໍ້ມູນໃໝ່' : 'Refresh content' }}</button>
+          </div>
+        </div>
+        <div class="hero-card">
+          <span class="route-label">KR</span>
+          <div class="route-line"></div>
+          <span class="route-label">LA</span>
+          <strong>{{ content.rate?.servicePercent || 10 }}%</strong>
+          <p>{{ locale === 'lo' ? 'ຄ່າບໍລິການ ແລະ ຂົນສົ່ງ' : 'Purchasing and shipping guide' }}</p>
+        </div>
+      </section>
+
+      <div v-if="publicLoading" class="notice">{{ locale === 'lo' ? 'ກຳລັງໂຫຼດ...' : 'Loading content...' }}</div>
+      <div v-if="publicError" class="notice warning">{{ publicError }}</div>
+
+      <section class="sites-panel">
+        <div>
+          <p class="eyebrow">Shopping</p>
+          <h2>{{ tr(content.sections.find((section) => section.slug === 'shopping-sites')).title || 'Shopping sites' }}</h2>
+        </div>
+        <div class="site-grid">
+          <a v-for="site in content.shoppingSites" :key="site.name" :href="site.url" target="_blank" rel="noreferrer" class="site-card">
+            <strong>{{ site.name }}</strong>
+            <small>{{ site.url.replace('https://', '') }}</small>
+          </a>
+        </div>
+      </section>
+
+      <section v-for="section in mainSections" :key="section.slug" class="content-section" :class="`section-${section.slug}`">
+        <div class="section-heading">
+          <p class="eyebrow">{{ section.sectionType }}</p>
+          <h2>{{ tr(section).title }}</h2>
+          <p v-if="tr(section).subtitle">{{ tr(section).subtitle }}</p>
+        </div>
+
+        <div v-if="section.slug === 'fees' && content.rate" class="rate-grid">
+          <article>
+            <span>{{ locale === 'lo' ? 'ຄ່າບໍລິການ' : 'Service fee' }}</span>
+            <strong>{{ content.rate.servicePercent }}%</strong>
+          </article>
+          <article>
+            <span>{{ locale === 'lo' ? 'ທົ່ວໄປ' : 'General goods' }}</span>
+            <strong>${{ content.rate.generalRateUsd }}/kg</strong>
+          </article>
+          <article>
+            <span>{{ locale === 'lo' ? 'ພິເສດ' : 'Special goods' }}</span>
+            <strong>${{ content.rate.specialRateUsd }}/kg</strong>
+          </article>
+          <article>
+            <span>{{ locale === 'lo' ? 'ຈຳກັດຕໍ່ຄັ້ງ' : 'Max order' }}</span>
+            <strong>${{ content.rate.maxOrderUsd }}</strong>
+          </article>
+        </div>
+
+        <ol v-if="['how-to-order', 'shipping-process', 'delivery-time'].includes(section.slug)" class="step-list">
+          <li v-for="item in splitBody(tr(section).body)" :key="item">{{ item }}</li>
+        </ol>
+        <div v-else-if="section.slug === 'restricted-items'" class="restricted-grid">
+          <span v-for="item in splitBody(tr(section).body)" :key="item">{{ item }}</span>
+        </div>
+        <p v-else class="section-body">{{ tr(section).body }}</p>
+      </section>
+
+      <section id="inquiry" class="inquiry-section">
+        <div>
+          <p class="eyebrow">Request</p>
+          <h2>{{ tr(inquirySection).title || (locale === 'lo' ? 'ສົ່ງລິ້ງສິນຄ້າ' : 'Send a product link') }}</h2>
+          <p>{{ tr(inquirySection).subtitle }}</p>
+        </div>
+        <form class="inquiry-form" @submit.prevent="sendInquiry">
+          <input v-model="inquiry.customerName" required :placeholder="locale === 'lo' ? 'ຊື່' : 'Name'" />
+          <input v-model="inquiry.phone" required :placeholder="locale === 'lo' ? 'ເບີໂທ' : 'Phone number'" />
+          <input v-model="inquiry.productUrl" required type="url" placeholder="https://" />
+          <textarea v-model="inquiry.note" :placeholder="locale === 'lo' ? 'ສີ, ຂະໜາດ, ຈຳນວນ ຫຼື ໝາຍເຫດ' : 'Color, size, quantity, or notes'"></textarea>
+          <button class="primary-button" :disabled="inquirySending">{{ tr(inquirySection).ctaLabel || 'Submit' }}</button>
+          <p v-if="inquirySent" class="success">{{ locale === 'lo' ? 'ສົ່ງຄຳຂໍແລ້ວ.' : 'Request submitted.' }}</p>
+        </form>
+      </section>
+    </main>
+
+    <main v-else class="admin-page">
+      <section v-if="!token" class="admin-login">
+        <h1>관리자 로그인</h1>
+        <p>초기 계정은 README의 환경변수 안내에 따라 변경할 수 있습니다.</p>
+        <form @submit.prevent="doLogin">
+          <input v-model="loginForm.username" autocomplete="username" placeholder="Username" />
+          <input v-model="loginForm.password" autocomplete="current-password" type="password" placeholder="Password" />
+          <button class="primary-button" :disabled="adminLoading">로그인</button>
+        </form>
+        <p v-if="adminError" class="notice warning">{{ adminError }}</p>
+      </section>
+
+      <section v-else class="admin-dashboard">
+        <div class="admin-header">
+          <div>
+            <p class="eyebrow">Admin</p>
+            <h1>콘텐츠 관리자</h1>
+            <p>{{ adminUsername }} 계정으로 로그인됨</p>
+          </div>
+          <button class="secondary-button" @click="logout">로그아웃</button>
+        </div>
+
+        <div class="tab-row">
+          <button :class="{ active: adminTab === 'content' }" @click="adminTab = 'content'">콘텐츠</button>
+          <button :class="{ active: adminTab === 'sites' }" @click="adminTab = 'sites'">쇼핑몰</button>
+          <button :class="{ active: adminTab === 'rates' }" @click="adminTab = 'rates'">요율</button>
+          <button :class="{ active: adminTab === 'inquiries' }" @click="adminTab = 'inquiries'">문의</button>
+        </div>
+
+        <p v-if="adminLoading" class="notice">관리자 데이터를 불러오는 중...</p>
+        <p v-if="adminError" class="notice warning">{{ adminError }}</p>
+        <p v-if="adminMessage" class="success">{{ adminMessage }}</p>
+
+        <div v-if="adminTab === 'content'" class="admin-grid">
+          <aside class="section-list">
+            <button v-for="section in sections" :key="section.id" :class="{ active: selectedSection?.id === section.id }" @click="cloneSection(section)">
+              {{ section.displayOrder }}. {{ section.slug }}
+            </button>
+          </aside>
+          <form v-if="selectedSection" class="editor-card" @submit.prevent="saveSelectedSection">
+            <label>Section type<input v-model="selectedSection.sectionType" /></label>
+            <label>Display order<input v-model.number="selectedSection.displayOrder" type="number" /></label>
+            <label class="checkbox"><input v-model="selectedSection.published" type="checkbox" /> 공개</label>
+            <div v-for="translation in selectedSection.translations" :key="translation.locale" class="translation-editor">
+              <h3>{{ translation.locale.toUpperCase() }}</h3>
+              <label>Title<input v-model="translation.title" /></label>
+              <label>Subtitle<input v-model="translation.subtitle" /></label>
+              <label>Body<textarea v-model="translation.body" rows="6"></textarea></label>
+              <label>CTA label<input v-model="translation.ctaLabel" /></label>
+              <label>CTA href<input v-model="translation.ctaHref" /></label>
+            </div>
+            <button class="primary-button">섹션 저장</button>
+          </form>
+        </div>
+
+        <div v-if="adminTab === 'sites'" class="editor-card">
+          <form class="inline-form" @submit.prevent="saveSite">
+            <input v-model="siteDraft.name" required placeholder="Name" />
+            <input v-model="siteDraft.url" required placeholder="URL" />
+            <input v-model.number="siteDraft.displayOrder" required type="number" placeholder="Order" />
+            <button class="primary-button">저장</button>
+          </form>
+          <div class="admin-table">
+            <div v-for="site in adminSites" :key="site.id" class="table-row">
+              <span>{{ site.displayOrder }}</span>
+              <strong>{{ site.name }}</strong>
+              <small>{{ site.url }}</small>
+              <button @click="editSite(site)">수정</button>
+              <button @click="removeSite(site)">삭제</button>
+            </div>
+          </div>
+        </div>
+
+        <form v-if="adminTab === 'rates' && rate" class="editor-card" @submit.prevent="saveRate">
+          <label>Service %<input v-model.number="rate.servicePercent" type="number" step="0.01" /></label>
+          <label>General USD/kg<input v-model.number="rate.generalRateUsd" type="number" step="0.01" /></label>
+          <label>Special USD/kg<input v-model.number="rate.specialRateUsd" type="number" step="0.01" /></label>
+          <label>Max order USD<input v-model.number="rate.maxOrderUsd" type="number" step="0.01" /></label>
+          <label>Volumetric factor<input v-model.number="rate.volumetricFactor" type="number" step="0.00001" /></label>
+          <label>Lao note<textarea v-model="rate.updatedNoteLo"></textarea></label>
+          <label>English note<textarea v-model="rate.updatedNoteEn"></textarea></label>
+          <button class="primary-button">요율 저장</button>
+        </form>
+
+        <div v-if="adminTab === 'inquiries'" class="editor-card">
+          <div v-if="!inquiries.length" class="empty-state">문의가 아직 없습니다.</div>
+          <div v-for="item in inquiries" :key="item.id" class="inquiry-row">
+            <div>
+              <strong>{{ item.customerName }}</strong>
+              <p>{{ item.phone }} · {{ item.productUrl }}</p>
+              <small>{{ item.note }}</small>
+            </div>
+            <select :value="item.status" @change="setInquiryStatus(item, ($event.target as HTMLSelectElement).value)">
+              <option>NEW</option>
+              <option>CONTACTED</option>
+              <option>DONE</option>
+            </select>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</template>

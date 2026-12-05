@@ -1,0 +1,18 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: kdexpress
+      POSTGRES_USER: kdexpress
+      POSTGRES_PASSWORD: kdexpress
+    ports:
+      - "15432:5432"
+    volumes:
+      - kdexpress_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kdexpress -d kdexpress"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  kdexpress_pgdata:
