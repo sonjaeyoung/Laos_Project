@@ -118,7 +118,6 @@ async function send() {
     <section id="order" class="chapter order">
       <div class="chapter-head">
         <h2>{{ labels[locale].orderTitle }}</h2>
-        <p>{{ labels[locale].orderNote }}</p>
       </div>
       <div class="order-guide">
         <div class="order-steps">

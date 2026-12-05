@@ -110,8 +110,7 @@ h2 {
 }
 .order-steps button.on { border-top-color: #e10600; }
 .order-steps strong { display: block; font-size: 1.45rem; }
-.order-steps span { display: none; margin-top: 0.45rem; color: #c9c2b6; }
-.order-steps button.on span { display: block; }
+.order-steps span { display: block; margin-top: 0.45rem; color: #c9c2b6; }
 .order-stage img { width: 100%; max-height: 640px; object-fit: contain; background: #111; }
 .order-nav { display: flex; gap: 1.4rem; margin-top: 1rem; }
 .order-nav button {
