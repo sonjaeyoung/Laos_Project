@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { reactive, ref } from 'vue'
-import { submitInquiry } from '../api'
+import { computed, onMounted, reactive, ref } from 'vue'
+import { getExchangeRates, getMarketRates, submitInquiry, type LiveBoard } from '../api'
 import { labels, memberFields, members, orderShots, rates, refund, restricted, schedule, shipping, shops } from '../siteCopy'
 import type { Locale } from '../types'
 
@@ -11,6 +11,42 @@ const menuOpen = ref(false)
 const sending = ref(false)
 const sent = ref(false)
 const error = ref('')
+const board = ref<LiveBoard | null>(null)
+const rateState = ref<'loading' | 'bcel' | 'market' | 'sample'>('loading')
+
+const shownRates = computed(() =>
+  rates.map((rate) => {
+    const live = board.value?.rates.find((item) => item.currency === rate.currency)
+    return live ? { ...rate, buy: live.buy, sell: live.sell } : rate
+  }),
+)
+
+const rateCaption = computed(() => {
+  if (rateState.value === 'loading') return labels[props.locale].rateLoading
+  if (rateState.value === 'market') return labels[props.locale].rateMarket
+  if (rateState.value === 'sample') return labels[props.locale].rateSample
+  return labels[props.locale].rateNote
+})
+
+onMounted(loadRates)
+
+async function loadRates() {
+  rateState.value = 'loading'
+  try {
+    board.value = await getExchangeRates()
+    rateState.value = 'bcel'
+    return
+  } catch {
+    // The published page can still show a live market cross when the Java API is down.
+  }
+  try {
+    board.value = await getMarketRates()
+    rateState.value = 'market'
+  } catch {
+    board.value = null
+    rateState.value = 'sample'
+  }
+}
 const form = reactive({ customerName: '', phone: '', productUrl: '', note: '' })
 
 function setLocale(next: Locale) {
@@ -153,14 +189,23 @@ async function send() {
       <div class="chapter-head">
         <p class="index">06</p>
         <h2>{{ labels[locale].rateTitle }}</h2>
-        <p>{{ labels[locale].rateNote }}</p>
+        <p>{{ rateCaption }}</p>
+        <p v-if="board" class="rate-source">
+          <a :href="board.sourceUrl" target="_blank" rel="noopener">{{ board.source }}</a>
+          · {{ labels[locale].rateAsOf }} {{ board.rateDate }}
+        </p>
       </div>
       <div class="rate-row">
-        <article v-for="rate in rates" :key="rate.currency">
+        <article v-for="rate in shownRates" :key="rate.currency">
           <strong>{{ rate.currency }}</strong>
           <small>{{ rate.name[locale] }}</small>
-          <p><b>{{ labels[locale].buy }}</b> {{ rate.buy }}</p>
-          <p><b>{{ labels[locale].sell }}</b> {{ rate.sell }}</p>
+          <template v-if="rateState === 'market'">
+            <p><b>LAK</b> {{ rate.buy }}</p>
+          </template>
+          <template v-else>
+            <p><b>{{ labels[locale].buy }}</b> {{ rate.buy }}</p>
+            <p><b>{{ labels[locale].sell }}</b> {{ rate.sell }}</p>
+          </template>
         </article>
       </div>
     </section>

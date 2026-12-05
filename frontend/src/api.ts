@@ -20,8 +20,57 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   return response.json() as Promise<T>
 }
 
+export type LiveBoard = {
+  source: string
+  sourceUrl: string
+  rateDate: string
+  fetchedAt: string
+  quote: string
+  basis: string
+  live: boolean
+  rates: { currency: string; buy: string; sell: string }[]
+}
+
 export function getPublicContent() {
   return request<PublicContent>('/api/public/content')
+}
+
+export function getExchangeRates() {
+  return request<LiveBoard>('/api/public/exchange-rates')
+}
+
+export async function getMarketRates(): Promise<LiveBoard> {
+  const response = await fetch('https://open.er-api.com/v6/latest/USD')
+  if (!response.ok) {
+    throw new Error('Market rates are unavailable')
+  }
+  const data = (await response.json()) as {
+    time_last_update_utc: string
+    rates: Record<string, number>
+  }
+  const lakPerUsd = data.rates.LAK
+  const format = (currency: string) => {
+    const foreignPerUsd = currency === 'USD' ? 1 : data.rates[currency]
+    const kip = lakPerUsd / foreignPerUsd
+    return new Intl.NumberFormat('en-US', {
+      minimumFractionDigits: currency === 'KRW' ? 2 : 2,
+      maximumFractionDigits: currency === 'KRW' ? 2 : 2,
+    }).format(kip)
+  }
+  return {
+    source: 'open.er-api.com',
+    sourceUrl: 'https://www.exchangerate-api.com',
+    rateDate: data.time_last_update_utc,
+    fetchedAt: new Date().toISOString(),
+    quote: 'LAK',
+    basis: 'market mid-rate',
+    live: false,
+    rates: ['USD', 'KRW', 'THB', 'EUR'].map((currency) => ({
+      currency,
+      buy: format(currency),
+      sell: format(currency),
+    })),
+  }
 }
 
 export function submitInquiry(inquiry: Inquiry) {
