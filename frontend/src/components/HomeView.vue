@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, reactive, ref, watch } from 'vue'
 import { getExchangeRates, submitInquiry, type LiveBoard } from '../api'
-import { labels, memberFields, members, orderGuide, rates, refund, restricted, schedule, shipping, shops } from '../siteCopy'
+import { labels, memberFields, members, orderGuide, rateBasisLine, rates, refund, restricted, schedule, shipping, shops } from '../siteCopy'
 import type { Locale } from '../types'
 
 const props = defineProps<{ locale: Locale }>()
@@ -312,7 +312,7 @@ async function send() {
     <section id="rates" class="chapter">
       <div class="chapter-head">
         <h2>{{ labels[locale].rateTitle }}</h2>
-        <p>{{ labels[locale].rateBasis }}</p>
+        <p>{{ rateBasisLine(locale, board?.rateDate) }}</p>
       </div>
       <div class="rate-row">
         <article v-for="rate in shownRates" :key="rate.currency">

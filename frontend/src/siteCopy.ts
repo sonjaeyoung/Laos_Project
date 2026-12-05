@@ -371,3 +371,13 @@ export const labels = {
     admin: '관리자',
   },
 } as const
+
+const boardDate = /^\d{4}-\d{2}-\d{2}$/
+
+export function rateBasisLine(locale: Locale, rateDate?: string | null): string {
+  const date = rateDate?.trim() ?? ''
+  if (!boardDate.test(date)) return labels[locale].rateBasis
+  if (locale === 'ko') return `${date} 기준 1달러 기준`
+  if (locale === 'en') return `${date} basis, per 1 US dollar`
+  return `${date} ຕໍ່ 1 ໂດລາສະຫະລັດ`
+}
