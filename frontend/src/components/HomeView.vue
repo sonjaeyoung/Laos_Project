@@ -174,8 +174,7 @@ async function send() {
           </ol>
         </div>
         <figure>
-          <img src="/made/kd-shipping-flow.jpg" :alt="labels[locale].shipCaption" />
-          <figcaption>{{ labels[locale].shipCaption }}</figcaption>
+          <img src="/made/kd-shipping-flow.jpg" :alt="labels[locale].shipTitle" />
         </figure>
       </div>
     </section>
