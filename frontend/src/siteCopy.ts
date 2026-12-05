@@ -10,52 +10,32 @@ export const shops = [
   { name: 'SSG.COM', url: 'https://www.ssg.com' },
 ]
 
-type Shot = Record<Locale, string> & { src: string }
-
-export const orderShots: Shot[] = [
-  {
-    src: '/ppt/image12.jpg',
-    lo: 'ໃຊ້ Translate ມຸມເທິງຂວາ ແລ້ວເລືອກພາສາ.',
-    en: 'Use Translate at the top right and choose a language.',
-    ko: '오른쪽 위 번역을 열고 언어를 선택합니다.',
-  },
-  {
-    src: '/ppt/image13.jpg',
-    lo: 'ຕັ້ງຄ່າການແປໜ້າເວັບ. ເວັບໄຊບໍ່ໄດ້ແປເອງ, ໃຫ້ໃຊ້ Google Translate.',
-    en: 'Set page translation. The shop does not translate itself; use Google Translate or another tool.',
-    ko: '페이지 번역을 설정합니다. 쇼핑몰 자체 번역이 아니면 Google Translate를 사용합니다.',
-  },
-  {
-    src: '/ppt/image14.jpg',
-    lo: 'ເປີດໜ້າຫຼັກ ແລ້ວເບິ່ງ Category ທາງເທິງຊ້າຍ.',
-    en: 'Open the shop home and use Category at the top left.',
-    ko: '쇼핑몰 첫 화면에서 왼쪽 위 카테고리를 확인합니다.',
-  },
-  {
-    src: '/ppt/image16.jpg',
-    lo: 'ເລືອກສິນຄ້າ ແລະ ເຂົ້າໜ້າລາຍລະອຽດ.',
-    en: 'Choose a product and open its detail page.',
-    ko: '상품을 고르고 상세 페이지로 들어갑니다.',
-  },
-  {
-    src: '/ppt/image17.jpg',
-    lo: 'ກວດສີ, ຂະໜາດ, ຈຳນວນ, ລາຄາ. ຈາກນັ້ນກົດໄອຄອນແບ່ງປັນ.',
-    en: 'Check color, size, quantity, and price, then tap the share icon.',
-    ko: '색상, 사이즈, 수량, 가격을 확인하고 공유 아이콘을 누릅니다.',
-  },
-  {
-    src: '/ppt/image19.jpg',
-    lo: 'ໃນໜ້າຕ່າງຮ່ວມແບ່ງ (공유하기) ໃຫ້ຄັດລອກ URL.',
-    en: 'In the Share window, copy the product URL.',
-    ko: '공유하기 창에서 상품 URL을 복사합니다.',
-  },
-  {
-    src: '/ppt/image20.jpg',
-    lo: 'ສົ່ງ URL ໃຫ້ພະນັກງານ KD Express ເພື່ອສັ່ງຊື້ ແລະ ຊຳລະເງິນ.',
-    en: 'Send the URL to KD Express so staff can purchase and arrange payment.',
-    ko: '복사한 링크를 KD Express에 보내 구매와 결제를 진행합니다.',
-  },
-]
+export const orderSteps: Record<Locale, { title: string; body: string; image: string }[]> = {
+  lo: [
+    { title: 'ເປີດເວັບໄຊ', body: 'ເລືອກ Gmarket, Coupang, Auction, Naver, Musinsa, 11st ຫຼື SSG.COM.', image: '/made/kd-order-open.jpg' },
+    { title: 'ແປເປັນພາສາລາວ', body: 'ກົດ Translate ມຸມເທິງຂວາ ແລ້ວເລືອກພາສາລາວ. ເວັບໄຊບໍ່ໄດ້ແປເອງ, ໃຫ້ໃຊ້ Google Translate.', image: '/made/kd-order-translate.jpg' },
+    { title: 'ເລືອກຈາກ Category', body: 'ກົດ Category ມຸມເທິງຊ້າຍ, ເລືອກສິນຄ້າ, ແລ້ວເຂົ້າໜ້າລາຍລະອຽດ.', image: '/made/kd-order-category.jpg' },
+    { title: 'ກຳນົດສີ ຂະໜາດ ຈຳນວນ', body: 'ເລືອກສີ, ຂະໜາດ, ຈຳນວນ ແລ້ວໃສ່ກະຕ່າ ຫຼື ສັ່ງຊື້ເລີຍ. ກວດລາຍລະອຽດ ແລະ ລາຄາ.', image: '/made/kd-order-options.jpg' },
+    { title: 'ຄັດລອກລິ້ງ', body: 'ກົດແບ່ງປັນ ແລ້ວຄັດລອກ URL ຂອງໜ້າສິນຄ້າ.', image: '/made/kd-order-share.jpg' },
+    { title: 'ສົ່ງໃຫ້ KD Express', body: 'ຢືນຢັນສິນຄ້າ, ລາຄາ ແລະ ຈຳນວນອີກຄັ້ງ. ຈາກນັ້ນສົ່ງລິ້ງເພື່ອໃຫ້ສັ່ງຊື້ ແລະ ຊຳລະເງິນ.', image: '/made/kd-order-send.jpg' },
+  ],
+  en: [
+    { title: 'Open a shop', body: 'Choose Gmarket, Coupang, Auction, Naver, Musinsa, 11st, or SSG.COM.', image: '/made/kd-order-open.jpg' },
+    { title: 'Translate into Lao', body: 'Tap Translate at the top right and choose Lao. The shop does not translate itself, so use Google Translate.', image: '/made/kd-order-translate.jpg' },
+    { title: 'Pick a category', body: 'Open Category at the top left, choose a product, and enter its detail page.', image: '/made/kd-order-category.jpg' },
+    { title: 'Set color, size, quantity', body: 'Choose color, size, and quantity, then add it to the cart or buy it directly. Check the details and the price.', image: '/made/kd-order-options.jpg' },
+    { title: 'Copy the link', body: 'Tap share and copy the product page URL.', image: '/made/kd-order-share.jpg' },
+    { title: 'Send it to KD Express', body: 'Confirm the product, price, and quantity once more, then send the link so staff can purchase it and arrange payment.', image: '/made/kd-order-send.jpg' },
+  ],
+  ko: [
+    { title: '쇼핑몰을 연다', body: 'Gmarket, Coupang, Auction, Naver, Musinsa, 11번가, SSG.COM 중에서 원하는 곳을 엽니다.', image: '/made/kd-order-open.jpg' },
+    { title: '라오어로 번역한다', body: '오른쪽 위 번역을 눌러 라오어를 고릅니다. 쇼핑몰이 직접 번역하지 않으면 Google Translate를 사용합니다.', image: '/made/kd-order-translate.jpg' },
+    { title: '카테고리에서 고른다', body: '왼쪽 위 카테고리를 누르고 상품을 고른 뒤 상세 페이지로 들어갑니다.', image: '/made/kd-order-category.jpg' },
+    { title: '색상, 사이즈, 수량을 정한다', body: '색상, 사이즈, 수량을 고르고 장바구니에 담거나 바로 주문합니다. 내용과 가격이 맞는지 확인합니다.', image: '/made/kd-order-options.jpg' },
+    { title: '링크를 복사한다', body: '공유하기를 눌러 상품 페이지 URL을 복사합니다.', image: '/made/kd-order-share.jpg' },
+    { title: 'KD Express에 보낸다', body: '상품, 가격, 수량을 한 번 더 확인한 뒤 링크를 보내 구매와 결제를 진행합니다.', image: '/made/kd-order-send.jpg' },
+  ],
+}
 
 export const restricted: Record<Locale, { title: string; body: string }[]> = {
   lo: [
@@ -221,11 +201,9 @@ export const labels = {
     shopsTitle: 'ເວັບໄຊສຳລັບສັ່ງຊື້',
     shopsBody: 'ເຂົ້າເວັບໄຊທີ່ສົນໃຈ, ບັນທຶກສິນຄ້າ, ແລ້ວສົ່ງລິ້ງໃຫ້ພະນັກງານ.',
     orderTitle: 'ວິທີການສັ່ງຊື້',
-    orderParts: [
-      ['ພາກທີ 1', 'ແປໜ້າເວັບ, ເປີດ Category, ແລ້ວເລືອກສິນຄ້າ.'],
-      ['ພາກທີ 2', 'ເລືອກສີ ຂະໜາດ ຈຳນວນ, ກວດລາຄາ, ແລ້ວບັນທຶກ URL.'],
-      ['ພາກທີ 3', 'ຢືນຢັນລາຄາ ແລະ ຈຳນວນອີກຄັ້ງ ກ່ອນສົ່ງໃຫ້ KD Express.'],
-    ],
+    orderNote: 'ເລືອກຂັ້ນຕອນເພື່ອເບິ່ງຮູບທີ່ກົງກັນ. ການແປພາສາໃຊ້ Google Translate.',
+    orderPrev: 'ກ່ອນໜ້າ',
+    orderNext: 'ຕໍ່ໄປ',
     feesTitle: 'ຄ່າບໍລິການ',
     feesNote: 'ຄ່າບໍລິການສັ່ງຊື້ ແລະ ຄ່າຂົນສົ່ງ = 10% ຂອງມູນຄ່າສິນຄ້າ. ຖ້າຄ່າຂົນສົ່ງຕົວຈິງສູງກວ່າ 10% ຈະຄິດເພີ່ມ. ນ້ຳໜັກປະລິມາດ = ກວ້າງ x ຍາວ x ສູງ x 0.00022. ໃຊ້ຄ່າທີ່ສູງກວ່າລະຫວ່າງນ້ຳໜັກຈິງ ແລະ ນ້ຳໜັກປະລິມາດ. ໂອນເງິນພາຍໃນ 2 ຊົ່ວໂມງ. ຄ່າບໍລິການລວມຢູ່ໃນຄ່າຂົນສົ່ງແລ້ວ.',
     feeCards: [
@@ -278,11 +256,9 @@ export const labels = {
     shopsTitle: 'Shops for ordering',
     shopsBody: 'Open the shop you want, save the product, and send the link to staff.',
     orderTitle: 'How to order',
-    orderParts: [
-      ['Part 1', 'Translate the page, open Category, then choose the product.'],
-      ['Part 2', 'Select color, size, and quantity, check the price, and save the URL.'],
-      ['Part 3', 'Confirm price and quantity again before sending it to KD Express.'],
-    ],
+    orderNote: 'Choose a step to see its picture. Translation uses Google Translate.',
+    orderPrev: 'Previous',
+    orderNext: 'Next',
     feesTitle: 'Service fees',
     feesNote: 'Purchase service and shipping equal 10% of the product value. A higher real shipping cost is charged separately. Volumetric weight = width x length x height x 0.00022. The higher of actual and volumetric weight is used. Pay within 2 hours. The purchase service fee is already included in the shipping fee.',
     feeCards: [
@@ -335,11 +311,9 @@ export const labels = {
     shopsTitle: '주문에 쓰는 쇼핑몰',
     shopsBody: '원하는 쇼핑몰에 들어가 상품을 저장한 뒤 링크를 직원에게 보냅니다.',
     orderTitle: '주문 방법',
-    orderParts: [
-      ['1부', '페이지를 번역하고 카테고리를 연 다음 상품을 고릅니다.'],
-      ['2부', '색상, 사이즈, 수량을 정하고 가격을 확인한 뒤 URL을 저장합니다.'],
-      ['3부', '가격과 수량을 다시 확인하고 KD Express에 보냅니다.'],
-    ],
+    orderNote: '단계를 누르면 해당 화면이 바뀝니다. 번역은 Google Translate를 사용합니다.',
+    orderPrev: '이전',
+    orderNext: '다음',
     feesTitle: '비용과 수수료',
     feesNote: '구매 대행과 배송 수수료는 상품 금액의 10%입니다. 실제 배송비가 10%보다 크면 차액을 따로 받습니다. 부피중량 = 가로 x 세로 x 높이 x 0.00022. 실제중량과 부피중량 중 큰 값을 씁니다. 주문 요청 후 2시간 안에 입금합니다. 구매 수수료는 배송비에 포함되어 있습니다.',
     feeCards: [

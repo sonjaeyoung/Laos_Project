@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref } from 'vue'
 import { getExchangeRates, getMarketRates, submitInquiry, type LiveBoard } from '../api'
-import { labels, memberFields, members, orderShots, rates, refund, restricted, schedule, shipping, shops } from '../siteCopy'
+import { labels, memberFields, members, orderSteps, rates, refund, restricted, schedule, shipping, shops } from '../siteCopy'
 import type { Locale } from '../types'
 
 const props = defineProps<{ locale: Locale }>()
 const emit = defineEmits<{ 'update:locale': [Locale]; admin: [] }>()
 
 const menuOpen = ref(false)
+const orderStep = ref(0)
 const sending = ref(false)
 const sent = ref(false)
 const error = ref('')
@@ -117,18 +118,27 @@ async function send() {
     <section id="order" class="chapter order">
       <div class="chapter-head">
         <h2>{{ labels[locale].orderTitle }}</h2>
+        <p>{{ labels[locale].orderNote }}</p>
       </div>
-      <div class="part-row">
-        <article v-for="(part, index) in labels[locale].orderParts" :key="part[0]">
-          <span>0{{ index + 1 }}</span>
-          <h3>{{ part[0] }}</h3>
-          <p>{{ part[1] }}</p>
-        </article>
-      </div>
-      <div class="film">
-        <figure v-for="shot in orderShots" :key="shot.src">
-          <img :src="shot.src" :alt="shot[locale]" />
-          <figcaption>{{ shot[locale] }}</figcaption>
+      <div class="order-guide">
+        <div class="order-steps">
+          <button
+            v-for="(step, index) in orderSteps[locale]"
+            :key="step.title"
+            type="button"
+            :class="{ on: orderStep === index }"
+            @click="orderStep = index"
+          >
+            <strong>{{ step.title }}</strong>
+            <span>{{ step.body }}</span>
+          </button>
+        </div>
+        <figure class="order-stage">
+          <img :src="orderSteps[locale][orderStep].image" :alt="orderSteps[locale][orderStep].title" />
+          <div class="order-nav">
+            <button type="button" @click="orderStep = Math.max(0, orderStep - 1)">{{ labels[locale].orderPrev }}</button>
+            <button type="button" @click="orderStep = Math.min(orderSteps[locale].length - 1, orderStep + 1)">{{ labels[locale].orderNext }}</button>
+          </div>
         </figure>
       </div>
     </section>
