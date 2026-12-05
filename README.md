@@ -1,6 +1,6 @@
 # KD Express Multilingual Website
 
-KD Express Korea-to-Laos purchasing and delivery guide website built from the provided Lao PPT. The app provides a responsive public website, Lao/English language switching, a product-link inquiry form, and a password-protected admin page for editing content.
+KD Express Korea-to-Laos purchasing and delivery guide website built from the provided Lao PPT. The app provides a responsive public website, Lao/English/Korean language switching, a product-link inquiry form, and a password-protected admin page for editing content.
 
 ## Stack
 
@@ -65,14 +65,14 @@ Default local credentials:
 
 The admin page can edit:
 
-- Lao and English section content
+- Lao, English, and Korean section content
 - Shopping site links
 - Shipping/service rates
 - Customer product-link inquiries and statuses
 
 ## Content source
 
-The initial Lao content comes from the KD Express PPT with 14 slides. English text is an editable draft translation seeded into the database.
+The initial Lao content comes from the KD Express PPT with 14 slides. English and Korean text are editable draft translations seeded into the database.
 
 To inspect PPT text manually:
 
