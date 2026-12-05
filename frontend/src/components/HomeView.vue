@@ -190,10 +190,6 @@ async function send() {
         <p class="index">06</p>
         <h2>{{ labels[locale].rateTitle }}</h2>
         <p>{{ rateCaption }}</p>
-        <p v-if="board" class="rate-source">
-          <a :href="board.sourceUrl" target="_blank" rel="noopener">{{ board.source }}</a>
-          · {{ labels[locale].rateAsOf }} {{ board.rateDate }}
-        </p>
       </div>
       <div class="rate-row">
         <article v-for="rate in shownRates" :key="rate.currency">

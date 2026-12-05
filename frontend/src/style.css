@@ -95,7 +95,6 @@ h2 {
 .stat-row strong { display: block; font-family: "Bebas Neue", sans-serif; font-size: clamp(4rem, 7vw, 7rem); line-height: 0.9; }
 .rate-row strong { display: block; font-family: "Bebas Neue", sans-serif; font-size: 4.5rem; line-height: 0.9; }
 .rate-row b { color: #e10600; }
-.rate-source a { color: #f4efe6; }
 
 .film {
   display: grid;
