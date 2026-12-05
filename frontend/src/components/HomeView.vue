@@ -200,9 +200,11 @@ async function send() {
     </section>
 
     <section id="shipping" class="chapter shipping">
+      <div class="chapter-head">
+        <h2>{{ labels[locale].shipTitle }}</h2>
+      </div>
       <div class="split">
         <div>
-          <h2>{{ labels[locale].shipTitle }}</h2>
           <ol>
             <li v-for="(step, index) in shipping[locale]" :key="step">
               <span>0{{ index + 1 }}</span>

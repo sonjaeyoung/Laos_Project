@@ -51,12 +51,13 @@ h1 {
   letter-spacing: 0.02em;
 }
 h2 {
-  max-width: 16ch;
+  max-width: 100%;
   margin-bottom: 0.8rem;
-  font-family: "Bebas Neue", sans-serif;
-  font-size: clamp(3.4rem, 8vw, 7rem);
+  font-family: "Bebas Neue", "Noto Sans KR", "Noto Sans Lao", "Noto Sans", sans-serif;
+  font-size: min(4.5rem, 4vw);
   font-weight: 400;
-  line-height: 0.88;
+  line-height: 1.2;
+  white-space: nowrap;
 }
 .lede { max-width: 18em; margin-inline: auto; font-size: clamp(1.4rem, 3vw, 2.2rem); font-weight: 700; }
 .body-copy, .chapter-head p { max-width: 42rem; margin-inline: auto; color: #c9c2b6; }
@@ -208,6 +209,10 @@ footer { display: flex; justify-content: center; gap: 2rem; padding: 2rem 6vw 3r
 .success { color: #047857; font-weight: 800; }
 .checkbox { display: flex; gap: 0.5rem; align-items: center; }
 .checkbox input { width: auto; }
+
+@media (max-width: 720px) {
+  h2 { font-size: min(1.7rem, 3.6vw); }
+}
 
 @media (max-width: 980px) {
   .campaign-nav nav { display: none; position: absolute; top: 100%; left: 0; right: 0; transform: none; padding: 1rem 4vw 1.4rem; background: #070707; flex-direction: column; align-items: center; }
