@@ -1,14 +1,13 @@
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref } from 'vue'
 import { getExchangeRates, getMarketRates, submitInquiry, type LiveBoard } from '../api'
-import { labels, memberFields, members, orderSteps, rates, refund, restricted, schedule, shipping, shops } from '../siteCopy'
+import { labels, memberFields, members, orderGuide, rates, refund, restricted, schedule, shipping, shops } from '../siteCopy'
 import type { Locale } from '../types'
 
 const props = defineProps<{ locale: Locale }>()
 const emit = defineEmits<{ 'update:locale': [Locale]; admin: [] }>()
 
 const menuOpen = ref(false)
-const orderStep = ref(0)
 const sending = ref(false)
 const sent = ref(false)
 const error = ref('')
@@ -119,26 +118,22 @@ async function send() {
       <div class="chapter-head">
         <h2>{{ labels[locale].orderTitle }}</h2>
       </div>
-      <div class="order-guide">
-        <div class="order-steps">
-          <button
-            v-for="(step, index) in orderSteps[locale]"
-            :key="step.title"
-            type="button"
-            :class="{ on: orderStep === index }"
-            @click="orderStep = index"
-          >
-            <strong>{{ step.title }}</strong>
-            <span>{{ step.body }}</span>
-          </button>
-        </div>
-        <figure class="order-stage">
-          <img :src="orderSteps[locale][orderStep].image" :alt="orderSteps[locale][orderStep].title" />
-          <div class="order-nav">
-            <button type="button" @click="orderStep = Math.max(0, orderStep - 1)">{{ labels[locale].orderPrev }}</button>
-            <button type="button" @click="orderStep = Math.min(orderSteps[locale].length - 1, orderStep + 1)">{{ labels[locale].orderNext }}</button>
+      <div class="order-flow">
+        <article v-for="step in orderGuide" :key="step.title.en" class="order-block">
+          <h3>{{ step.title[locale] }}</h3>
+          <p>{{ step.body[locale] }}</p>
+          <div class="order-pair">
+            <div class="guide-row">
+              <img v-for="guide in step.guides" :key="guide" :src="guide" :alt="step.title[locale]" />
+            </div>
+            <div class="shot-row">
+              <figure v-for="shot in step.shots" :key="shot.src">
+                <img :src="shot.src" :alt="shot[locale]" />
+                <figcaption>{{ shot[locale] }}</figcaption>
+              </figure>
+            </div>
           </div>
-        </figure>
+        </article>
       </div>
     </section>
 
