@@ -154,9 +154,17 @@ async function send() {
         <a v-for="item in labels[locale].nav" :key="item[0]" :href="item[0]" @click="menuOpen = false">{{ item[1] }}</a>
       </nav>
       <div class="nav-tools">
-        <button class="language-button" :class="{ on: locale === 'lo' }" aria-label="Lao" :aria-pressed="locale === 'lo'" @click="setLocale('lo')">🇱🇦</button>
-        <button class="language-button" :class="{ on: locale === 'en' }" aria-label="English" :aria-pressed="locale === 'en'" @click="setLocale('en')">🇺🇸</button>
-        <button class="language-button" :class="{ on: locale === 'ko' }" aria-label="Korean" :aria-pressed="locale === 'ko'" @click="setLocale('ko')">🇰🇷</button>
+        <div class="lang-flags">
+          <button type="button" class="lang-flag" :class="{ on: locale === 'lo' }" aria-label="ລາວ" :aria-pressed="locale === 'lo'" @click="setLocale('lo')">
+            <img src="/flags/laos.svg" alt="" />
+          </button>
+          <button type="button" class="lang-flag" :class="{ on: locale === 'en' }" aria-label="English" :aria-pressed="locale === 'en'" @click="setLocale('en')">
+            <img src="/flags/uk.svg" alt="" />
+          </button>
+          <button type="button" class="lang-flag" :class="{ on: locale === 'ko' }" aria-label="한국어" :aria-pressed="locale === 'ko'" @click="setLocale('ko')">
+            <img src="/flags/korea.svg" alt="" />
+          </button>
+        </div>
         <button class="admin-link" @click="emit('admin')">{{ labels[locale].admin }}</button>
         <button class="menu" @click="menuOpen = !menuOpen">Menu</button>
       </div>
