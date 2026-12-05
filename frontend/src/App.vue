@@ -214,8 +214,8 @@ const koreanTranslations: Record<string, Omit<Translation, 'locale'>> = {
   },
   'shipping-process': {
     title: '배송 진행 절차',
-    subtitle: '한국 쇼핑몰 구매부터 라오스 수령까지',
-    body: '1. 고객이 한국 상품 링크를 전달합니다. 2. KD Express가 구매 가능 여부와 비용을 확인합니다. 3. 고객은 BCEL 환율 기준으로 2시간 이내 결제합니다. 4. 구매확인서와 배송 일정을 안내합니다. 5. 한국에서 국제 배송을 진행합니다. 6. 라오스 도착 후 국내 배송사와 연결합니다.',
+    subtitle: '한국 쇼핑몰 구매부터 라오스 수령과 국내 배송 연결까지',
+    body: '1. 한국 쇼핑몰에서 원하는 상품을 확인합니다. 2. 주문할 상품을 저장하고 주문 요청을 알립니다. 3. 구매 가능 여부를 확인한 뒤 주문합니다. 4. 주문 확인 후 BCEL 환율로 2시간 안에 입금합니다. 5. 구매확인서, 배송 일정, 관련 서류를 전달합니다. 6. 한국에서 국제우편으로 발송합니다. 7. 라오스에서 수령하고 국내 배송사와 연결합니다. 국내 배송비는 도착지에서 결제합니다.',
   },
   'exchange-rates': {
     title: '결제 환율 및 금융 안내',
@@ -234,8 +234,8 @@ const koreanTranslations: Record<string, Omit<Translation, 'locale'>> = {
   },
   membership: {
     title: '회원번호 시스템',
-    subtitle: '물품 분류와 요청사항 기록을 위한 관리 번호',
-    body: '개인별 회원번호 예시는 KDEX0018과 같습니다. 회원번호, 이름, 전화번호, 주소 정보는 상품 도착 시 물품을 분류하고 배송 안내 및 라오스 국내 배송을 연결하는 데 필요합니다.',
+    subtitle: '개인 회원을 등록하거나 회원번호를 발급받습니다. 예시: KDEX0018',
+    body: '회원번호는 주문 시 특별 요청과 추가 내용을 기록하고 배송을 진행할 때 사용합니다. 이름은 상품 도착 시 물건을 구분하는 데 필요하고, 전화번호는 배송·도착 안내에 사용합니다. 주소는 라오스 국내 배송이 필요할 때 필요합니다.',
   },
   inquiry: {
     title: '상품 링크를 KD Express에 보내기',
@@ -266,30 +266,69 @@ const hero = computed(() => content.value.sections.find((section) => section.slu
 const inquirySection = computed(() => content.value.sections.find((section) => section.slug === 'inquiry'))
 const mainSections = computed(() => content.value.sections.filter((section) => !['hero', 'inquiry'].includes(section.slug)))
 
-const sectionVisuals: Record<string, string[]> = {
-  'shopping-sites': ['/ppt-media/ppt-03.png', '/ppt-media/ppt-04.png'],
-  'how-to-order': ['/visuals/order-steps.svg', '/ppt-media/ppt-06.jpg', '/ppt-media/ppt-12.jpg'],
-  fees: ['/visuals/rates.svg', '/ppt-media/ppt-21.png'],
-  'restricted-items': ['/visuals/restricted-items.svg'],
-  'shipping-process': ['/visuals/shipping-timeline.svg', '/ppt-media/ppt-35.jpg'],
-  'delivery-time': ['/visuals/shipping-timeline.svg', '/ppt-media/ppt-36.jpg'],
-  membership: ['/ppt-media/ppt-37.jpg'],
+const guideImages: Record<string, Record<Locale, { src: string; caption: string }[]>> = {
+  'how-to-order': {
+    lo: [
+      { src: '/ppt/image18.jpg', caption: 'ເປີດໜ້າສິນຄ້າ ແລ້ວກົດໄອຄອນຮ່ວມແບ່ງ (Share).' },
+      { src: '/ppt/image19.jpg', caption: 'ໃນໜ້າຕ່າງ ຮ່ວມແບ່ງ/공유하기 ໃຫ້ຄັດລອກ URL ຂອງສິນຄ້າ.' },
+      { src: '/ppt/image20.jpg', caption: 'ສົ່ງ URL ທີ່ຄັດລອກໄປຫາພະນັກງານ KD Express.' },
+    ],
+    en: [
+      { src: '/ppt/image18.jpg', caption: 'Open the product page and tap the share icon.' },
+      { src: '/ppt/image19.jpg', caption: 'In the Share window, copy the product URL.' },
+      { src: '/ppt/image20.jpg', caption: 'Send the copied URL to KD Express.' },
+    ],
+    ko: [
+      { src: '/ppt/image18.jpg', caption: '상품 페이지에서 공유 아이콘을 누릅니다.' },
+      { src: '/ppt/image19.jpg', caption: '공유하기 창에서 상품 URL을 복사합니다.' },
+      { src: '/ppt/image20.jpg', caption: '복사한 링크를 KD Express 대화창으로 보냅니다.' },
+    ],
+  },
+  'shipping-process': {
+    lo: [
+      { src: '/ppt/image39.png', caption: 'ສາງເກົາຫຼີ, ການຂົນສົ່ງສາກົນ ແລະ ການຮັບເຄື່ອງທີ່ລາວ.' },
+    ],
+    en: [
+      { src: '/ppt/image39.png', caption: 'Korea warehouse handling, international transport, and receiving in Laos.' },
+    ],
+    ko: [
+      { src: '/ppt/image39.png', caption: '한국 창고 보관, 국제 운송, 라오스 도착 후 분류 장면입니다.' },
+    ],
+  },
 }
 
-const pptGallery = [
-  '/ppt-media/ppt-06.jpg',
-  '/ppt-media/ppt-12.jpg',
-  '/ppt-media/ppt-13.jpg',
-  '/ppt-media/ppt-14.jpg',
-  '/ppt-media/ppt-15.jpg',
-  '/ppt-media/ppt-16.jpg',
-  '/ppt-media/ppt-17.jpg',
-  '/ppt-media/ppt-18.jpg',
-  '/ppt-media/ppt-21.png',
-  '/ppt-media/ppt-35.jpg',
-  '/ppt-media/ppt-36.jpg',
-  '/ppt-media/ppt-37.jpg',
+const membershipRows = [
+  ['KDEX0018', 'MINJAE / LEE', '020-5903-7921', '8', 'XXXXX, XXXXX'],
+  ['KDEX0019', 'KING / DOM', '020-XXXX-XXX', 'X', 'XXXXX, XXXXX'],
+  ['KDEX0035', 'XXXXX / XXXXXX', '020-XXXX-XXX', 'X', 'XXXXX, XXXXX'],
 ]
+
+const membershipFields: Record<Locale, { label: string; body: string }[]> = {
+  lo: [
+    { label: 'ເລກສະມາຊິກ', body: 'ໃຊ້ບັນທຶກຄຳຮ້ອງຂໍພິເສດ ຫຼື ລາຍລະອຽດເພີ່ມເຕີມຕອນສັ່ງຊື້ ແລ້ວດຳເນີນການຈັດສົ່ງ.' },
+    { label: 'ຊື່ສະມາຊິກ', body: 'ຈຳເປັນສຳລັບການແຍກເຄື່ອງເມື່ອສິນຄ້າຮອດ.' },
+    { label: 'ເບີໂທລະສັບ', body: 'ໃຊ້ແຈ້ງຂໍ້ມູນການຈັດສົ່ງ ແລະ ການຮອດຂອງເຄື່ອງ.' },
+    { label: 'ທີ່ຢູ່ສະມາຊິກ', body: 'ຈຳເປັນຖ້າຕ້ອງການໃຫ້ຈັດສົ່ງພາຍໃນປະເທດ.' },
+  ],
+  en: [
+    { label: 'Member number', body: 'Used to record a special request or extra order details, then continue the delivery.' },
+    { label: 'Member name', body: 'Needed to separate parcels when the goods arrive.' },
+    { label: 'Phone number', body: 'Used to notify delivery status and arrival.' },
+    { label: 'Member address', body: 'Needed when domestic delivery inside Laos is requested.' },
+  ],
+  ko: [
+    { label: '회원번호', body: '주문할 때 특별 요청이나 추가 내용을 기록하고, 그 번호로 배송을 진행합니다.' },
+    { label: '회원 이름', body: '상품이 도착했을 때 누구의 물건인지 구분하는 데 필요합니다.' },
+    { label: '전화번호', body: '배송 안내와 물건 도착 알림에 사용합니다.' },
+    { label: '회원 주소', body: '라오스 국내 배송이 필요할 때 필요합니다.' },
+  ],
+}
+
+const membershipHeaders: Record<Locale, string[]> = {
+  lo: ['ເລກສະມາຊິກ', 'ຊື່', 'ເບີໂທລະສັບ', 'ຈຳນວນຄັ້ງ', 'ທີ່ຢູ່'],
+  en: ['Member no.', 'Name', 'Phone', 'Orders', 'Address'],
+  ko: ['회원번호', '이름', '전화번호', '이용 횟수', '주소'],
+}
 
 const structuredSteps: Record<string, Partial<Record<Locale, string[]>>> = {
   'how-to-order': {
@@ -317,22 +356,31 @@ const structuredSteps: Record<string, Partial<Record<Locale, string[]>>> = {
   },
   'shipping-process': {
     lo: [
-      'ລູກຄ້າສົ່ງລິ້ງສິນຄ້າຈາກເວັບໄຊເກົາຫຼີ.',
-      'KD Express ກວດສອບວ່າສາມາດຊື້ໄດ້ ແລະ ຄຳນວນຄ່າໃຊ້ຈ່າຍ.',
-      'ລູກຄ້າໂອນເງິນຕາມອັດຕາ BCEL ພາຍໃນ 2 ຊົ່ວໂມງ.',
-      'ສິນຄ້າຖືກຈັດສົ່ງຈາກເກົາຫຼີ ແລະ ເຊື່ອມຕໍ່ຂົນສົ່ງພາຍໃນລາວ.',
+      'ຕິດຕໍ່ເວັບໄຊເກົາຫຼີເພື່ອຊື້ສິນຄ້າທີ່ຕ້ອງການ.',
+      'ບັນທຶກສິນຄ້າທີ່ຕ້ອງການສັ່ງຊື້ ແລະ ແຈ້ງຄຳຂໍສັ່ງຊື້.',
+      'ກວດສອບວ່າສິນຄ້າສາມາດຊື້ໄດ້ ຫຼືບໍ່ ແລ້ວດຳເນີນການສັ່ງຊື້.',
+      'ຫຼັງຢືນຢັນການສັ່ງຊື້ ໂອນເງິນຕາມອັດຕາແລກປ່ຽນ BCEL ພາຍໃນ 2 ຊົ່ວໂມງ.',
+      'ສົ່ງໃບຢືນຢັນການຊື້ ພ້ອມກຳນົດການຈັດສົ່ງ ແລະ ເອກະສານອື່ນໆ.',
+      'ດຳເນີນການຂົນສົ່ງທາງໄປສະນີສາກົນຈາກເກົາຫຼີ.',
+      'ຮັບເຄື່ອງທີ່ລາວ ແລະ ເຊື່ອມຕໍ່ບໍລິສັດຂົນສົ່ງພາຍໃນລາວ. ຄ່າຂົນສົ່ງພາຍໃນ ຈ່າຍປາຍທາງ.',
     ],
     en: [
-      'Customer sends a Korean product link to KD Express.',
-      'KD Express checks availability and calculates the total cost.',
-      'Customer transfers payment using the BCEL rate within 2 hours.',
-      'Goods are shipped from Korea and connected to domestic delivery in Laos.',
+      'Open the Korean shopping site and find the product.',
+      'Save the item and submit the purchase request.',
+      'Check whether the item can be purchased, then place the order.',
+      'After confirmation, transfer payment at the BCEL exchange rate within 2 hours.',
+      'Receive the purchase confirmation, delivery schedule, and related documents.',
+      'Ship the parcel from Korea by international post.',
+      'Receive it in Laos and connect a domestic carrier. Domestic delivery is paid on arrival.',
     ],
     ko: [
-      '고객이 한국 쇼핑몰 상품 링크를 KD Express에 전달합니다.',
-      'KD Express가 구매 가능 여부와 총 비용을 확인합니다.',
-      '고객은 BCEL 환율 기준으로 2시간 이내 결제합니다.',
-      '상품은 한국에서 국제 배송되어 라오스 국내 배송으로 연결됩니다.',
+      '한국 쇼핑몰에서 원하는 상품을 확인합니다.',
+      '주문할 상품을 저장하고 주문 요청을 전달합니다.',
+      '구매 가능 여부를 확인한 뒤 주문을 진행합니다.',
+      '주문 확인 후 BCEL 환율 기준으로 2시간 안에 입금합니다.',
+      '구매확인서, 배송 일정, 관련 서류를 전달받습니다.',
+      '한국에서 국제우편으로 발송합니다.',
+      '라오스에서 수령하고 국내 배송사와 연결합니다. 국내 배송비는 도착지에서 결제합니다.',
     ],
   },
   'delivery-time': {
@@ -400,8 +448,8 @@ const exchangeRateCards: Record<Locale, { currency: string; buy: string; sell: s
   ],
 }
 
-function visualsFor(section: Section) {
-  return sectionVisuals[section.slug] || []
+function imagesFor(section: Section) {
+  return guideImages[section.slug]?.[locale.value] || []
 }
 
 function stepsFor(section: Section) {
@@ -614,17 +662,6 @@ onMounted(async () => {
         </div>
       </section>
 
-      <section class="ppt-gallery-section">
-        <div class="section-heading">
-          <p class="eyebrow">PPT Images</p>
-          <h2>{{ locale === 'lo' ? 'ຮູບພາບຈາກໄຟລ໌ນຳສະເໜີ' : 'Images extracted from the presentation' }}</h2>
-          <p>{{ locale === 'lo' ? 'ນຳຮູບຈາກ PPT ມາໃຊ້ເປັນຕົ້ນສະບັບສຳລັບເວັບໄຊ.' : 'Original PPT screenshots and artwork are included as a source-image gallery for the website draft.' }}</p>
-        </div>
-        <div class="ppt-gallery">
-          <img v-for="image in pptGallery" :key="image" :src="image" alt="KD Express PPT source image" loading="lazy" />
-        </div>
-      </section>
-
       <section v-for="section in mainSections" :key="section.slug" class="content-section" :class="`section-${section.slug}`">
         <div class="section-heading">
           <p class="eyebrow">{{ section.sectionType }}</p>
@@ -673,11 +710,36 @@ onMounted(async () => {
               </div>
               <p class="section-body">{{ tr(section).body }}</p>
             </div>
+            <div v-else-if="section.slug === 'membership'" class="membership-panel">
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th v-for="header in membershipHeaders[locale]" :key="header">{{ header }}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr v-for="row in membershipRows" :key="row[0]">
+                      <td v-for="cell in row" :key="cell">{{ cell }}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="detail-card-grid">
+                <article v-for="field in membershipFields[locale]" :key="field.label" class="detail-card">
+                  <strong>{{ field.label }}</strong>
+                  <p>{{ field.body }}</p>
+                </article>
+              </div>
+            </div>
             <p v-else class="section-body">{{ tr(section).body }}</p>
           </div>
 
-          <aside v-if="visualsFor(section).length" class="visual-stack">
-            <img v-for="image in visualsFor(section)" :key="image" :src="image" :alt="`${tr(section).title} visual`" loading="lazy" />
+          <aside v-if="imagesFor(section).length" class="visual-stack">
+            <figure v-for="image in imagesFor(section)" :key="image.src">
+              <img :src="image.src" :alt="image.caption" loading="lazy" />
+              <figcaption>{{ image.caption }}</figcaption>
+            </figure>
           </aside>
         </div>
       </section>
