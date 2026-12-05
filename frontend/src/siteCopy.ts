@@ -60,9 +60,9 @@ export const orderGuide: {
   {
     title: { lo: 'ສົ່ງລິ້ງໃຫ້ KD Express', en: 'Send the link to KD Express', ko: '링크를 복사해 KD Express에 보낸다' },
     body: {
-      lo: 'ໜ້າຕ່າງແບ່ງປັນສະແດງທີ່ຢູ່ສິນຄ້າ. ຄັດລອກແລ້ວວາງໃສ່ແຊັດ KD Express. ກວດສິນຄ້າ ລາຄາ ແລະ ຈຳນວນອີກຄັ້ງ ຈາກນັ້ນຈຶ່ງໃຫ້ສັ່ງຊື້ ແລະ ຊຳລະ.',
-      en: 'The share window shows the product address. Copy it into the KD Express chat. Confirm the product, price, and quantity once more, then staff can purchase it and arrange payment.',
-      ko: '공유하기 창에 상품 주소가 나옵니다. 그 주소를 복사해 KD Express 대화에 보냅니다. 상품, 가격, 수량을 한 번 더 확인하면 구매와 결제를 진행합니다.',
+      lo: 'ຄັດລອກທີ່ຢູ່ສິນຄ້າໃນໜ້າຕ່າງແບ່ງປັນແລ້ວສົ່ງໃຫ້ KD Express, ຫຼັງກວດສິນຄ້າ ລາຄາ ແລະ ຈຳນວນ ຈະດຳເນີນການສັ່ງຊື້ ແລະ ຊຳລະ.',
+      en: 'Copy the product address from the share window and send it to KD Express, and after the product, price, and quantity are checked, purchase and payment proceed.',
+      ko: '공유 창의 상품 주소를 복사해 보내면, 상품·가격·수량 확인 후 구매와 결제를 진행합니다.',
     },
     shots: [
       { src: '/made/kd-order-share.jpg', lo: 'ຄັດລອກທີ່ຢູ່ໃນໜ້າຕ່າງແບ່ງປັນ.', en: 'Copy the address in the share window.', ko: '공유하기 창의 주소를 복사합니다.' },
