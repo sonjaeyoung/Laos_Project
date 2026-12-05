@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, reactive, ref } from 'vue'
+import { computed, onMounted, onUnmounted, reactive, ref } from 'vue'
 import { getExchangeRates, getMarketRates, submitInquiry, type LiveBoard } from '../api'
 import { labels, memberFields, members, orderGuide, rates, refund, restricted, schedule, shipping, shops } from '../siteCopy'
 import type { Locale } from '../types'
@@ -28,7 +28,40 @@ const rateCaption = computed(() => {
   return labels[props.locale].rateNote
 })
 
-onMounted(loadRates)
+const shopTrack = ref<HTMLElement | null>(null)
+const shopIndex = ref(0)
+let shopTimer = 0
+
+function goShop(index: number) {
+  const track = shopTrack.value
+  if (!track || track.clientWidth === 0) return
+  const next = (index + shops.length) % shops.length
+  shopIndex.value = next
+  track.scrollTo({ left: next * track.clientWidth, behavior: 'smooth' })
+}
+
+function onShopScroll() {
+  const track = shopTrack.value
+  if (!track || track.clientWidth === 0) return
+  shopIndex.value = Math.round(track.scrollLeft / track.clientWidth)
+}
+
+function startShopSlides() {
+  window.clearInterval(shopTimer)
+  shopTimer = window.setInterval(() => {
+    if (window.matchMedia('(max-width: 980px)').matches) goShop(shopIndex.value + 1)
+  }, 3200)
+}
+
+function stopShopSlides() {
+  window.clearInterval(shopTimer)
+}
+
+onMounted(() => {
+  loadRates()
+  startShopSlides()
+})
+onUnmounted(stopShopSlides)
 
 async function loadRates() {
   rateState.value = 'loading'
@@ -106,11 +139,14 @@ async function send() {
         <h2>{{ labels[locale].shopsTitle }}</h2>
         <p>{{ labels[locale].shopsBody }}</p>
       </div>
-      <div class="shop-row">
+      <div ref="shopTrack" class="shop-row" @scroll="onShopScroll" @pointerdown="stopShopSlides" @pointerup="startShopSlides" @pointerleave="startShopSlides">
         <a v-for="shop in shops" :key="shop.name" :href="shop.url" target="_blank" rel="noreferrer">
           <strong>{{ shop.name }}</strong>
           <small>{{ shop.url.replace('https://', '') }}</small>
         </a>
+      </div>
+      <div class="shop-dots">
+        <button v-for="(shop, index) in shops" :key="shop.name" type="button" :class="{ on: shopIndex === index }" :aria-label="shop.name" @click="goShop(index)"></button>
       </div>
     </section>
 
