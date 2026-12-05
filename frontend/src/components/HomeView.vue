@@ -154,9 +154,9 @@ async function send() {
         <a v-for="item in labels[locale].nav" :key="item[0]" :href="item[0]" @click="menuOpen = false">{{ item[1] }}</a>
       </nav>
       <div class="nav-tools">
-        <button :class="{ on: locale === 'lo' }" @click="setLocale('lo')">ລາວ</button>
-        <button :class="{ on: locale === 'en' }" @click="setLocale('en')">EN</button>
-        <button :class="{ on: locale === 'ko' }" @click="setLocale('ko')">한국어</button>
+        <button class="language-button" :class="{ on: locale === 'lo' }" aria-label="Lao" :aria-pressed="locale === 'lo'" @click="setLocale('lo')">🇱🇦</button>
+        <button class="language-button" :class="{ on: locale === 'en' }" aria-label="English" :aria-pressed="locale === 'en'" @click="setLocale('en')">🇺🇸</button>
+        <button class="language-button" :class="{ on: locale === 'ko' }" aria-label="Korean" :aria-pressed="locale === 'ko'" @click="setLocale('ko')">🇰🇷</button>
         <button class="admin-link" @click="emit('admin')">{{ labels[locale].admin }}</button>
         <button class="menu" @click="menuOpen = !menuOpen">Menu</button>
       </div>

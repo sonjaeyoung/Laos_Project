@@ -38,6 +38,24 @@ img { max-width: 100%; display: block; }
   white-space: nowrap;
 }
 .nav-tools button.on, .admin-link { color: #e10600; }
+.nav-tools .language-button {
+  display: inline-grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(244, 239, 230, 0.3);
+  border-radius: 999px;
+  background: rgba(244, 239, 230, 0.08);
+  color: #f4efe6;
+  font-size: 1rem;
+  line-height: 1;
+}
+.nav-tools .language-button.on {
+  border-color: #e10600;
+  background: #f4efe6;
+  box-shadow: 0 0 0 2px rgba(225, 6, 0, 0.28);
+}
 .menu { display: none; }
 
 .chapter { padding: 8rem 6vw 5rem; }
@@ -251,6 +269,7 @@ footer { display: flex; justify-content: center; gap: 2rem; padding: 2rem 6vw 3r
   .campaign-nav { gap: 0.6rem; }
   .wordmark { font-size: 1.45rem; }
   .nav-tools button, .menu { padding: 0.35rem 0.35rem; font-size: 0.9rem; }
+  .nav-tools .language-button { width: 1.85rem; height: 1.85rem; padding: 0; }
   .chapter { scroll-margin-top: 4.5rem; }
   .campaign-nav nav { display: none; position: absolute; top: 100%; left: 0; right: 0; transform: none; padding: 1rem 4vw 1.4rem; background: #070707; flex-direction: column; align-items: center; }
   .campaign-nav nav.open { display: flex; }
