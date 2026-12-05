@@ -1,13 +1,13 @@
 import type { Locale } from './types'
 
 export const shops = [
-  { name: 'Gmarket', url: 'https://www.gmarket.co.kr' },
-  { name: 'Coupang', url: 'https://www.coupang.com' },
-  { name: 'Auction', url: 'https://www.auction.co.kr' },
-  { name: 'Naver', url: 'https://shopping.naver.com' },
-  { name: 'Musinsa', url: 'https://www.musinsa.com' },
-  { name: '11st', url: 'https://www.11st.co.kr' },
-  { name: 'SSG.COM', url: 'https://www.ssg.com' },
+  { name: 'Gmarket', url: 'https://www.gmarket.co.kr', logo: '/shops/gmarket.svg' },
+  { name: 'Coupang', url: 'https://www.coupang.com', logo: '/shops/coupang.svg' },
+  { name: 'Auction', url: 'https://www.auction.co.kr', logo: '/shops/auction.svg' },
+  { name: 'Naver', url: 'https://shopping.naver.com', logo: '/shops/naver.svg' },
+  { name: 'Musinsa', url: 'https://www.musinsa.com', logo: '/shops/musinsa.svg' },
+  { name: '11st', url: 'https://www.11st.co.kr', logo: '/shops/11st.svg' },
+  { name: 'SSG.COM', url: 'https://www.ssg.com', logo: '/shops/ssg.svg' },
 ]
 
 type OrderShot = { src: string } & Record<Locale, string>

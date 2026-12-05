@@ -55,32 +55,114 @@ const shownRates = computed(() => {
 
 const shopTrack = ref<HTMLElement | null>(null)
 const shopIndex = ref(0)
+const shopLead = ref(0)
+const shopFollow = ref(1)
+const shopDot = ref(0)
+const shopShift = ref(0)
+const shopInstant = ref(true)
 const shotIndexes = ref(orderGuide.map(() => 0))
 let shopTimer = 0
+let shopWatch = 0
+let shopLock = false
+let shopMove = 0
+let shopPointerDown = false
+let shopPointerX = 0
+let shopPointerY = 0
+let shopSwiped = false
 let shotTimer = 0
 let rateTimer = 0
 
-function goShop(index: number) {
-  const track = shopTrack.value
-  if (!track || track.clientWidth === 0) return
-  const next = (index + shops.length) % shops.length
-  shopIndex.value = next
-  track.scrollTo({ left: next * track.clientWidth, behavior: 'smooth' })
+function finishShop(move: number) {
+  if (move !== shopMove || !shopLock) return
+  shopMove += 1
+  window.clearTimeout(shopWatch)
+  const landed = shopDot.value
+  shopInstant.value = true
+  shopIndex.value = landed
+  shopLead.value = landed
+  nextTick(() => {
+    shopTrack.value?.getBoundingClientRect()
+    shopShift.value = 0
+    shopFollow.value = (landed + 1) % shops.length
+    shopLock = false
+  })
 }
 
-function onShopScroll() {
-  const track = shopTrack.value
-  if (!track || track.clientWidth === 0) return
-  shopIndex.value = Math.round(track.scrollLeft / track.clientWidth)
+function goShop(index: number) {
+  const count = shops.length
+  const target = ((index % count) + count) % count
+  if (shopLock || target === shopIndex.value) return
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    shopIndex.value = target
+    shopDot.value = target
+    shopLead.value = target
+    shopFollow.value = (target + 1) % count
+    shopInstant.value = true
+    shopShift.value = 0
+    return
+  }
+  const move = ++shopMove
+  shopLock = true
+  shopDot.value = target
+  window.clearTimeout(shopWatch)
+  shopWatch = window.setTimeout(() => finishShop(move), 900)
+  shopLead.value = shopIndex.value
+  shopFollow.value = target
+  shopInstant.value = true
+  shopShift.value = 0
+  nextTick(() => {
+    requestAnimationFrame(() => {
+      shopInstant.value = false
+      requestAnimationFrame(() => {
+        shopShift.value = -50
+      })
+    })
+  })
+}
+
+function onShopTrackEnd(event: TransitionEvent) {
+  if (event.target !== event.currentTarget || event.propertyName !== 'transform') return
+  finishShop(shopMove)
 }
 
 function startShopSlides() {
+  if (shopPointerDown) return
   window.clearInterval(shopTimer)
   shopTimer = window.setInterval(() => goShop(shopIndex.value + 1), 3200)
 }
 
 function stopShopSlides() {
   window.clearInterval(shopTimer)
+}
+
+function pressShop(event: PointerEvent) {
+  shopPointerDown = true
+  shopPointerX = event.clientX
+  shopPointerY = event.clientY
+  shopSwiped = false
+  stopShopSlides()
+  window.addEventListener('pointerup', releaseShop)
+  window.addEventListener('pointercancel', releaseShop)
+}
+
+function releaseShop(event: PointerEvent) {
+  if (!shopPointerDown) return
+  shopPointerDown = false
+  window.removeEventListener('pointerup', releaseShop)
+  window.removeEventListener('pointercancel', releaseShop)
+  const dx = event.clientX - shopPointerX
+  const dy = event.clientY - shopPointerY
+  if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) {
+    shopSwiped = true
+    goShop(shopIndex.value + (dx < 0 ? 1 : -1))
+  }
+  startShopSlides()
+}
+
+function onShopClick(event: MouseEvent) {
+  if (!shopSwiped) return
+  event.preventDefault()
+  shopSwiped = false
 }
 
 function goShot(stepIndex: number, index: number) {
@@ -136,6 +218,9 @@ onMounted(() => {
 })
 onUnmounted(() => {
   stopShopSlides()
+  window.clearTimeout(shopWatch)
+  window.removeEventListener('pointerup', releaseShop)
+  window.removeEventListener('pointercancel', releaseShop)
   stopShots()
   window.clearTimeout(rateTimer)
   window.removeEventListener('keydown', onInquiryKeydown)
@@ -221,18 +306,32 @@ async function send() {
         <h2>{{ labels[locale].shopsTitle }}</h2>
         <p>{{ labels[locale].shopsBody }}</p>
       </div>
-      <div ref="shopTrack" class="shop-row" @scroll="onShopScroll" @pointerdown="stopShopSlides" @pointerup="startShopSlides" @pointerleave="startShopSlides">
-        <a v-for="shop in shops" :key="shop.name" :href="shop.url" target="_blank" rel="noreferrer">
-          <strong>{{ shop.name }}</strong>
-          <small>{{ shop.url.replace('https://', '') }}</small>
-        </a>
-      </div>
-      <div class="shop-controls">
-        <button type="button" aria-label="Previous" @click="goShop(shopIndex - 1)">‹</button>
-        <div class="shop-dots">
-          <button v-for="(shop, index) in shops" :key="shop.name" type="button" :class="{ on: shopIndex === index }" :aria-label="shop.name" @click="goShop(index)"></button>
+      <div class="shop-stage" @pointerdown="pressShop" @click.capture="onShopClick">
+        <div class="shop-window">
+          <div
+            ref="shopTrack"
+            class="shop-track"
+            :class="{ instant: shopInstant }"
+            :style="{ transform: `translateX(${shopShift}%)` }"
+            @transitionend="onShopTrackEnd"
+          >
+            <a class="shop-card" :href="shops[shopLead].url" target="_blank" rel="noreferrer">
+              <img :src="shops[shopLead].logo" alt="" draggable="false" />
+              <strong>{{ shops[shopLead].name }}</strong>
+            </a>
+            <a class="shop-card" :href="shops[shopFollow].url" target="_blank" rel="noreferrer" tabindex="-1" aria-hidden="true">
+              <img :src="shops[shopFollow].logo" alt="" draggable="false" />
+              <strong>{{ shops[shopFollow].name }}</strong>
+            </a>
+          </div>
         </div>
-        <button type="button" aria-label="Next" @click="goShop(shopIndex + 1)">›</button>
+        <div class="shop-controls">
+          <button type="button" aria-label="Previous" @click="goShop(shopIndex - 1)">‹</button>
+          <div class="shop-dots">
+            <button v-for="(shop, index) in shops" :key="shop.name" type="button" :class="{ on: shopDot === index }" :aria-label="shop.name" @click="goShop(index)"></button>
+          </div>
+          <button type="button" aria-label="Next" @click="goShop(shopIndex + 1)">›</button>
+        </div>
       </div>
     </section>
 
