@@ -1,4 +1,4 @@
-export type Locale = 'lo' | 'en'
+export type Locale = 'lo' | 'en' | 'ko'
 
 export interface Translation {
   locale: Locale

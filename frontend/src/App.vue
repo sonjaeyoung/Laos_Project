@@ -87,7 +87,7 @@ const fallbackContent: PublicContent = {
     {
       id: 7,
       slug: 'exchange-rates',
-      sectionType: 'TABLE',
+      sectionType: 'FINANCE',
       displayOrder: 7,
       published: true,
       translations: [
@@ -184,7 +184,84 @@ const siteDraft = reactive<ShoppingSite>({ name: '', url: '', displayOrder: 1 })
 const rate = ref<Rate | null>(null)
 const inquiries = ref<Inquiry[]>([])
 
-const content = computed(() => publicContent.value || fallbackContent)
+const koreanTranslations: Record<string, Omit<Translation, 'locale'>> = {
+  hero: {
+    title: '한국-라오스 구매대행 및 배송 서비스',
+    subtitle: 'KD Express의 전문 구매대행·국제배송 안내',
+    body: '한국 온라인 쇼핑몰에서 상품을 구매하고 라오스로 안전하게 배송받기 위한 KD Express 이용 가이드입니다.',
+    ctaLabel: '상품 링크 보내기',
+    ctaHref: '#inquiry',
+  },
+  'shopping-sites': {
+    title: '주문 가능한 한국 쇼핑몰',
+    subtitle: '원하는 상품 페이지 링크를 저장해 직원에게 전달합니다',
+    body: 'G마켓, 쿠팡, 옥션, 네이버 쇼핑, 무신사, 11번가, SSG 등 한국 쇼핑몰에서 원하는 상품을 찾은 뒤 URL을 KD Express에 보내면 구매 가능 여부와 비용을 확인합니다.',
+  },
+  'how-to-order': {
+    title: '주문 방법',
+    subtitle: '상품 검색부터 결제 확인까지의 단계',
+    body: '1. 번역 기능으로 한국 쇼핑몰 페이지를 확인합니다. 2. 카테고리에서 원하는 상품을 선택합니다. 3. 색상, 사이즈, 수량과 가격을 확인합니다. 4. 상품 URL을 복사해 KD Express에 보냅니다. 5. 직원 안내에 따라 최종 금액을 확인하고 결제합니다.',
+  },
+  fees: {
+    title: '비용 및 서비스 요율',
+    subtitle: '구매대행 및 배송 기준 수수료 10%',
+    body: '실제 배송비가 10% 기준보다 높을 경우 추가 비용이 발생할 수 있습니다. 부피중량은 가로 x 세로 x 높이 x 0.00022로 계산하며 실제중량과 부피중량 중 큰 값을 적용합니다. 일반 상품은 kg당 $12, 특수 상품은 kg당 $16 기준이며 1회 상품 금액은 $150를 초과하지 않는 것을 기준으로 합니다.',
+  },
+  'restricted-items': {
+    title: '항공 운송 금지 및 주의 품목',
+    subtitle: '주문 요청 전에 반드시 확인해야 하는 위험물 안내',
+    body: '폭발물, 가스류, 인화성 액체/고체, 산화성 물질, 독성·감염성 물질, 방사성 물질, 부식성 물질, 리튬 배터리, 보조배터리, 드라이아이스, 전자담배 등은 국제항공운송 규정상 제한될 수 있습니다.',
+  },
+  'shipping-process': {
+    title: '배송 진행 절차',
+    subtitle: '한국 쇼핑몰 구매부터 라오스 수령까지',
+    body: '1. 고객이 한국 상품 링크를 전달합니다. 2. KD Express가 구매 가능 여부와 비용을 확인합니다. 3. 고객은 BCEL 환율 기준으로 2시간 이내 결제합니다. 4. 구매확인서와 배송 일정을 안내합니다. 5. 한국에서 국제 배송을 진행합니다. 6. 라오스 도착 후 국내 배송사와 연결합니다.',
+  },
+  'exchange-rates': {
+    title: '결제 환율 및 금융 안내',
+    subtitle: 'BCEL 기준 환율을 참고하고 매일 최신 환율을 확인합니다',
+    body: 'PPT 예시 환율은 KRW 14.16/14.44, USD 21,182/21,507, THB 682.96/690.77, EUR 25,368/25,875입니다. 실제 결제 전에는 BCEL 앱/웹사이트 또는 KD Express 직원에게 최신 환율을 확인해야 합니다.',
+  },
+  'delivery-time': {
+    title: '배송 소요 기간',
+    subtitle: '상품 종류와 입고 일정에 따라 달라집니다',
+    body: '한국 국내 배송은 보통 2-3일이 소요됩니다. 주문 제작 또는 해외 수입 상품은 15-20일이 걸릴 수 있습니다. 수요일/목요일 오전까지 창고에 도착한 상품은 금요일/월요일 항공편으로 라오스에 이동하고 월요일/화요일 수령 및 국내 배송 연결이 진행됩니다.',
+  },
+  'refund-policy': {
+    title: '반품 및 환불 정책',
+    subtitle: '상품 검수가 필요하면 사전에 요청해야 합니다',
+    body: '한국에서 도착한 상품은 기본적으로 원래 상태 그대로 배송됩니다. 검수가 필요한 경우 사전에 요청해야 하며, 검수 중 문제가 확인되면 반품/교환/취소가 가능할 수 있습니다. 라오스 도착 후 사전 검수 요청이 없었던 상품은 보상이나 환불이 어려울 수 있고, 처리 시작 후 10% 서비스 수수료는 환불되지 않습니다.',
+  },
+  membership: {
+    title: '회원번호 시스템',
+    subtitle: '물품 분류와 요청사항 기록을 위한 관리 번호',
+    body: '개인별 회원번호 예시는 KDEX0018과 같습니다. 회원번호, 이름, 전화번호, 주소 정보는 상품 도착 시 물품을 분류하고 배송 안내 및 라오스 국내 배송을 연결하는 데 필요합니다.',
+  },
+  inquiry: {
+    title: '상품 링크를 KD Express에 보내기',
+    subtitle: '직원이 확인 후 연락드립니다',
+    body: '이름, 전화번호, 상품 URL, 색상/사이즈/수량 등 요청사항을 입력해 주세요.',
+    ctaLabel: '문의 보내기',
+  },
+}
+
+function withKoreanTranslations(source: PublicContent): PublicContent {
+  return {
+    ...source,
+    sections: source.sections.map((section) => {
+      const draft = koreanTranslations[section.slug]
+      if (!draft || section.translations.some((translation) => translation.locale === 'ko')) {
+        return section
+      }
+      return {
+        ...section,
+        translations: [...section.translations, { locale: 'ko', ...draft }],
+      }
+    }),
+  }
+}
+
+const content = computed(() => withKoreanTranslations(publicContent.value || fallbackContent))
 const hero = computed(() => content.value.sections.find((section) => section.slug === 'hero'))
 const inquirySection = computed(() => content.value.sections.find((section) => section.slug === 'inquiry'))
 const mainSections = computed(() => content.value.sections.filter((section) => !['hero', 'inquiry'].includes(section.slug)))
@@ -214,7 +291,7 @@ const pptGallery = [
   '/ppt-media/ppt-37.jpg',
 ]
 
-const structuredSteps: Record<string, Record<Locale, string[]>> = {
+const structuredSteps: Record<string, Partial<Record<Locale, string[]>>> = {
   'how-to-order': {
     lo: [
       'ໃຊ້ Translate ເພື່ອຊ່ວຍແປໜ້າເວັບເກົາຫຼີເປັນພາສາລາວ.',
@@ -230,6 +307,13 @@ const structuredSteps: Record<string, Record<Locale, string[]>> = {
       'Copy the product URL and send it to KD Express staff.',
       'Confirm the details and complete payment with staff guidance.',
     ],
+    ko: [
+      '번역 기능으로 한국 쇼핑몰 페이지를 확인합니다.',
+      '카테고리에서 원하는 상품을 선택합니다.',
+      '색상, 사이즈, 수량과 가격을 확인합니다.',
+      '상품 URL을 복사해 KD Express 직원에게 전달합니다.',
+      '최종 상품 정보와 금액을 확인하고 결제합니다.',
+    ],
   },
   'shipping-process': {
     lo: [
@@ -243,6 +327,12 @@ const structuredSteps: Record<string, Record<Locale, string[]>> = {
       'KD Express checks availability and calculates the total cost.',
       'Customer transfers payment using the BCEL rate within 2 hours.',
       'Goods are shipped from Korea and connected to domestic delivery in Laos.',
+    ],
+    ko: [
+      '고객이 한국 쇼핑몰 상품 링크를 KD Express에 전달합니다.',
+      'KD Express가 구매 가능 여부와 총 비용을 확인합니다.',
+      '고객은 BCEL 환율 기준으로 2시간 이내 결제합니다.',
+      '상품은 한국에서 국제 배송되어 라오스 국내 배송으로 연결됩니다.',
     ],
   },
   'delivery-time': {
@@ -258,7 +348,56 @@ const structuredSteps: Record<string, Record<Locale, string[]>> = {
       'Goods arriving by Wednesday/Thursday morning usually fly Friday/Monday.',
       'Goods are received in Laos around Monday/Tuesday and connected to domestic delivery.',
     ],
+    ko: [
+      '한국 국내 배송은 보통 2-3일이 소요됩니다.',
+      '주문 제작 또는 해외 수입 상품은 15-20일이 걸릴 수 있습니다.',
+      '수요일/목요일 오전까지 창고에 도착한 상품은 금요일/월요일 항공편으로 이동합니다.',
+      '라오스에서는 월요일/화요일쯤 수령 후 국내 배송으로 연결됩니다.',
+    ],
   },
+}
+
+
+const restrictedDetails: Record<Locale, { title: string; body: string }[]> = {
+  lo: [
+    { title: 'ລະເບີດ / ວັດຖຸໄຟ', body: 'ກະສຸນ, ພະລຸ, ລູກລະເບີດຄວັນ' },
+    { title: 'ອາຍແກັສ', body: 'ໄຟແຊັກແກັສ, ສະເປຣ, ແກັສບູທານ, LPG' },
+    { title: 'ຂອງແຫຼວ / ຂອງແຂງໄວໄຟ', body: 'ສີທາ, ເຫຼົ້າ, ນ້ຳມັນ, ໄມ້ຂີດໄຟ, ຖ່ານຈູດ' },
+    { title: 'ວັດຖຸອັນຕະລາຍອື່ນໆ', body: 'ຢາພິດ, ວັດຖຸກັດກ່ອນ, ຖ່ານລິທຽມ, Power Bank, ນ້ຳກ້ອນແຫ້ງ' },
+  ],
+  en: [
+    { title: 'Explosives and ignition materials', body: 'Ammunition, fireworks, smoke bombs, and similar dangerous goods.' },
+    { title: 'Gas products', body: 'Gas lighters, sprays, butane gas, fire extinguishers, and LPG.' },
+    { title: 'Flammable liquids and solids', body: 'Paint, alcohol, thinner, gasoline, matches, charcoal, and grill fuel.' },
+    { title: 'Other restricted goods', body: 'Toxic, corrosive, radioactive, lithium battery, power bank, dry ice, and e-cigarette items.' },
+  ],
+  ko: [
+    { title: '폭발물 및 발화성 물질', body: '탄약, 폭죽, 연막탄 등 항공 운송 위험물에 해당하는 품목입니다.' },
+    { title: '가스류 제품', body: '가스 라이터, 스프레이, 부탄가스, 소화기, LPG 등은 제한될 수 있습니다.' },
+    { title: '인화성 액체/고체', body: '페인트, 주류, 시너, 휘발유, 성냥, 착화탄, 숯 등은 주의가 필요합니다.' },
+    { title: '기타 위험물', body: '독성·부식성·방사성 물질, 리튬 배터리, 보조배터리, 드라이아이스, 전자담배 등은 운송 전 확인해야 합니다.' },
+  ],
+}
+
+const exchangeRateCards: Record<Locale, { currency: string; buy: string; sell: string; note: string }[]> = {
+  lo: [
+    { currency: 'KRW', buy: '14.16', sell: '14.44', note: 'ວອນເກົາຫຼີ' },
+    { currency: 'USD', buy: '21,182', sell: '21,507', note: 'ໂດລາສະຫະລັດ' },
+    { currency: 'THB', buy: '682.96', sell: '690.77', note: 'ບາດໄທ' },
+    { currency: 'EUR', buy: '25,368', sell: '25,875', note: 'ເອີໂຣ' },
+  ],
+  en: [
+    { currency: 'KRW', buy: '14.16', sell: '14.44', note: 'Korean won' },
+    { currency: 'USD', buy: '21,182', sell: '21,507', note: 'US dollar' },
+    { currency: 'THB', buy: '682.96', sell: '690.77', note: 'Thai baht' },
+    { currency: 'EUR', buy: '25,368', sell: '25,875', note: 'Euro' },
+  ],
+  ko: [
+    { currency: 'KRW', buy: '14.16', sell: '14.44', note: '한국 원화' },
+    { currency: 'USD', buy: '21,182', sell: '21,507', note: '미국 달러' },
+    { currency: 'THB', buy: '682.96', sell: '690.77', note: '태국 바트' },
+    { currency: 'EUR', buy: '25,368', sell: '25,875', note: '유로' },
+  ],
 }
 
 function visualsFor(section: Section) {
@@ -266,7 +405,7 @@ function visualsFor(section: Section) {
 }
 
 function stepsFor(section: Section) {
-  return structuredSteps[section.slug]?.[locale.value] || splitBody(tr(section).body)
+  return structuredSteps[section.slug]?.[locale.value] || structuredSteps[section.slug]?.en || splitBody(tr(section).body)
 }
 
 function tr(section?: Section | null): Translation {
@@ -292,7 +431,9 @@ async function loadPublicContent() {
   } catch (error) {
     publicError.value = locale.value === 'lo'
       ? 'API ບໍ່ພ້ອມໃຊ້ງານ. ກຳລັງສະແດງຂໍ້ມູນຕົວຢ່າງ.'
-      : 'The API is not available. Showing built-in sample content.'
+      : locale.value === 'ko'
+        ? 'API에 연결되지 않아 내장된 초안 콘텐츠를 표시합니다.'
+        : 'The API is not available. Showing built-in sample content.'
     publicContent.value = fallbackContent
   } finally {
     publicLoading.value = false
@@ -433,6 +574,7 @@ onMounted(async () => {
       <nav class="nav-actions">
         <button class="ghost" :class="{ active: locale === 'lo' }" @click="locale = 'lo'">ລາວ</button>
         <button class="ghost" :class="{ active: locale === 'en' }" @click="locale = 'en'">EN</button>
+        <button class="ghost" :class="{ active: locale === 'ko' }" @click="locale = 'ko'">한국어</button>
         <button class="pill" @click="page = page === 'site' ? 'admin' : 'site'">
           {{ page === 'site' ? 'Admin' : 'Website' }}
         </button>
@@ -456,7 +598,7 @@ onMounted(async () => {
         </div>
       </section>
 
-      <div v-if="publicLoading" class="notice">{{ locale === 'lo' ? 'ກຳລັງໂຫຼດ...' : 'Loading content...' }}</div>
+      <div v-if="publicLoading" class="notice">{{ locale === 'lo' ? 'ກຳລັງໂຫຼດ...' : locale === 'ko' ? '콘텐츠를 불러오는 중...' : 'Loading content...' }}</div>
       <div v-if="publicError" class="notice warning">{{ publicError }}</div>
 
       <section class="sites-panel">
@@ -514,8 +656,22 @@ onMounted(async () => {
             <ol v-if="['how-to-order', 'shipping-process', 'delivery-time'].includes(section.slug)" class="step-list">
               <li v-for="item in stepsFor(section)" :key="item">{{ item }}</li>
             </ol>
-            <div v-else-if="section.slug === 'restricted-items'" class="restricted-grid">
-              <span v-for="item in splitBody(tr(section).body)" :key="item">{{ item }}</span>
+            <div v-else-if="section.slug === 'restricted-items'" class="detail-card-grid">
+              <article v-for="item in restrictedDetails[locale]" :key="item.title" class="detail-card">
+                <strong>{{ item.title }}</strong>
+                <p>{{ item.body }}</p>
+              </article>
+            </div>
+            <div v-else-if="section.slug === 'exchange-rates'" class="finance-panel">
+              <div class="exchange-card-grid">
+                <article v-for="item in exchangeRateCards[locale]" :key="item.currency" class="exchange-card">
+                  <strong>{{ item.currency }}</strong>
+                  <small>{{ item.note }}</small>
+                  <span>{{ locale === 'lo' ? 'ຊື້' : locale === 'ko' ? '매입' : 'Buy' }} {{ item.buy }}</span>
+                  <span>{{ locale === 'lo' ? 'ຂາຍ' : locale === 'ko' ? '매도' : 'Sell' }} {{ item.sell }}</span>
+                </article>
+              </div>
+              <p class="section-body">{{ tr(section).body }}</p>
             </div>
             <p v-else class="section-body">{{ tr(section).body }}</p>
           </div>

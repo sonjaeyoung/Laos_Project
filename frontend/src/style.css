@@ -277,3 +277,52 @@ h2 { font-size: clamp(1.7rem, 4vw, 2.8rem); line-height: 1.1; }
     height: 150px;
   }
 }
+
+.detail-card-grid,
+.exchange-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem;
+}
+
+.detail-card,
+.exchange-card {
+  padding: 1rem;
+  border-radius: 20px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+}
+
+.detail-card strong,
+.exchange-card strong {
+  display: block;
+  color: #14213d;
+  font-size: 1.05rem;
+  margin-bottom: 0.45rem;
+}
+
+.detail-card p,
+.exchange-card small {
+  color: #64748b;
+  margin: 0;
+}
+
+.finance-panel {
+  display: grid;
+  gap: 1rem;
+}
+
+.exchange-card strong {
+  font-size: 1.4rem;
+}
+
+.exchange-card span {
+  display: inline-flex;
+  margin: 0.75rem 0.4rem 0 0;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  background: #fff7ed;
+  color: #9a3412;
+  font-weight: 800;
+}
