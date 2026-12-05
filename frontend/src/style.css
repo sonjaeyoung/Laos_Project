@@ -75,11 +75,18 @@ h2 {
 .hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, #070707 8%, rgba(7,7,7,0.55) 48%, rgba(7,7,7,0.15)); }
 .hero-copy { position: relative; z-index: 1; padding-bottom: 6vh; }
 
-.shop-row, .part-row, .stat-row, .ban-grid, .rate-row, .schedule, .field-row {
+.part-row, .stat-row, .ban-grid, .rate-row, .schedule, .field-row {
   display: grid;
   gap: 1rem;
 }
-.shop-row { grid-template-columns: repeat(7, minmax(140px, 1fr)); }
+.shop-row {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.shop-row::-webkit-scrollbar { display: none; }
 .part-row, .schedule { grid-template-columns: repeat(3, 1fr); }
 .stat-row, .rate-row { grid-template-columns: repeat(4, 1fr); }
 .ban-grid, .field-row { grid-template-columns: repeat(3, 1fr); }
@@ -88,9 +95,20 @@ h2 {
   padding: 1.2rem;
   border-top: 1px solid rgba(244, 239, 230, 0.28);
 }
-.shop-row strong, .part-row h3, .ban-grid h3, .schedule h3, .field-row h3 { display: block; font-size: 1.35rem; }
+.part-row h3, .ban-grid h3, .schedule h3, .field-row h3 { display: block; font-size: 1.35rem; }
+.shop-row a {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 240px;
+}
+.shop-row strong { font-family: "Bebas Neue", sans-serif; font-size: clamp(4.2rem, 12vw, 9rem); font-weight: 400; line-height: 0.88; }
 .shop-row small, .part-row p, .ban-grid p, .schedule p, .field-row p, .rate-row p { color: #c9c2b6; }
-.shop-dots { display: none; gap: 0.45rem; margin-top: 1rem; }
+.shop-controls { display: flex; align-items: center; gap: 1rem; margin-top: 1rem; }
+.shop-controls > button { border: 0; background: transparent; color: #f4efe6; font-size: 2rem; line-height: 1; padding: 0 0.2rem; }
+.shop-dots { display: flex; gap: 0.45rem; }
 .shop-dots button { width: 1.7rem; height: 3px; padding: 0; border: 0; background: rgba(244, 239, 230, 0.35); }
 .shop-dots button.on { background: #e10600; }
 .part-row span, .ban-grid span, .policy-list span { color: #e10600; font-family: "Bebas Neue", sans-serif; font-size: 2rem; }
@@ -186,24 +204,6 @@ footer { display: flex; justify-content: space-between; padding: 2rem 6vw 3rem; 
   .campaign-nav nav.open { display: flex; }
   .menu { display: inline-flex; }
   .part-row, .stat-row, .ban-grid, .rate-row, .schedule, .field-row, .split, .admin-grid, .inline-form, .table-row, .inquiry-row { grid-template-columns: 1fr; }
-  .shop-row {
-    display: flex;
-    gap: 0;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-  }
-  .shop-row::-webkit-scrollbar { display: none; }
-  .shop-row a {
-    flex: 0 0 100%;
-    scroll-snap-align: start;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    min-height: 280px;
-  }
-  .shop-row strong { font-family: "Bebas Neue", sans-serif; font-size: clamp(4.2rem, 18vw, 6.5rem); font-weight: 400; line-height: 0.9; }
-  .shop-dots { display: flex; }
   .shot-row img { height: 420px; }
   .hero-shade { background: linear-gradient(#070707, rgba(7,7,7,0.25) 40%, #070707); }
   .film img { height: 320px; }

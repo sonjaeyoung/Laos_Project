@@ -48,9 +48,7 @@ function onShopScroll() {
 
 function startShopSlides() {
   window.clearInterval(shopTimer)
-  shopTimer = window.setInterval(() => {
-    if (window.matchMedia('(max-width: 980px)').matches) goShop(shopIndex.value + 1)
-  }, 3200)
+  shopTimer = window.setInterval(() => goShop(shopIndex.value + 1), 3200)
 }
 
 function stopShopSlides() {
@@ -145,8 +143,12 @@ async function send() {
           <small>{{ shop.url.replace('https://', '') }}</small>
         </a>
       </div>
-      <div class="shop-dots">
-        <button v-for="(shop, index) in shops" :key="shop.name" type="button" :class="{ on: shopIndex === index }" :aria-label="shop.name" @click="goShop(index)"></button>
+      <div class="shop-controls">
+        <button type="button" aria-label="Previous" @click="goShop(shopIndex - 1)">‹</button>
+        <div class="shop-dots">
+          <button v-for="(shop, index) in shops" :key="shop.name" type="button" :class="{ on: shopIndex === index }" :aria-label="shop.name" @click="goShop(index)"></button>
+        </div>
+        <button type="button" aria-label="Next" @click="goShop(shopIndex + 1)">›</button>
       </div>
     </section>
 
