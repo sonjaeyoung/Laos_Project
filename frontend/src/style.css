@@ -250,7 +250,19 @@ th { color: #e10600; font-size: 0.85rem; letter-spacing: 0.08em; }
   -webkit-overflow-scrolling: touch;
 }
 .member-number-chapter .member-table { background: transparent; }
-.member-number-chapter .member-fields { margin-top: 0; }
+.member-number-chapter .member-fields { margin-top: 1.6rem; }
+.member-lookup {
+  width: min(640px, 100%);
+  margin: 0.2rem auto 0;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+.member-lookup input { flex: 1; min-width: 0; padding: 0.85rem 0; }
+.member-lookup input::placeholder { color: rgba(244, 239, 230, 0.45); }
+.member-lookup input:focus { outline: none; border-bottom-color: #e10600; }
+.member-lookup .red-button { margin-top: 0; min-width: 6.5rem; justify-content: center; white-space: nowrap; }
+.member-miss { margin: 1.15rem 0 0; color: #f4efe6; text-align: center; }
 html.inquiry-open,
 body.inquiry-open { overflow: hidden; }
 .inquiry-backdrop {
@@ -346,6 +358,7 @@ footer a.portfolio-link { font-family: "Noto Sans KR", "Noto Sans", sans-serif; 
   h2 { font-size: min(1.7rem, 3.6vw); }
   .shop-card { min-height: 208px; }
   .shop-card img { width: 96px; height: 96px; }
+  .member-lookup { width: 100%; }
   .member-number-chapter .member-table { min-width: 0; }
   .member-number-chapter .member-table thead {
     position: absolute;

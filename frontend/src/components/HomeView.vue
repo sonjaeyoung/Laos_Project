@@ -239,6 +239,16 @@ async function loadRates() {
   }
 }
 const form = reactive({ customerName: '', phone: '', productUrl: '', note: '', memberNumber: '' })
+const lookupQuery = ref('')
+const lookupHit = ref<string[] | null>(null)
+const lookupMiss = ref(false)
+
+function lookupMember() {
+  const key = lookupQuery.value.trim().toLowerCase()
+  const found = key ? members.find((row) => row[0].trim().toLowerCase() === key) : undefined
+  lookupHit.value = found ? [...found] : null
+  lookupMiss.value = !found
+}
 
 function setLocale(next: Locale) {
   emit('update:locale', next)
@@ -480,7 +490,22 @@ async function send() {
     </section>
 
     <section id="request" class="chapter member-number-chapter" :aria-label="labels[locale].memberNumber">
-      <div class="table-scroll">
+      <div class="chapter-head">
+        <h2>{{ labels[locale].memberNumber }}</h2>
+      </div>
+      <form class="member-lookup" novalidate @submit.prevent="lookupMember">
+        <input
+          v-model="lookupQuery"
+          type="text"
+          maxlength="80"
+          placeholder="KDEX0018"
+          :aria-label="labels[locale].memberNumber"
+          autocomplete="off"
+        />
+        <button class="red-button" type="submit">{{ labels[locale].lookup }}</button>
+      </form>
+      <p v-if="lookupMiss" class="member-miss" role="status">{{ labels[locale].memberMissing }}</p>
+      <div v-if="lookupHit" class="table-scroll">
         <table class="member-table">
           <thead>
             <tr>
@@ -488,8 +513,8 @@ async function send() {
             </tr>
           </thead>
           <tbody>
-            <tr v-for="row in members" :key="row[0]">
-              <td v-for="(cell, index) in row" :key="`${row[0]}-${index}`" :data-label="labels[locale].headers[index]">{{ cell }}</td>
+            <tr>
+              <td v-for="(cell, index) in lookupHit" :key="`${lookupHit[0]}-${index}`" :data-label="labels[locale].headers[index]">{{ cell }}</td>
             </tr>
           </tbody>
         </table>
