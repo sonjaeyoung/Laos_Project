@@ -12,11 +12,13 @@ export const shops = [
 
 type OrderShot = { src: string } & Record<Locale, string>
 
-export const orderGuide: {
+type GuideStep = {
   title: Record<Locale, string>
   body: Record<Locale, string>
   shots: OrderShot[]
-}[] = [
+}
+
+export const orderGuide: GuideStep[] = [
   {
     title: { lo: 'ແປໜ້າຮ້ານຄ້າ', en: 'Translate the shop page', ko: '쇼핑몰 페이지를 번역한다' },
     body: {
@@ -57,19 +59,20 @@ export const orderGuide: {
       { src: '/made/kd-easy-actions.jpg', lo: 'ລາຄາ, ການແບ່ງປັນ, ກະຕ່າ ແລະ ການສັ່ງຊື້ຢູ່ໜ້າດຽວກັນ.', en: 'Price, share, cart, and buy are on the same screen.', ko: '가격, 공유, 장바구니, 구매하기가 한 화면에 있습니다.' },
     ],
   },
-  {
-    title: { lo: 'ສົ່ງລິ້ງໃຫ້ KD Express', en: 'Send the link to KD Express', ko: '링크를 복사해 KD Express에 보낸다' },
-    body: {
-      lo: 'ຄັດລອກທີ່ຢູ່ສິນຄ້າໃນໜ້າຕ່າງແບ່ງປັນແລ້ວສົ່ງໃຫ້ KD Express, ຫຼັງກວດສິນຄ້າ ລາຄາ ແລະ ຈຳນວນ ຈະດຳເນີນການສັ່ງຊື້ ແລະ ຊຳລະ.',
-      en: 'Copy the product address from the share window and send it to KD Express, and after the product, price, and quantity are checked, purchase and payment proceed.',
-      ko: '공유 창의 상품 주소를 복사해 보내면, 상품·가격·수량 확인 후 구매와 결제를 진행합니다.',
-    },
-    shots: [
-      { src: '/made/kd-order-share.jpg', lo: 'ຄັດລອກທີ່ຢູ່ໃນໜ້າຕ່າງແບ່ງປັນ.', en: 'Copy the address in the share window.', ko: '공유하기 창의 주소를 복사합니다.' },
-      { src: '/made/kd-order-send.jpg', lo: 'ວາງທີ່ຢູ່ນັ້ນໃສ່ແຊັດ KD Express ແລ້ວສົ່ງ.', en: 'Paste that address into the KD Express chat and send it.', ko: '복사한 주소를 KD Express 대화에 붙여 넣고 보냅니다.' },
-    ],
-  },
 ]
+
+export const linkGuide: GuideStep = {
+  title: { lo: 'ສົ່ງລິ້ງໃຫ້ KD Express', en: 'Send the link to KD Express', ko: '링크를 복사해 KD Express에 보낸다' },
+  body: {
+    lo: 'ຄັດລອກທີ່ຢູ່ສິນຄ້າໃນໜ້າຕ່າງແບ່ງປັນແລ້ວສົ່ງໃຫ້ KD Express, ຫຼັງກວດສິນຄ້າ ລາຄາ ແລະ ຈຳນວນ ຈະດຳເນີນການສັ່ງຊື້ ແລະ ຊຳລະ.',
+    en: 'Copy the product address from the share window and send it to KD Express, and after the product, price, and quantity are checked, purchase and payment proceed.',
+    ko: '공유 창의 상품 주소를 복사해 보내면, 상품·가격·수량 확인 후 구매와 결제를 진행합니다.',
+  },
+  shots: [
+    { src: '/made/kd-order-share.jpg', lo: 'ຄັດລອກທີ່ຢູ່ໃນໜ້າຕ່າງແບ່ງປັນ.', en: 'Copy the address in the share window.', ko: '공유하기 창의 주소를 복사합니다.' },
+    { src: '/made/kd-order-send.jpg', lo: 'ວາງທີ່ຢູ່ນັ້ນໃສ່ແຊັດ KD Express ແລ້ວສົ່ງ.', en: 'Paste that address into the KD Express chat and send it.', ko: '복사한 주소를 KD Express 대화에 붙여 넣고 보냅니다.' },
+  ],
+}
 
 export const restricted: Record<Locale, { title: string; body: string }[]> = {
   lo: [

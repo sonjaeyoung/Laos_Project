@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, reactive, ref, watch } from 'vue'
 import { getExchangeRates, submitInquiry, submitMember, type LiveBoard } from '../api'
-import { labels, memberFields, orderGuide, rateBasisLine, rates, refund, restricted, schedule, shipping, shops } from '../siteCopy'
+import { labels, linkGuide, memberFields, orderGuide, rateBasisLine, rates, refund, restricted, schedule, shipping, shops } from '../siteCopy'
 import type { Locale } from '../types'
 
 const props = defineProps<{ locale: Locale }>()
@@ -61,6 +61,7 @@ const shopDot = ref(0)
 const shopShift = ref(0)
 const shopInstant = ref(true)
 const shotIndexes = ref(orderGuide.map(() => 0))
+const linkShot = ref(0)
 let shopTimer = 0
 let shopWatch = 0
 let shopLock = false
@@ -172,10 +173,16 @@ function goShot(stepIndex: number, index: number) {
   shotIndexes.value = next
 }
 
+function goLinkShot(index: number) {
+  const count = linkGuide.shots.length
+  linkShot.value = (index + count) % count
+}
+
 function startShots() {
   window.clearInterval(shotTimer)
   shotTimer = window.setInterval(() => {
     orderGuide.forEach((_, stepIndex) => goShot(stepIndex, shotIndexes.value[stepIndex] + 1))
+    goLinkShot(linkShot.value + 1)
   }, 3600)
 }
 
@@ -508,6 +515,23 @@ async function send() {
           <p v-if="memberError" class="bad" role="alert">{{ memberError }}</p>
         </form>
       </div>
+      <article class="order-block member-link">
+        <h3>{{ linkGuide.title[locale] }}</h3>
+        <p>{{ linkGuide.body[locale] }}</p>
+        <div class="shot-stage" @pointerdown="stopShots" @pointerup="startShots" @pointerleave="startShots">
+          <figure>
+            <img :key="linkGuide.shots[linkShot].src" :src="linkGuide.shots[linkShot].src" :alt="linkGuide.shots[linkShot][locale]" />
+            <figcaption>{{ linkGuide.shots[linkShot][locale] }}</figcaption>
+          </figure>
+          <div class="shop-controls">
+            <button type="button" aria-label="Previous" @click="goLinkShot(linkShot - 1)">‹</button>
+            <div class="shop-dots">
+              <button v-for="(shot, index) in linkGuide.shots" :key="shot.src" type="button" :class="{ on: linkShot === index }" :aria-label="shot[locale]" @click="goLinkShot(index)"></button>
+            </div>
+            <button type="button" aria-label="Next" @click="goLinkShot(linkShot + 1)">›</button>
+          </div>
+        </div>
+      </article>
       <figure class="section-photo member-photo"><img src="/made/kd-member-card.jpg" :alt="labels[locale].memberTitle" /></figure>
     </section>
 
