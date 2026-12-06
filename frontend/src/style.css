@@ -237,13 +237,14 @@ th, td { padding: 0.9rem 1rem; text-align: left; border-bottom: 1px solid rgba(2
 th { color: #e10600; font-size: 0.85rem; letter-spacing: 0.08em; }
 html.inquiry-open,
 body.inquiry-open { overflow: hidden; }
-.request-form {
+.member-entry {
   width: min(520px, 100%);
   margin: 1.5rem auto 0;
   display: grid;
   gap: 0.75rem;
   text-align: left;
 }
+.member-number-chapter .chapter-head p + p { margin-top: 0.65rem; }
 .inquiry-backdrop {
   position: fixed;
   inset: 0;
@@ -274,17 +275,15 @@ body.inquiry-open { overflow: hidden; }
 }
 .inquiry-dialog > p { margin-bottom: 1rem; color: #c9c2b6; text-align: left; }
 .inquiry-dialog form { display: grid; gap: 0.75rem; text-align: left; }
-.request-form label.member-number,
+.member-entry label.member-number,
 .inquiry-dialog label.member-number { display: grid; gap: 0.35rem; color: #c9c2b6; font-size: 0.85rem; font-weight: 700; }
-.request-form input::placeholder,
-.request-form textarea::placeholder,
+.member-entry input::placeholder,
 .inquiry-dialog input::placeholder,
 .inquiry-dialog textarea::placeholder { color: rgba(244, 239, 230, 0.45); }
-.request-form input:focus,
-.request-form textarea:focus,
+.member-entry input:focus,
 .inquiry-dialog input:focus,
 .inquiry-dialog textarea:focus { outline: none; border-bottom-color: #e10600; }
-.request-form .red-button,
+.member-entry .red-button,
 .inquiry-dialog .red-button { justify-content: center; width: 100%; margin-top: 0.4rem; }
 .inquiry-close {
   position: absolute;

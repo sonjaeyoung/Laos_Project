@@ -479,24 +479,26 @@ async function send() {
       </div>
     </section>
 
-    <section id="request" class="chapter request">
+    <section id="request" class="chapter member-number-chapter">
       <div class="chapter-head">
-        <h2>{{ labels[locale].requestTitle }}</h2>
-        <p>{{ labels[locale].requestBody }}</p>
+        <h2>{{ labels[locale].memberNumber }}</h2>
+        <p>{{ labels[locale].memberBody }}</p>
+        <p>{{ memberFields[locale][0].body }}</p>
       </div>
-      <form class="request-form" @submit.prevent="send">
-        <input v-model="form.customerName" required :placeholder="labels[locale].name" :aria-label="labels[locale].name" autocomplete="name" />
-        <input v-model="form.phone" required :placeholder="labels[locale].phone" :aria-label="labels[locale].phone" autocomplete="tel" />
+      <div class="member-entry">
         <label class="member-number">
           <span>{{ labels[locale].memberNumber }}</span>
-          <input v-model="form.memberNumber" maxlength="80" placeholder="KDEX0018" :aria-label="labels[locale].memberNumber" autocomplete="off" />
+          <input
+            v-model="form.memberNumber"
+            maxlength="80"
+            placeholder="KDEX0018"
+            :aria-label="labels[locale].memberNumber"
+            autocomplete="off"
+            @keydown.enter.prevent="openInquiry"
+          />
         </label>
-        <input v-model="form.productUrl" required type="url" placeholder="https://" aria-label="URL" />
-        <textarea v-model="form.note" :placeholder="labels[locale].note" :aria-label="labels[locale].note"></textarea>
-        <button class="red-button" type="submit" :disabled="sending">{{ labels[locale].send }}</button>
-        <p v-if="sent" class="ok">{{ labels[locale].sent }}</p>
-        <p v-if="error" class="bad">{{ error }}</p>
-      </form>
+        <button type="button" class="red-button" @click="openInquiry">{{ labels[locale].cta }}</button>
+      </div>
     </section>
 
     <Teleport to="body">
