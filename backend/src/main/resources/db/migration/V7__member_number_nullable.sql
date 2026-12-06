@@ -1,0 +1,1 @@
+ALTER TABLE members ALTER COLUMN member_number DROP NOT NULL;

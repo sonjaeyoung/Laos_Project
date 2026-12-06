@@ -233,7 +233,7 @@ onMounted(() => {
         <div v-for="item in serviceMembers" :key="item.id" class="inquiry-row">
           <div>
             <strong>{{ item.customerName }}</strong>
-            <p>회원번호 {{ item.memberNumber }}</p>
+            <p v-if="item.memberNumber">회원번호 {{ item.memberNumber }}</p>
             <p>{{ item.phone }}</p>
             <small>{{ item.address }}</small>
           </div>

@@ -130,7 +130,7 @@ public class ContentService {
     @Transactional
     public MemberDto createMember(MemberRequest request) {
         ServiceMember member = new ServiceMember();
-        member.setMemberNumber(request.memberNumber().trim());
+        member.setMemberNumber(normalizeMemberNumber(request.memberNumber()));
         member.setCustomerName(request.customerName().trim());
         member.setPhone(request.phone().trim());
         member.setAddress(request.address().trim());

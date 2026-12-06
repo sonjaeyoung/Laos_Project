@@ -1,6 +1,7 @@
 package com.kdexpress.backend.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.kdexpress.backend.dto.MemberRequest;
@@ -18,24 +19,37 @@ class MemberRegistrationTest {
     private MemberRepository memberRepository;
 
     @Test
-    void storesTheMemberServiceEntry() {
+    void storesTheMemberServiceEntryWithoutAMemberNumber() {
         var saved = contentService.createMember(new MemberRequest(
-                "  KDEX0018  ",
+                null,
                 "  MINJAE  ",
                 " 020-5903-7921 ",
                 " Vientiane "
         ));
 
-        assertEquals("KDEX0018", saved.memberNumber());
+        assertNull(saved.memberNumber());
         assertEquals("MINJAE", saved.customerName());
         assertEquals("020-5903-7921", saved.phone());
         assertEquals("Vientiane", saved.address());
 
         var stored = memberRepository.findById(saved.id()).orElseThrow();
-        assertEquals("KDEX0018", stored.getMemberNumber());
+        assertNull(stored.getMemberNumber());
         assertEquals("MINJAE", stored.getCustomerName());
         assertEquals("020-5903-7921", stored.getPhone());
         assertEquals("Vientiane", stored.getAddress());
         assertTrue(contentService.members().stream().anyMatch(row -> saved.id().equals(row.id())));
+    }
+
+    @Test
+    void storesABlankMemberNumberAsNull() {
+        var saved = contentService.createMember(new MemberRequest(
+                "   ",
+                "ANONG",
+                "02011112222",
+                "Vientiane"
+        ));
+
+        assertNull(saved.memberNumber());
+        assertNull(memberRepository.findById(saved.id()).orElseThrow().getMemberNumber());
     }
 }

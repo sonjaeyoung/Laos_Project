@@ -191,19 +191,16 @@ export const refund: Record<Locale, string[]> = {
 
 export const memberFields: Record<Locale, { label: string; body: string }[]> = {
   lo: [
-    { label: 'ເລກສະມາຊິກ', body: 'ໃຊ້ບັນທຶກຄຳຮ້ອງຂໍພິເສດ ຫຼື ລາຍລະອຽດເພີ່ມເຕີມຕອນສັ່ງຊື້ ແລ້ວດຳເນີນການຈັດສົ່ງ.' },
     { label: 'ຊື່ສະມາຊິກ', body: 'ຈຳເປັນສຳລັບການແຍກເຄື່ອງເມື່ອສິນຄ້າຮອດ.' },
     { label: 'ເບີໂທລະສັບ', body: 'ໃຊ້ແຈ້ງຂໍ້ມູນການຈັດສົ່ງ ແລະ ການຮອດຂອງເຄື່ອງ.' },
     { label: 'ທີ່ຢູ່ສະມາຊິກ', body: 'ຈຳເປັນຖ້າຕ້ອງການໃຫ້ຈັດສົ່ງພາຍໃນປະເທດ.' },
   ],
   en: [
-    { label: 'Member number', body: 'Records a special request or extra details at order time, then the delivery proceeds with that number.' },
     { label: 'Member name', body: 'Needed to separate parcels when the goods arrive.' },
     { label: 'Phone', body: 'Used to notify delivery status and arrival.' },
     { label: 'Address', body: 'Needed when domestic delivery inside Laos is requested.' },
   ],
   ko: [
-    { label: '회원번호', body: '주문 시 특별 요청이나 추가 내용을 기록하고, 그 번호로 배송을 진행합니다.' },
     { label: '회원 이름', body: '상품이 도착했을 때 누구의 물건인지 구분하는 데 필요합니다.' },
     { label: '전화번호', body: '배송 안내와 도착 알림에 사용합니다.' },
     { label: '주소', body: '라오스 국내 배송이 필요할 때 필요합니다.' },
@@ -249,7 +246,7 @@ export const labels = {
     timeNotes: ['ເວລາແຕກຕ່າງກັນຕາມປະເພດສິນຄ້າ.', 'ຈັດສົ່ງພາຍໃນເກົາຫຼີ ສະເລ່ຍ 2-3 ວັນ.', 'ສິນຄ້າສັ່ງທຳພິເສດ ຫຼື ນຳເຂົ້າ 15-20 ວັນ.'],
     policyTitle: 'ສົ່ງຄືນ ແລະ ຄືນເງິນ',
     memberTitle: 'ບໍລິການສະມາຊິກ',
-    memberBody: 'ໃສ່ເລກສະມາຊິກ, ຊື່, ເບີໂທ ແລະ ທີ່ຢູ່.',
+    memberBody: 'ໃສ່ຊື່, ເບີໂທ ແລະ ທີ່ຢູ່.',
     requestTitle: 'ສອບຖາມ',
     requestBody: 'ໃສ່ຊື່, ເບີໂທ, URL ແລະ ລາຍລະອຽດເຊັ່ນ ສີ ຂະໜາດ ຈຳນວນ.',
     memberNumber: 'ເລກສະມາຊິກ',
@@ -302,7 +299,7 @@ export const labels = {
     timeNotes: ['Timing changes with the product type.', 'Delivery inside Korea averages 2-3 days.', 'Made-to-order or imported goods take 15-20 days.'],
     policyTitle: 'Returns and refunds',
     memberTitle: 'Member service',
-    memberBody: 'Enter the member number, name, phone, and address.',
+    memberBody: 'Enter your name, phone, and address.',
     requestTitle: 'Inquiry',
     requestBody: 'Add your name, phone, URL, and details such as color, size, and quantity.',
     memberNumber: 'Member number',
@@ -355,7 +352,7 @@ export const labels = {
     timeNotes: ['상품 종류에 따라 기간이 달라집니다.', '한국 국내 배송은 평균 2-3일입니다.', '주문 제작 또는 수입 상품은 15-20일입니다.'],
     policyTitle: '반품과 환불',
     memberTitle: '회원서비스',
-    memberBody: '회원번호, 이름, 전화번호, 주소를 입력해 등록합니다.',
+    memberBody: '이름, 전화번호, 주소를 입력해 등록합니다.',
     requestTitle: '문의 사항',
     requestBody: '이름, 전화번호, URL과 색상, 사이즈, 수량 같은 내용을 적어 주세요.',
     memberNumber: '회원번호',

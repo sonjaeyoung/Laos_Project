@@ -38,7 +38,7 @@ export interface Rate {
 
 export interface ServiceMember {
   id?: number
-  memberNumber: string
+  memberNumber?: string | null
   customerName: string
   phone: string
   address: string

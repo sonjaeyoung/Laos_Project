@@ -240,7 +240,7 @@ async function loadRates() {
   }
 }
 const form = reactive({ customerName: '', phone: '', productUrl: '', note: '', memberNumber: '' })
-const memberForm = reactive({ memberNumber: '', customerName: '', phone: '', address: '' })
+const memberForm = reactive({ customerName: '', phone: '', address: '' })
 const memberSending = ref(false)
 const memberSent = ref(false)
 const memberError = ref('')
@@ -256,12 +256,10 @@ async function saveMember() {
   memberError.value = ''
   try {
     await submitMember({
-      memberNumber: memberForm.memberNumber,
       customerName: memberForm.customerName,
       phone: memberForm.phone,
       address: memberForm.address,
     })
-    memberForm.memberNumber = ''
     memberForm.customerName = ''
     memberForm.phone = ''
     memberForm.address = ''
@@ -486,11 +484,13 @@ async function send() {
         <p>{{ labels[locale].memberBody }}</p>
       </div>
       <div class="member-service-layout">
+        <div class="member-fields">
+          <article v-for="field in memberFields[locale]" :key="field.label">
+            <h3>{{ field.label }}</h3>
+            <p>{{ field.body }}</p>
+          </article>
+        </div>
         <form class="member-form" @submit.prevent="saveMember">
-          <label>
-            <span>{{ labels[locale].memberNumber }}</span>
-            <input v-model="memberForm.memberNumber" required maxlength="80" placeholder="KDEX0018" :aria-label="labels[locale].memberNumber" autocomplete="off" />
-          </label>
           <label>
             <span>{{ labels[locale].name }}</span>
             <input v-model="memberForm.customerName" required maxlength="160" :placeholder="labels[locale].name" :aria-label="labels[locale].name" autocomplete="name" />
@@ -507,13 +507,6 @@ async function send() {
           <p v-if="memberSent" class="ok" role="status">{{ labels[locale].memberSaved }}</p>
           <p v-if="memberError" class="bad" role="alert">{{ memberError }}</p>
         </form>
-        <button type="button" class="red-button member-inquiry" @click="openInquiry">{{ labels[locale].cta }}</button>
-      </div>
-      <div class="field-row member-fields">
-        <article v-for="field in memberFields[locale]" :key="field.label">
-          <h3>{{ field.label }}</h3>
-          <p>{{ field.body }}</p>
-        </article>
       </div>
       <figure class="section-photo member-photo"><img src="/made/kd-member-card.jpg" :alt="labels[locale].memberTitle" /></figure>
     </section>

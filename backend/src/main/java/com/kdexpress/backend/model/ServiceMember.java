@@ -9,7 +9,7 @@ public class ServiceMember {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    @Column(name = "member_number", nullable = false, length = 80)
+    @Column(name = "member_number", nullable = true, length = 80)
     private String memberNumber;
     @Column(name = "customer_name", nullable = false, length = 160)
     private String customerName;
