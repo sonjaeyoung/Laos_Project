@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, reactive, ref, watch } from 'vue'
 import { getExchangeRates, submitInquiry, submitMember, type LiveBoard } from '../api'
+import { publicPath } from '../publicPath'
 import { labels, memberFields, orderGuide, rateBasisLine, rates, refund, restricted, schedule, shipping, shops } from '../siteCopy'
 import type { Locale } from '../types'
 
@@ -304,13 +305,13 @@ async function send() {
       <div class="nav-tools">
         <div class="lang-flags">
           <button type="button" class="lang-flag" :class="{ on: locale === 'lo' }" aria-label="ລາວ" :aria-pressed="locale === 'lo'" @click="setLocale('lo')">
-            <img src="/flags/laos.svg" alt="" />
+            <img :src="publicPath('/flags/laos.svg')" alt="" />
           </button>
           <button type="button" class="lang-flag" :class="{ on: locale === 'en' }" aria-label="English" :aria-pressed="locale === 'en'" @click="setLocale('en')">
-            <img src="/flags/usa.svg" alt="" />
+            <img :src="publicPath('/flags/usa.svg')" alt="" />
           </button>
           <button type="button" class="lang-flag" :class="{ on: locale === 'ko' }" aria-label="한국어" :aria-pressed="locale === 'ko'" @click="setLocale('ko')">
-            <img src="/flags/korea.svg" alt="" />
+            <img :src="publicPath('/flags/korea.svg')" alt="" />
           </button>
         </div>
         <button class="admin-link" @click="emit('admin')">{{ labels[locale].admin }}</button>
@@ -319,7 +320,7 @@ async function send() {
     </header>
 
     <section id="top" class="hero chapter">
-      <img class="hero-photo" src="/made/kd-hero-route.jpg" :alt="labels[locale].heroTitle" />
+      <img class="hero-photo" :src="publicPath('/made/kd-hero-route.jpg')" :alt="labels[locale].heroTitle" />
       <div class="hero-shade"></div>
       <div class="hero-copy">
         <p class="kicker">{{ labels[locale].heroKicker }}</p>
@@ -394,7 +395,7 @@ async function send() {
         <h2>{{ labels[locale].feesTitle }}</h2>
         <p>{{ labels[locale].feesNote }}</p>
       </div>
-      <figure class="section-photo"><img src="/made/kd-fees-parcel.jpg" :alt="labels[locale].feesTitle" /></figure>
+      <figure class="section-photo"><img :src="publicPath('/made/kd-fees-parcel.jpg')" :alt="labels[locale].feesTitle" /></figure>
       <div class="stat-row">
         <article v-for="card in labels[locale].feeCards" :key="card[0]">
           <strong>{{ card[0] }}</strong>
@@ -408,7 +409,7 @@ async function send() {
         <h2>{{ labels[locale].banTitle }}</h2>
         <p>{{ labels[locale].banNote }}</p>
       </div>
-      <figure class="section-photo"><img src="/made/kd-restricted-air.jpg" :alt="labels[locale].banTitle" /></figure>
+      <figure class="section-photo"><img :src="publicPath('/made/kd-restricted-air.jpg')" :alt="labels[locale].banTitle" /></figure>
       <div class="ban-grid">
         <article v-for="(item, index) in restricted[locale]" :key="item.title">
           <span>0{{ index + 1 }}</span>
@@ -432,7 +433,7 @@ async function send() {
           </ol>
         </div>
         <figure>
-          <img src="/made/kd-shipping-flow.jpg" :alt="labels[locale].shipTitle" />
+          <img :src="publicPath('/made/kd-shipping-flow.jpg')" :alt="labels[locale].shipTitle" />
         </figure>
       </div>
     </section>
@@ -459,7 +460,7 @@ async function send() {
       <ul class="plain-list">
         <li v-for="note in labels[locale].timeNotes" :key="note">{{ note }}</li>
       </ul>
-      <figure class="section-photo"><img src="/made/kd-delivery-window.jpg" :alt="labels[locale].timeTitle" /></figure>
+      <figure class="section-photo"><img :src="publicPath('/made/kd-delivery-window.jpg')" :alt="labels[locale].timeTitle" /></figure>
       <div class="schedule">
         <article v-for="stop in schedule[locale]" :key="stop.when">
           <h3>{{ stop.when }}</h3>
@@ -514,7 +515,7 @@ async function send() {
           <p v-if="memberError" class="bad" role="alert">{{ memberError }}</p>
         </form>
       </div>
-      <figure class="section-photo member-photo"><img src="/made/kd-member-card.jpg" :alt="labels[locale].memberTitle" /></figure>
+      <figure class="section-photo member-photo"><img :src="publicPath('/made/kd-member-card.jpg')" :alt="labels[locale].memberTitle" /></figure>
     </section>
 
     <Teleport to="body">

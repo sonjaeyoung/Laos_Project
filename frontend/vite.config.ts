@@ -18,6 +18,7 @@ function bcelRates(): Plugin {
 }
 
 export default defineConfig({
+  base: process.env.GITHUB_PAGES === 'true' ? '/Laos_Project/' : '/',
   plugins: [bcelRates(), vue()],
   server: {
     host: '0.0.0.0',
