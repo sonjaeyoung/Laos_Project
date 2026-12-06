@@ -56,6 +56,7 @@ public final class ContentMapper {
                 member.getCustomerName(),
                 member.getPhone(),
                 member.getAddress(),
+                member.getProductUrl(),
                 member.getCreatedAt()
         );
     }

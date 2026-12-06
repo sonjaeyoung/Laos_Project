@@ -234,7 +234,7 @@ onMounted(() => {
           <div>
             <strong>{{ item.customerName }}</strong>
             <p v-if="item.memberNumber">회원번호 {{ item.memberNumber }}</p>
-            <p>{{ item.phone }}</p>
+            <p>{{ item.phone }} · {{ item.productUrl }}</p>
             <small>{{ item.address }}</small>
           </div>
         </div>

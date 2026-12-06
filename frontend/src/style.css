@@ -247,7 +247,6 @@ table { width: 100%; min-width: 720px; border-collapse: collapse; }
 th, td { padding: 0.9rem 1rem; text-align: left; border-bottom: 1px solid rgba(244,239,230,0.18); white-space: nowrap; }
 th { color: #e10600; font-size: 0.85rem; letter-spacing: 0.08em; }
 .member-service h2 { white-space: normal; }
-.member-link { margin-top: 3.5rem; }
 .member-service-layout {
   width: min(1040px, 100%);
   margin: 0.4rem auto 0;

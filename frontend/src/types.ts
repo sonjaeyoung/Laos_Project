@@ -42,6 +42,7 @@ export interface ServiceMember {
   customerName: string
   phone: string
   address: string
+  productUrl: string
   createdAt?: string
 }
 

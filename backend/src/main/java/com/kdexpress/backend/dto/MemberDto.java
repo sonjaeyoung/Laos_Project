@@ -8,5 +8,6 @@ public record MemberDto(
         String customerName,
         String phone,
         String address,
+        String productUrl,
         LocalDateTime createdAt
 ) {}

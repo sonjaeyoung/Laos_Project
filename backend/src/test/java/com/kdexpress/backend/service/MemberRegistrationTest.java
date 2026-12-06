@@ -24,13 +24,15 @@ class MemberRegistrationTest {
                 null,
                 "  MINJAE  ",
                 " 020-5903-7921 ",
-                " Vientiane "
+                " Vientiane ",
+                " https://www.gmarket.co.kr/item "
         ));
 
         assertNull(saved.memberNumber());
         assertEquals("MINJAE", saved.customerName());
         assertEquals("020-5903-7921", saved.phone());
         assertEquals("Vientiane", saved.address());
+        assertEquals("https://www.gmarket.co.kr/item", saved.productUrl());
 
         var stored = memberRepository.findById(saved.id()).orElseThrow();
         assertNull(stored.getMemberNumber());
@@ -46,7 +48,8 @@ class MemberRegistrationTest {
                 "   ",
                 "ANONG",
                 "02011112222",
-                "Vientiane"
+                "Vientiane",
+                "https://www.gmarket.co.kr/item"
         ));
 
         assertNull(saved.memberNumber());

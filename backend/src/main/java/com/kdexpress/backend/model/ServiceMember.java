@@ -17,6 +17,8 @@ public class ServiceMember {
     private String phone;
     @Column(nullable = false, length = 500)
     private String address;
+    @Column(name = "product_url", nullable = false, length = 800)
+    private String productUrl;
     @Column(name = "created_at", nullable = false, insertable = false, updatable = false)
     private LocalDateTime createdAt;
 
@@ -29,5 +31,7 @@ public class ServiceMember {
     public void setPhone(String phone) { this.phone = phone; }
     public String getAddress() { return address; }
     public void setAddress(String address) { this.address = address; }
+    public String getProductUrl() { return productUrl; }
+    public void setProductUrl(String productUrl) { this.productUrl = productUrl; }
     public LocalDateTime getCreatedAt() { return createdAt; }
 }

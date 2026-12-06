@@ -59,20 +59,19 @@ export const orderGuide: GuideStep[] = [
       { src: '/made/kd-easy-actions.jpg', lo: 'ລາຄາ, ການແບ່ງປັນ, ກະຕ່າ ແລະ ການສັ່ງຊື້ຢູ່ໜ້າດຽວກັນ.', en: 'Price, share, cart, and buy are on the same screen.', ko: '가격, 공유, 장바구니, 구매하기가 한 화면에 있습니다.' },
     ],
   },
-]
-
-export const linkGuide: GuideStep = {
-  title: { lo: 'ສົ່ງລິ້ງໃຫ້ KD Express', en: 'Send the link to KD Express', ko: '링크를 복사해 KD Express에 보낸다' },
-  body: {
-    lo: 'ຄັດລອກທີ່ຢູ່ສິນຄ້າໃນໜ້າຕ່າງແບ່ງປັນແລ້ວສົ່ງໃຫ້ KD Express, ຫຼັງກວດສິນຄ້າ ລາຄາ ແລະ ຈຳນວນ ຈະດຳເນີນການສັ່ງຊື້ ແລະ ຊຳລະ.',
-    en: 'Copy the product address from the share window and send it to KD Express, and after the product, price, and quantity are checked, purchase and payment proceed.',
-    ko: '공유 창의 상품 주소를 복사해 보내면, 상품·가격·수량 확인 후 구매와 결제를 진행합니다.',
+  {
+    title: { lo: 'ສົ່ງລິ້ງໃຫ້ KD Express', en: 'Send the link to KD Express', ko: '링크를 복사해 KD Express에 보낸다' },
+    body: {
+      lo: 'ຄັດລອກທີ່ຢູ່ສິນຄ້າໃນໜ້າຕ່າງແບ່ງປັນແລ້ວສົ່ງໃຫ້ KD Express, ຫຼັງກວດສິນຄ້າ ລາຄາ ແລະ ຈຳນວນ ຈະດຳເນີນການສັ່ງຊື້ ແລະ ຊຳລະ.',
+      en: 'Copy the product address from the share window and send it to KD Express, and after the product, price, and quantity are checked, purchase and payment proceed.',
+      ko: '공유 창의 상품 주소를 복사해 보내면, 상품·가격·수량 확인 후 구매와 결제를 진행합니다.',
+    },
+    shots: [
+      { src: '/made/kd-order-share.jpg', lo: 'ຄັດລອກທີ່ຢູ່ໃນໜ້າຕ່າງແບ່ງປັນ.', en: 'Copy the address in the share window.', ko: '공유하기 창의 주소를 복사합니다.' },
+      { src: '/made/kd-order-send.jpg', lo: 'ວາງທີ່ຢູ່ນັ້ນໃສ່ແຊັດ KD Express ແລ້ວສົ່ງ.', en: 'Paste that address into the KD Express chat and send it.', ko: '복사한 주소를 KD Express 대화에 붙여 넣고 보냅니다.' },
+    ],
   },
-  shots: [
-    { src: '/made/kd-order-share.jpg', lo: 'ຄັດລອກທີ່ຢູ່ໃນໜ້າຕ່າງແບ່ງປັນ.', en: 'Copy the address in the share window.', ko: '공유하기 창의 주소를 복사합니다.' },
-    { src: '/made/kd-order-send.jpg', lo: 'ວາງທີ່ຢູ່ນັ້ນໃສ່ແຊັດ KD Express ແລ້ວສົ່ງ.', en: 'Paste that address into the KD Express chat and send it.', ko: '복사한 주소를 KD Express 대화에 붙여 넣고 보냅니다.' },
-  ],
-}
+]
 
 export const restricted: Record<Locale, { title: string; body: string }[]> = {
   lo: [
@@ -197,16 +196,19 @@ export const memberFields: Record<Locale, { label: string; body: string }[]> = {
     { label: 'ຊື່ສະມາຊິກ', body: 'ຈຳເປັນສຳລັບການແຍກເຄື່ອງເມື່ອສິນຄ້າຮອດ.' },
     { label: 'ເບີໂທລະສັບ', body: 'ໃຊ້ແຈ້ງຂໍ້ມູນການຈັດສົ່ງ ແລະ ການຮອດຂອງເຄື່ອງ.' },
     { label: 'ທີ່ຢູ່ສະມາຊິກ', body: 'ຈຳເປັນຖ້າຕ້ອງການໃຫ້ຈັດສົ່ງພາຍໃນປະເທດ.' },
+    { label: 'ລິ້ງສິນຄ້າ', body: 'ຄັດລອກທີ່ຢູ່ສິນຄ້າໃນໜ້າຕ່າງແບ່ງປັນແລ້ວວາງໃສ່ນີ້.' },
   ],
   en: [
     { label: 'Member name', body: 'Needed to separate parcels when the goods arrive.' },
     { label: 'Phone', body: 'Used to notify delivery status and arrival.' },
     { label: 'Address', body: 'Needed when domestic delivery inside Laos is requested.' },
+    { label: 'Product link', body: 'Paste the product address copied from the share window.' },
   ],
   ko: [
     { label: '회원 이름', body: '상품이 도착했을 때 누구의 물건인지 구분하는 데 필요합니다.' },
     { label: '전화번호', body: '배송 안내와 도착 알림에 사용합니다.' },
     { label: '주소', body: '라오스 국내 배송이 필요할 때 필요합니다.' },
+    { label: '상품 링크', body: '공유 창에서 복사한 상품 주소를 붙여 넣습니다.' },
   ],
 }
 
@@ -249,13 +251,14 @@ export const labels = {
     timeNotes: ['ເວລາແຕກຕ່າງກັນຕາມປະເພດສິນຄ້າ.', 'ຈັດສົ່ງພາຍໃນເກົາຫຼີ ສະເລ່ຍ 2-3 ວັນ.', 'ສິນຄ້າສັ່ງທຳພິເສດ ຫຼື ນຳເຂົ້າ 15-20 ວັນ.'],
     policyTitle: 'ສົ່ງຄືນ ແລະ ຄືນເງິນ',
     memberTitle: 'ບໍລິການສະມາຊິກ',
-    memberBody: 'ໃສ່ຊື່, ເບີໂທ ແລະ ທີ່ຢູ່.',
+    memberBody: 'ໃສ່ຊື່, ເບີໂທ, ທີ່ຢູ່ ແລະ ລິ້ງສິນຄ້າ.',
     requestTitle: 'ສອບຖາມ',
     requestBody: 'ໃສ່ຊື່, ເບີໂທ, URL ແລະ ລາຍລະອຽດເຊັ່ນ ສີ ຂະໜາດ ຈຳນວນ.',
     memberNumber: 'ເລກສະມາຊິກ',
     name: 'ຊື່',
     phone: 'ເບີໂທ',
     address: 'ທີ່ຢູ່',
+    link: 'ລິ້ງສິນຄ້າ',
     memberSave: 'ລົງທະບຽນ',
     memberSaved: 'ບັນທຶກແລ້ວ.',
     note: 'ລາຍລະອຽດເພີ່ມເຕີມ',
@@ -302,13 +305,14 @@ export const labels = {
     timeNotes: ['Timing changes with the product type.', 'Delivery inside Korea averages 2-3 days.', 'Made-to-order or imported goods take 15-20 days.'],
     policyTitle: 'Returns and refunds',
     memberTitle: 'Member service',
-    memberBody: 'Enter your name, phone, and address.',
+    memberBody: 'Enter your name, phone, address, and product link.',
     requestTitle: 'Inquiry',
     requestBody: 'Add your name, phone, URL, and details such as color, size, and quantity.',
     memberNumber: 'Member number',
     name: 'Name',
     phone: 'Phone',
     address: 'Address',
+    link: 'Product link',
     memberSave: 'Register',
     memberSaved: 'Saved.',
     note: 'Extra details',
@@ -355,13 +359,14 @@ export const labels = {
     timeNotes: ['상품 종류에 따라 기간이 달라집니다.', '한국 국내 배송은 평균 2-3일입니다.', '주문 제작 또는 수입 상품은 15-20일입니다.'],
     policyTitle: '반품과 환불',
     memberTitle: '회원서비스',
-    memberBody: '이름, 전화번호, 주소를 입력해 등록합니다.',
+    memberBody: '이름, 전화번호, 주소와 상품 링크를 입력해 등록합니다.',
     requestTitle: '문의 사항',
     requestBody: '이름, 전화번호, URL과 색상, 사이즈, 수량 같은 내용을 적어 주세요.',
     memberNumber: '회원번호',
     name: '이름',
     phone: '전화번호',
     address: '주소',
+    link: '상품 링크',
     memberSave: '등록',
     memberSaved: '저장했습니다.',
     note: '추가 내용',

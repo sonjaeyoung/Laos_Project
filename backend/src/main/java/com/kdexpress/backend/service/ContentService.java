@@ -134,6 +134,7 @@ public class ContentService {
         member.setCustomerName(request.customerName().trim());
         member.setPhone(request.phone().trim());
         member.setAddress(request.address().trim());
+        member.setProductUrl(request.productUrl().trim());
         return ContentMapper.toMemberDto(memberRepository.save(member));
     }
 
