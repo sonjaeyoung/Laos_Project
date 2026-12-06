@@ -544,7 +544,6 @@ async function send() {
     <footer>
       <strong>KD EXPRESS</strong>
       <span>Korea — Laos</span>
-      <a class="portfolio-link" href="https://github.com/sonjaeyoung/portfolio" target="_blank" rel="noopener noreferrer">포트폴리오 / Portfolio</a>
     </footer>
   </div>
 </template>

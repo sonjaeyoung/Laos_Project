@@ -332,7 +332,6 @@ textarea { min-height: 120px; }
 .ok { color: #9ae6b4; }
 .bad { color: #fecaca; }
 footer { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 2rem; padding: 2rem 6vw 3rem; border-top: 1px solid rgba(244,239,230,0.2); font-family: "Bebas Neue", sans-serif; font-size: 2rem; letter-spacing: 0.08em; text-align: center; }
-footer a.portfolio-link { font-family: "Noto Sans KR", "Noto Sans", sans-serif; font-size: 1.05rem; font-weight: 700; letter-spacing: 0.04em; text-decoration: underline; text-underline-offset: 0.3em; }
 
 .admin-page { min-height: 100vh; padding: 2rem; background: #f7f3eb; color: #14213d; }
 .admin-login, .admin-dashboard { max-width: 1100px; margin: 0 auto; }
