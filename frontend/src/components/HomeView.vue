@@ -184,6 +184,12 @@ function stopShots() {
   window.clearInterval(shotTimer)
 }
 
+function applyLocaleTheme(next: Locale) {
+  document.documentElement.classList.toggle('locale-lo', next === 'lo')
+}
+
+watch(() => props.locale, applyLocaleTheme, { immediate: true })
+
 function lockInquiryScroll(open: boolean) {
   document.documentElement.classList.toggle('inquiry-open', open)
   document.body.classList.toggle('inquiry-open', open)
@@ -227,6 +233,7 @@ onUnmounted(() => {
   window.clearTimeout(rateTimer)
   window.removeEventListener('keydown', onInquiryKeydown)
   lockInquiryScroll(false)
+  document.documentElement.classList.remove('locale-lo')
 })
 
 async function loadRates() {
@@ -295,7 +302,7 @@ async function send() {
 </script>
 
 <template>
-  <div class="campaign">
+  <div class="campaign" :class="{ 'locale-lo': locale === 'lo' }">
     <header class="campaign-nav">
       <a class="wordmark" href="#top">KD <span>EXPRESS</span></a>
       <nav :class="{ open: menuOpen }">
