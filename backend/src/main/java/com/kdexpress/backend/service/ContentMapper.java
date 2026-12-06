@@ -49,6 +49,17 @@ public final class ContentMapper {
         );
     }
 
+    public static MemberDto toMemberDto(ServiceMember member) {
+        return new MemberDto(
+                member.getId(),
+                member.getMemberNumber(),
+                member.getCustomerName(),
+                member.getPhone(),
+                member.getAddress(),
+                member.getCreatedAt()
+        );
+    }
+
     public static InquiryDto toInquiryDto(Inquiry inquiry) {
         return new InquiryDto(
                 inquiry.getId(),

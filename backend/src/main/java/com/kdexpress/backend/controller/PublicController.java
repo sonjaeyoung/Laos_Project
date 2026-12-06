@@ -3,6 +3,8 @@ package com.kdexpress.backend.controller;
 import com.kdexpress.backend.dto.ExchangeRateResponse;
 import com.kdexpress.backend.dto.InquiryDto;
 import com.kdexpress.backend.dto.InquiryRequest;
+import com.kdexpress.backend.dto.MemberDto;
+import com.kdexpress.backend.dto.MemberRequest;
 import com.kdexpress.backend.dto.PublicContentDto;
 import com.kdexpress.backend.service.ContentService;
 import com.kdexpress.backend.service.ExchangeRateService;
@@ -40,5 +42,11 @@ public class PublicController {
     @ResponseStatus(HttpStatus.CREATED)
     public InquiryDto createInquiry(@Valid @RequestBody InquiryRequest request) {
         return contentService.createInquiry(request);
+    }
+
+    @PostMapping("/members")
+    @ResponseStatus(HttpStatus.CREATED)
+    public MemberDto createMember(@Valid @RequestBody MemberRequest request) {
+        return contentService.createMember(request);
     }
 }

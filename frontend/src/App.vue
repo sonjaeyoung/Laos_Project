@@ -5,6 +5,7 @@ import {
   deleteShoppingSite,
   getAdminSections,
   getInquiries,
+  getMembers,
   getRate,
   getShoppingSites,
   login,
@@ -13,7 +14,7 @@ import {
   updateRate,
   updateSection,
 } from './api'
-import type { Inquiry, Locale, Rate, Section, ShoppingSite } from './types'
+import type { Inquiry, Locale, Rate, Section, ServiceMember, ShoppingSite } from './types'
 
 const locale = ref<Locale>('lo')
 const page = ref<'site' | 'admin'>('site')
@@ -30,6 +31,7 @@ const adminSites = ref<ShoppingSite[]>([])
 const siteDraft = reactive<ShoppingSite>({ name: '', url: '', displayOrder: 1 })
 const rate = ref<Rate | null>(null)
 const inquiries = ref<Inquiry[]>([])
+const serviceMembers = ref<ServiceMember[]>([])
 
 async function doLogin() {
   adminError.value = ''
@@ -64,16 +66,18 @@ async function loadAdminData() {
   adminError.value = ''
   adminLoading.value = true
   try {
-    const [sectionData, siteData, rateData, inquiryData] = await Promise.all([
+    const [sectionData, siteData, rateData, inquiryData, memberData] = await Promise.all([
       getAdminSections(token.value),
       getShoppingSites(token.value),
       getRate(token.value),
       getInquiries(token.value),
+      getMembers(token.value),
     ])
     sections.value = sectionData
     adminSites.value = siteData
     rate.value = rateData
     inquiries.value = inquiryData
+    serviceMembers.value = memberData
     if (!selectedSection.value && sectionData.length) cloneSection(sectionData[0])
   } catch {
     adminError.value = '관리자 데이터를 불러오지 못했습니다. 다시 로그인해 주세요.'
@@ -223,6 +227,16 @@ onMounted(() => {
             <option>CONTACTED</option>
             <option>DONE</option>
           </select>
+        </div>
+        <p class="admin-list-title"><strong>회원서비스</strong></p>
+        <div v-if="!serviceMembers.length">등록된 회원이 없습니다.</div>
+        <div v-for="item in serviceMembers" :key="item.id" class="inquiry-row">
+          <div>
+            <strong>{{ item.customerName }}</strong>
+            <p>회원번호 {{ item.memberNumber }}</p>
+            <p>{{ item.phone }}</p>
+            <small>{{ item.address }}</small>
+          </div>
         </div>
       </div>
     </section>

@@ -36,6 +36,15 @@ export interface Rate {
   updatedNoteEn: string
 }
 
+export interface ServiceMember {
+  id?: number
+  memberNumber: string
+  customerName: string
+  phone: string
+  address: string
+  createdAt?: string
+}
+
 export interface Inquiry {
   id?: number
   customerName: string

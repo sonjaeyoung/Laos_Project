@@ -1,0 +1,8 @@
+CREATE TABLE members (
+    id BIGSERIAL PRIMARY KEY,
+    member_number VARCHAR(80) NOT NULL,
+    customer_name VARCHAR(160) NOT NULL,
+    phone VARCHAR(80) NOT NULL,
+    address VARCHAR(500) NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

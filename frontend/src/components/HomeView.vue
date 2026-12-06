@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, reactive, ref, watch } from 'vue'
-import { getExchangeRates, submitInquiry, type LiveBoard } from '../api'
-import { labels, memberFields, members, orderGuide, rateBasisLine, rates, refund, restricted, schedule, shipping, shops } from '../siteCopy'
+import { getExchangeRates, submitInquiry, submitMember, type LiveBoard } from '../api'
+import { labels, memberFields, orderGuide, rateBasisLine, rates, refund, restricted, schedule, shipping, shops } from '../siteCopy'
 import type { Locale } from '../types'
 
 const props = defineProps<{ locale: Locale }>()
@@ -191,6 +191,7 @@ function lockInquiryScroll(open: boolean) {
 function openInquiry() {
   sent.value = false
   error.value = ''
+  menuOpen.value = false
   inquiryOpen.value = true
 }
 
@@ -239,20 +240,37 @@ async function loadRates() {
   }
 }
 const form = reactive({ customerName: '', phone: '', productUrl: '', note: '', memberNumber: '' })
-const lookupQuery = ref('')
-const lookupHit = ref<string[] | null>(null)
-const lookupMiss = ref(false)
-
-function lookupMember() {
-  const key = lookupQuery.value.trim().toLowerCase()
-  const found = key ? members.find((row) => row[0].trim().toLowerCase() === key) : undefined
-  lookupHit.value = found ? [...found] : null
-  lookupMiss.value = !found
-}
+const memberForm = reactive({ memberNumber: '', customerName: '', phone: '', address: '' })
+const memberSending = ref(false)
+const memberSent = ref(false)
+const memberError = ref('')
 
 function setLocale(next: Locale) {
   emit('update:locale', next)
   menuOpen.value = false
+}
+
+async function saveMember() {
+  memberSending.value = true
+  memberSent.value = false
+  memberError.value = ''
+  try {
+    await submitMember({
+      memberNumber: memberForm.memberNumber,
+      customerName: memberForm.customerName,
+      phone: memberForm.phone,
+      address: memberForm.address,
+    })
+    memberForm.memberNumber = ''
+    memberForm.customerName = ''
+    memberForm.phone = ''
+    memberForm.address = ''
+    memberSent.value = true
+  } catch {
+    memberError.value = labels[props.locale].fail
+  } finally {
+    memberSending.value = false
+  }
 }
 
 async function send() {
@@ -282,6 +300,7 @@ async function send() {
       <nav :class="{ open: menuOpen }">
         <a v-for="item in labels[locale].nav" :key="item[0]" :href="item[0]" @click="menuOpen = false">{{ item[1] }}</a>
       </nav>
+      <button type="button" class="nav-inquiry" @click="openInquiry">{{ labels[locale].cta }}</button>
       <div class="nav-tools">
         <div class="lang-flags">
           <button type="button" class="lang-flag" :class="{ on: locale === 'lo' }" aria-label="ລາວ" :aria-pressed="locale === 'lo'" @click="setLocale('lo')">
@@ -461,63 +480,34 @@ async function send() {
       </ol>
     </section>
 
-    <section id="members" class="chapter">
+    <section id="members" class="chapter member-service">
       <div class="chapter-head">
         <h2>{{ labels[locale].memberTitle }}</h2>
         <p>{{ labels[locale].memberBody }}</p>
       </div>
-      <figure class="section-photo member-photo"><img src="/made/kd-member-card.jpg" :alt="labels[locale].memberTitle" /></figure>
-      <div class="table-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th v-for="header in labels[locale].headers" :key="header">{{ header }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="row in members" :key="row[0]">
-              <td v-for="(cell, index) in row" :key="`${row[0]}-${index}`">{{ cell }}</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="field-row">
-        <article v-for="field in memberFields[locale]" :key="field.label">
-          <h3>{{ field.label }}</h3>
-          <p>{{ field.body }}</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="request" class="chapter member-number-chapter" :aria-label="labels[locale].memberNumber">
-      <div class="chapter-head">
-        <h2>{{ labels[locale].memberNumber }}</h2>
-      </div>
-      <form class="member-lookup" novalidate @submit.prevent="lookupMember">
-        <input
-          v-model="lookupQuery"
-          type="text"
-          maxlength="80"
-          placeholder="KDEX0018"
-          :aria-label="labels[locale].memberNumber"
-          autocomplete="off"
-        />
-        <button class="red-button" type="submit">{{ labels[locale].lookup }}</button>
-      </form>
-      <p v-if="lookupMiss" class="member-miss" role="status">{{ labels[locale].memberMissing }}</p>
-      <div v-if="lookupHit" class="table-scroll">
-        <table class="member-table">
-          <thead>
-            <tr>
-              <th v-for="header in labels[locale].headers" :key="header" scope="col">{{ header }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td v-for="(cell, index) in lookupHit" :key="`${lookupHit[0]}-${index}`" :data-label="labels[locale].headers[index]">{{ cell }}</td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="member-service-layout">
+        <form class="member-form" @submit.prevent="saveMember">
+          <label>
+            <span>{{ labels[locale].memberNumber }}</span>
+            <input v-model="memberForm.memberNumber" required maxlength="80" placeholder="KDEX0018" :aria-label="labels[locale].memberNumber" autocomplete="off" />
+          </label>
+          <label>
+            <span>{{ labels[locale].name }}</span>
+            <input v-model="memberForm.customerName" required maxlength="160" :placeholder="labels[locale].name" :aria-label="labels[locale].name" autocomplete="name" />
+          </label>
+          <label>
+            <span>{{ labels[locale].phone }}</span>
+            <input v-model="memberForm.phone" required maxlength="80" :placeholder="labels[locale].phone" :aria-label="labels[locale].phone" autocomplete="tel" />
+          </label>
+          <label>
+            <span>{{ labels[locale].address }}</span>
+            <input v-model="memberForm.address" required maxlength="500" :placeholder="labels[locale].address" :aria-label="labels[locale].address" autocomplete="street-address" />
+          </label>
+          <button class="red-button" type="submit" :disabled="memberSending">{{ labels[locale].memberSave }}</button>
+          <p v-if="memberSent" class="ok" role="status">{{ labels[locale].memberSaved }}</p>
+          <p v-if="memberError" class="bad" role="alert">{{ memberError }}</p>
+        </form>
+        <button type="button" class="red-button member-inquiry" @click="openInquiry">{{ labels[locale].cta }}</button>
       </div>
       <div class="field-row member-fields">
         <article v-for="field in memberFields[locale]" :key="field.label">
@@ -525,6 +515,7 @@ async function send() {
           <p>{{ field.body }}</p>
         </article>
       </div>
+      <figure class="section-photo member-photo"><img src="/made/kd-member-card.jpg" :alt="labels[locale].memberTitle" /></figure>
     </section>
 
     <Teleport to="body">

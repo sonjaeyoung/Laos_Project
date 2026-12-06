@@ -1,4 +1,4 @@
-import type { Inquiry, PublicContent, Rate, Section, ShoppingSite } from './types'
+import type { Inquiry, PublicContent, Rate, Section, ServiceMember, ShoppingSite } from './types'
 
 const API_BASE = import.meta.env.VITE_API_BASE || ''
 
@@ -43,6 +43,13 @@ export function submitInquiry(inquiry: Inquiry) {
   return request<Inquiry>('/api/public/inquiries', {
     method: 'POST',
     body: JSON.stringify(inquiry),
+  })
+}
+
+export function submitMember(member: ServiceMember) {
+  return request<ServiceMember>('/api/public/members', {
+    method: 'POST',
+    body: JSON.stringify(member),
   })
 }
 
@@ -104,6 +111,10 @@ export function updateRate(token: string, rate: Rate) {
 
 export function getInquiries(token: string) {
   return request<Inquiry[]>('/api/admin/inquiries', { headers: auth(token) })
+}
+
+export function getMembers(token: string) {
+  return request<ServiceMember[]>('/api/admin/members', { headers: auth(token) })
 }
 
 export function updateInquiryStatus(token: string, id: number, status: string) {

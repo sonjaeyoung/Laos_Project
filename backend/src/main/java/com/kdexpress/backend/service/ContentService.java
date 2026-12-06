@@ -15,17 +15,20 @@ public class ContentService {
     private final ShoppingSiteRepository shoppingSiteRepository;
     private final RateSettingRepository rateRepository;
     private final InquiryRepository inquiryRepository;
+    private final MemberRepository memberRepository;
 
     public ContentService(
             SiteSectionRepository sectionRepository,
             ShoppingSiteRepository shoppingSiteRepository,
             RateSettingRepository rateRepository,
-            InquiryRepository inquiryRepository
+            InquiryRepository inquiryRepository,
+            MemberRepository memberRepository
     ) {
         this.sectionRepository = sectionRepository;
         this.shoppingSiteRepository = shoppingSiteRepository;
         this.rateRepository = rateRepository;
         this.inquiryRepository = inquiryRepository;
+        this.memberRepository = memberRepository;
     }
 
     @Transactional(readOnly = true)
@@ -122,6 +125,21 @@ public class ContentService {
         }
         String trimmed = memberNumber.trim();
         return trimmed.isEmpty() ? null : trimmed;
+    }
+
+    @Transactional
+    public MemberDto createMember(MemberRequest request) {
+        ServiceMember member = new ServiceMember();
+        member.setMemberNumber(request.memberNumber().trim());
+        member.setCustomerName(request.customerName().trim());
+        member.setPhone(request.phone().trim());
+        member.setAddress(request.address().trim());
+        return ContentMapper.toMemberDto(memberRepository.save(member));
+    }
+
+    @Transactional(readOnly = true)
+    public List<MemberDto> members() {
+        return memberRepository.findAllByOrderByCreatedAtDesc().stream().map(ContentMapper::toMemberDto).toList();
     }
 
     @Transactional

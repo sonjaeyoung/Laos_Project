@@ -63,6 +63,11 @@ public class AdminController {
         return contentService.inquiries();
     }
 
+    @GetMapping("/members")
+    public List<MemberDto> members() {
+        return contentService.members();
+    }
+
     @PatchMapping("/inquiries/{id}/status")
     public InquiryDto updateInquiryStatus(@PathVariable Long id, @RequestBody StatusRequest request) {
         return contentService.updateInquiryStatus(id, request.status());
