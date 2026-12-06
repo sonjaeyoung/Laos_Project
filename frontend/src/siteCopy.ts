@@ -307,7 +307,7 @@ export const labels = {
     policyTitle: 'Returns and refunds',
     memberTitle: 'Member number system',
     memberBody: 'Register individually or receive a member number. Example: KDEX0018.',
-    headers: ['Member no.', 'Name', 'Phone', 'Orders', 'Address'],
+    headers: ['Member number', 'Name', 'Phone', 'Times used', 'Address'],
     requestTitle: 'Inquiry',
     requestBody: 'Add your name, phone, URL, and details such as color, size, and quantity.',
     memberNumber: 'Member number',

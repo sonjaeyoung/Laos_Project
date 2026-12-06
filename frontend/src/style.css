@@ -235,16 +235,24 @@ h2 {
 table { width: 100%; min-width: 720px; border-collapse: collapse; }
 th, td { padding: 0.9rem 1rem; text-align: left; border-bottom: 1px solid rgba(244,239,230,0.18); white-space: nowrap; }
 th { color: #e10600; font-size: 0.85rem; letter-spacing: 0.08em; }
+.member-number-chapter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.member-number-chapter .table-scroll,
+.member-number-chapter .member-fields {
+  width: 100%;
+}
+.member-number-chapter .table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.member-number-chapter .member-table { background: transparent; }
+.member-number-chapter .member-fields { margin-top: 0; }
 html.inquiry-open,
 body.inquiry-open { overflow: hidden; }
-.member-entry {
-  width: min(520px, 100%);
-  margin: 1.5rem auto 0;
-  display: grid;
-  gap: 0.75rem;
-  text-align: left;
-}
-.member-number-chapter .chapter-head p + p { margin-top: 0.65rem; }
 .inquiry-backdrop {
   position: fixed;
   inset: 0;
@@ -275,15 +283,11 @@ body.inquiry-open { overflow: hidden; }
 }
 .inquiry-dialog > p { margin-bottom: 1rem; color: #c9c2b6; text-align: left; }
 .inquiry-dialog form { display: grid; gap: 0.75rem; text-align: left; }
-.member-entry label.member-number,
 .inquiry-dialog label.member-number { display: grid; gap: 0.35rem; color: #c9c2b6; font-size: 0.85rem; font-weight: 700; }
-.member-entry input::placeholder,
 .inquiry-dialog input::placeholder,
 .inquiry-dialog textarea::placeholder { color: rgba(244, 239, 230, 0.45); }
-.member-entry input:focus,
 .inquiry-dialog input:focus,
 .inquiry-dialog textarea:focus { outline: none; border-bottom-color: #e10600; }
-.member-entry .red-button,
 .inquiry-dialog .red-button { justify-content: center; width: 100%; margin-top: 0.4rem; }
 .inquiry-close {
   position: absolute;
@@ -342,6 +346,38 @@ footer a.portfolio-link { font-family: "Noto Sans KR", "Noto Sans", sans-serif; 
   h2 { font-size: min(1.7rem, 3.6vw); }
   .shop-card { min-height: 208px; }
   .shop-card img { width: 96px; height: 96px; }
+  .member-number-chapter .member-table { min-width: 0; }
+  .member-number-chapter .member-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .member-number-chapter .member-table,
+  .member-number-chapter .member-table tbody,
+  .member-number-chapter .member-table tr { display: block; width: 100%; }
+  .member-number-chapter .member-table tr {
+    padding: 0.85rem 0 0.35rem;
+    border-bottom: 1px solid rgba(244, 239, 230, 0.18);
+  }
+  .member-number-chapter .member-table td {
+    display: grid;
+    grid-template-columns: minmax(6.5rem, 38%) 1fr;
+    gap: 0.75rem;
+    align-items: baseline;
+    padding: 0.28rem 0;
+    border: 0;
+    white-space: normal;
+    text-align: left;
+  }
+  .member-number-chapter .member-table td::before {
+    content: attr(data-label);
+    color: #e10600;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .shop-track { transition: none; }

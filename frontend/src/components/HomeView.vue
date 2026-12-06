@@ -479,25 +479,26 @@ async function send() {
       </div>
     </section>
 
-    <section id="request" class="chapter member-number-chapter">
-      <div class="chapter-head">
-        <h2>{{ labels[locale].memberNumber }}</h2>
-        <p>{{ labels[locale].memberBody }}</p>
-        <p>{{ memberFields[locale][0].body }}</p>
+    <section id="request" class="chapter member-number-chapter" :aria-label="labels[locale].memberNumber">
+      <div class="table-scroll">
+        <table class="member-table">
+          <thead>
+            <tr>
+              <th v-for="header in labels[locale].headers" :key="header" scope="col">{{ header }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="row in members" :key="row[0]">
+              <td v-for="(cell, index) in row" :key="`${row[0]}-${index}`" :data-label="labels[locale].headers[index]">{{ cell }}</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
-      <div class="member-entry">
-        <label class="member-number">
-          <span>{{ labels[locale].memberNumber }}</span>
-          <input
-            v-model="form.memberNumber"
-            maxlength="80"
-            placeholder="KDEX0018"
-            :aria-label="labels[locale].memberNumber"
-            autocomplete="off"
-            @keydown.enter.prevent="openInquiry"
-          />
-        </label>
-        <button type="button" class="red-button" @click="openInquiry">{{ labels[locale].cta }}</button>
+      <div class="field-row member-fields">
+        <article v-for="field in memberFields[locale]" :key="field.label">
+          <h3>{{ field.label }}</h3>
+          <p>{{ field.body }}</p>
+        </article>
       </div>
     </section>
 
